@@ -1,52 +1,129 @@
-import { useEffect, useState } from 'react';
-import { about, company, hero } from '../data/content';
-import { ArrowDownIcon } from './Icons';
-import { SplitText } from './ui';
+import { useRef } from 'react';
+import { hero } from '../data/content';
+import { gsap, useGSAP } from '../lib/gsap';
+import { ArrowIcon } from './Icons';
+import { LinkButton } from './ui';
+
+/** Separa "R$ 2M+" em prefixo, número e sufixo para a contagem animada. */
+function splitStat(value: string) {
+  const m = value.match(/^(\D*?)(\d+(?:[.,]\d+)?)(.*)$/);
+  return m ? { prefix: m[1], num: Number(m[2].replace(',', '.')), suffix: m[3] } : null;
+}
 
 export function Hero() {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const t = requestAnimationFrame(() => setReady(true));
-    return () => cancelAnimationFrame(t);
-  }, []);
+  const root = useRef<HTMLElement>(null);
 
-  const [first, second] = hero.name;
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // Entrada: a foto assenta, o texto sobe linha a linha, os números contam.
+        const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+        tl.from('.hero-card', { clipPath: 'inset(4% 3% 4% 3% round 48px)', duration: 1.6, ease: 'power4.inOut' })
+          .from('.hero-bg img', { scale: 1.25, duration: 2.4 }, 0)
+          .from('.hero-line-inner', { yPercent: 110, duration: 1.3, stagger: 0.12 }, 0.75)
+          .from('.hero-lead, .hero-actions', { y: 24, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 1.05)
+          .from('.hero-stat', { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, 1.2)
+          .from('.hero-badge', { x: 40, autoAlpha: 0, duration: 1.1 }, 1.3);
+
+        gsap.utils.toArray<HTMLElement>('.hero-stat-value').forEach((el) => {
+          const parts = splitStat(el.dataset.value ?? '');
+          if (!parts) return;
+          const counter = { v: 0 };
+          tl.to(
+            counter,
+            {
+              v: parts.num,
+              duration: 1.6,
+              ease: 'power3.out',
+              onUpdate: () => {
+                el.textContent = `${parts.prefix}${Math.round(counter.v)}${parts.suffix}`;
+              },
+            },
+            1.25,
+          );
+        });
+
+        // Ao rolar: a foto desce mais devagar, o conteúdo sobe e some, o cartão encolhe.
+        const scroll = gsap.timeline({
+          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+        });
+        scroll
+          .to('.hero-bg img', { yPercent: 12, ease: 'none' }, 0)
+          .to('.hero-content', { y: -80, autoAlpha: 0, ease: 'none' }, 0)
+          .to('.hero-foot', { y: -40, autoAlpha: 0, ease: 'none' }, 0)
+          .to('.hero-card', { scale: 0.94, ease: 'none' }, 0);
+      });
+
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
 
   return (
-    <section id="inicio" className={`hero ${ready ? 'is-in' : ''}`} data-progress="pin" aria-labelledby="hero-title">
-      <div className="hero-stage">
-        <h1 id="hero-title" className="hero-name">
-          <span className="hero-line hero-line--a">
-            <SplitText text={first} />
-          </span>
-          <span className="hero-line hero-line--b">
-            <SplitText text={second} delay={first.length} />
-          </span>
-          <span className="sr-only"> · {company.name}</span>
-        </h1>
+    <section id="inicio" ref={root} className="hero" aria-labelledby="hero-title">
+      <div className="hero-card">
+        <div className="hero-bg" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 700px)" srcSet={hero.image.srcMobile} />
+            <img
+              src={hero.image.src}
+              srcSet={`${hero.image.srcSmall} 1280w, ${hero.image.src} 2400w`}
+              sizes="100vw"
+              alt=""
+              width={2400}
+              height={1095}
+              {...{ fetchpriority: 'high' }}
+            />
+          </picture>
+        </div>
 
-        <figure className="hero-photo">
-          <img
-            src={about.photo}
-            alt={`${company.founder}, fundador da ${company.name}`}
-            width={960}
-            height={1200}
-            decoding="async"
-          />
-        </figure>
+        <div className="hero-content">
+          <h1 id="hero-title" className="hero-title">
+            {hero.title.map((line, i) => (
+              <span key={line} className={`hero-line ${i === hero.title.length - 1 ? 'is-accent' : ''}`}>
+                <span className="hero-line-inner">{line}</span>
+              </span>
+            ))}
+          </h1>
+
+          <p className="hero-lead">{hero.lead}</p>
+
+          <div className="hero-actions">
+            <LinkButton href="#contato" icon={<ArrowIcon />} size="lg" variant="light">
+              Agendar diagnóstico
+            </LinkButton>
+            <LinkButton href="#cases" variant="glass" size="lg">
+              Ver cases
+            </LinkButton>
+          </div>
+        </div>
+
+        <div className="hero-foot">
+          <dl className="hero-stats">
+            {hero.stats.map((s) => (
+              <div key={s.label} className="hero-stat">
+                <dt>{s.label}</dt>
+                <dd className="hero-stat-value" data-value={s.value}>
+                  {s.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="hero-badge">
+            <ul className="hero-logos" aria-label="Canais">
+              {hero.channelLogos.map((l) => (
+                <li key={l.key} className={`hero-logo hero-logo--${l.key}`}>
+                  <img src={l.src} alt={l.name} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+            <span className="hero-badge-text">Operação nos principais marketplaces</span>
+          </div>
+        </div>
       </div>
-
-      <div className="hero-foot">
-        <p className="hero-meta">
-          <span className="mono">{hero.role}</span>
-          <span className="hero-lead">{hero.lead}</span>
-        </p>
-        <span className="mono hero-loc">{hero.location}</span>
-      </div>
-
-      <a href="#sobre-vlr" className="hero-scroll" aria-label="Rolar para o conteúdo">
-        <ArrowDownIcon />
-      </a>
     </section>
   );
 }

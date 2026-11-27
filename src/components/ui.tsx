@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 import { ArrowDownIcon } from './Icons';
 
-type Variant = 'solid' | 'outline' | 'ghost' | 'dark';
+type Variant = 'solid' | 'outline' | 'ghost' | 'dark' | 'light' | 'glass';
 
 /** Texto duplicado que rola para cima no hover. */
 function Roll({ children }: { children: ReactNode }) {

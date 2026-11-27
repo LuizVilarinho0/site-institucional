@@ -30,7 +30,7 @@ export function Engagement() {
                 className={`pill ${tab === p.id ? 'is-active' : ''}`}
                 onClick={() => setTab(p.id)}
               >
-                VLR {p.label}
+                {p.label}
               </button>
             ))}
           </div>

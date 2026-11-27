@@ -1,19 +1,8 @@
 import { useEffect, useState } from 'react';
 import { company, nav } from '../data/content';
+import { Logo } from './Brand';
 import { lenis } from '../hooks/useSmoothScroll';
 import { SplitText } from './ui';
-
-export function Logo() {
-  return (
-    <span className="logo">
-      <svg className="logo-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-        <rect width="32" height="32" rx="9" fill="currentColor" />
-        <path d="M8 9h3.6l4.4 11.2L20.4 9H24l-6.3 15h-3.4L8 9Z" fill="var(--g900)" />
-      </svg>
-      <span className="logo-text">{company.short}</span>
-    </span>
-  );
-}
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -44,7 +33,7 @@ export function Header() {
   return (
     <>
       <header className={`nav ${hidden && !open ? 'is-hidden' : ''}`}>
-        <a href="#inicio" className="nav-pill nav-logo" aria-label={`${company.name}, início`}>
+        <a href="/" className="nav-pill nav-logo" aria-label={`${company.name}, início`}>
           <Logo />
         </a>
         <nav className="nav-pill nav-links" aria-label="Seções do site">

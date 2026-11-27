@@ -1,22 +1,19 @@
-import { About } from './components/About';
-import { Calculator } from './components/Calculator';
-import { Clients } from './components/Clients';
-import { Contact, Footer, WhatsAppFloat } from './components/Contact';
-import { Engagement } from './components/Engagement';
-import { Faq } from './components/Faq';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { Footer, WhatsAppFloat } from './components/Contact';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { Intro } from './components/Intro';
-import { Process } from './components/Process';
-import { Results } from './components/Results';
-import { Services } from './components/Services';
+import { useRouteScroll } from './hooks/useRouteScroll';
 import { useScrollFx } from './hooks/useScrollFx';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
+import { CasePage } from './pages/CasePage';
+import { Home } from './pages/Home';
+import { NotFound } from './pages/NotFound';
+import { ServicePage } from './pages/ServicePage';
 
-// Ritmo das seções: escuro (fundo) e claro (blocos arredondados) se alternam.
 export default function App() {
+  const { pathname } = useLocation();
   useSmoothScroll();
-  useScrollFx();
+  useRouteScroll();
+  useScrollFx(pathname);
 
   return (
     <>
@@ -25,17 +22,12 @@ export default function App() {
       </a>
       <Header />
       <main id="conteudo">
-        <Hero />
-        <Intro />
-        <Clients />
-        <Services />
-        <Results />
-        <Engagement />
-        <Calculator />
-        <Process />
-        <About />
-        <Faq />
-        <Contact />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/servicos/:slug" element={<ServicePage />} />
+          <Route path="/trabalhos/:slug" element={<CasePage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
       <Footer />
       <WhatsAppFloat />

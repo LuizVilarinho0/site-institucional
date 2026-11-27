@@ -174,7 +174,12 @@ function Mock({ mock }: { mock: CoverMock }) {
 
 export function CaseCover({ cover }: { cover: Case['cover'] }) {
   if (cover.kind === 'image') {
-    return <img src={cover.src} alt={cover.alt} loading="lazy" decoding="async" width={1440} height={900} />;
+    return (
+      <>
+        <img src={cover.src} alt={cover.alt} loading="lazy" decoding="async" width={1600} height={1000} />
+        {cover.real && <span className="real-tag">Print real</span>}
+      </>
+    );
   }
   return <Mock mock={cover.mock} />;
 }

@@ -5,9 +5,8 @@
 /* ------------------------------------------------------------------ */
 
 export const company = {
-  name: 'VLR Commerce & Tech',
-  short: 'VLR',
-  suffix: 'Commerce & Tech',
+  name: 'Kairos',
+  // Kairós (grego): o momento oportuno, o instante certo de agir.
   tagline: 'Operação de e-commerce e engenharia de software',
   founder: 'Luiz Vilarinho',
   city: 'Ribeirão Preto · SP',
@@ -30,18 +29,18 @@ export function whatsappLink(message: string): string {
 }
 
 export const messages = {
-  geral: 'Olá! Vim pelo site da VLR Commerce & Tech e gostaria de conversar.',
+  geral: 'Olá! Vim pelo site da Kairos e gostaria de conversar.',
   diagnostico: 'Olá! Quero agendar um diagnóstico da minha operação de e-commerce.',
   calculadora: 'Olá! Usei a calculadora do site e quero analisar a margem real do meu catálogo por canal.',
   tecnologia: 'Olá! Tenho um projeto de site, sistema ou automação e gostaria de um orçamento.',
 };
 
 export const nav = [
-  { href: '#servicos', label: 'Serviços' },
-  { href: '#cases', label: 'Cases' },
-  { href: '#planos', label: 'Planos' },
-  { href: '#metodo', label: 'Método' },
-  { href: '#sobre', label: 'Sobre' },
+  { href: '/#servicos', label: 'Serviços' },
+  { href: '/#cases', label: 'Cases' },
+  { href: '/#planos', label: 'Planos' },
+  { href: '/#metodo', label: 'Método' },
+  { href: '/#sobre', label: 'Sobre' },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -49,27 +48,45 @@ export const nav = [
 /* ------------------------------------------------------------------ */
 
 export const hero = {
-  // Nome gigante do hero, em duas linhas. A foto fica sobreposta no centro.
-  name: ['LUIZ', 'VILARINHO'],
-  role: 'Fundador da VLR Commerce & Tech',
-  location: 'Ribeirão Preto · SP',
-  lead: 'Operação de marketplaces e engenharia de software para empresas que querem crescer com margem.',
+  eyebrow: 'E-commerce · Desenvolvimento',
+  // Última linha em destaque (pêssego).
+  title: ['E-commerce e software', 'no momento certo.'],
+  lead: 'A Kairos gere marketplaces e desenvolve sites, sistemas e automações para empresas que querem crescer com margem, do catálogo ao CRM.',
+  // Foto CC0 (Thomas Elliott, Wikimedia Commons). Decorativa: o texto do hero já diz tudo.
+  image: {
+    src: '/img/photos/hero-noite.webp',
+    srcSmall: '/img/photos/hero-noite-1280.webp',
+    srcMobile: '/img/photos/hero-noite-mobile.webp',
+  },
+  // Números do rodapé do hero (mesmos dados das métricas, em versão curta).
+  stats: [
+    { value: 'R$ 2M+', label: 'Faturados no 1º ano' },
+    { value: '< 90 dias', label: 'Até o Full liberado' },
+    { value: '3+ anos', label: 'Operando marketplaces' },
+  ],
+  // Logos oficiais (Wikimedia Commons e Simple Icons), usadas só para indicar os canais em que operamos.
+  channelLogos: [
+    { name: 'Mercado Livre', src: '/img/marcas/mercado-livre.svg', key: 'ml' },
+    { name: 'Shopee', src: '/img/marcas/shopee.svg', key: 'shopee' },
+    { name: 'Amazon', src: '/img/marcas/amazon.svg', key: 'amazon' },
+    { name: 'Magalu', src: '/img/marcas/magalu.svg', key: 'magalu' },
+  ],
 };
 
 export const intro = {
   // Primeira linha em tom escuro, segunda em tom suave (estilo dois tons).
   // ‑ = hífen que não quebra linha.
-  title: ['Operação de e‑commerce e engenharia de software.', 'Um único contrato.'],
+  title: ['Marketplaces geridos por margem.', 'Software construído para a operação.'],
   text:
-    'A VLR gere seus marketplaces (catálogo, precificação, Ads e logística) e desenvolve os sites, CRMs e automações que sustentam o crescimento. Cada decisão parte da margem de contribuição por SKU e por canal.',
+    'Catálogo, precificação, Ads e logística sob o mesmo contrato dos sites, CRMs e automações que sustentam o crescimento. Cada decisão parte da margem de contribuição por SKU e por canal.',
   since: 'DESDE 2023',
 };
 
 export const metrics = [
-  { value: 'R$ 2M+', label: 'faturados no 1º ano de operação reativada', source: 'Tec Print' },
-  { value: '< 90 dias', label: 'da abertura da loja à liberação do Full', source: 'MLJ Store' },
+  { value: 'R$ 2M+', label: 'faturados no 1º ano de operação reativada', source: 'Varejo multicanal' },
+  { value: '< 90 dias', label: 'da abertura da loja à liberação do Full', source: 'Loja própria' },
   { value: '3+ anos', label: 'operando marketplaces no dia a dia', source: 'ML · Shopee · Amazon · Magalu' },
-  { value: '2 frentes', label: 'operação e tecnologia sob a mesma gestão', source: 'Commerce + Tech' },
+  { value: '2 frentes', label: 'e-commerce e desenvolvimento sob a mesma gestão', source: 'E-commerce + Desenvolvimento' },
 ];
 
 export const channels = [
@@ -93,14 +110,14 @@ export const channels = [
 /* ------------------------------------------------------------------ */
 
 export const clientsIntro =
-  'Operações de marketplace, sites e sistemas para indústria, varejo online e marcas pessoais.';
+  'Segmentos atendidos: operações de marketplace, sites e sistemas para indústria, varejo e marcas.';
 
 export const clients = [
-  { name: 'Nobre Brasil', tags: 'CRM · Site institucional · E-commerce', slug: 'nobre-crm' },
-  { name: 'Tec Print', tags: 'Reativação de marketplaces', slug: 'tec-print' },
-  { name: 'MLJ Store', tags: 'Operação própria · Full', slug: 'mlj-store' },
-  { name: 'Rô Vilari', tags: 'Site com agenda integrada', slug: 'ro-vilari' },
-  { name: 'Nova Singular', tags: 'Mídia paga', slug: 'nova-singular' },
+  { name: 'Indústria', tags: 'Kairos CRM · Site institucional · E-commerce', slug: 'kairos-crm' },
+  { name: 'Varejo multicanal', tags: 'Reativação de marketplaces', slug: 'reativacao-de-marketplaces' },
+  { name: 'Loja online', tags: 'Operação do zero ao Full', slug: 'loja-do-zero-ao-full' },
+  { name: 'Marca pessoal', tags: 'Site com agenda integrada', slug: 'site-com-agenda-de-shows' },
+  { name: 'Agência', tags: 'Mídia paga · Meta e Google Ads', slug: 'midia-paga-para-agencia' },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -108,13 +125,19 @@ export const clients = [
 /* ------------------------------------------------------------------ */
 
 export type Service = {
-  unit: 'VLR Commerce' | 'VLR Tech';
+  slug: string;
+  unit: 'E-commerce' | 'Desenvolvimento';
   title: string;
   text: string;
   items: string[];
-  mock: CoverMock;
+  image: { src: string; alt: string };
   cta: string;
   message: string;
+  /** Página do serviço */
+  overview: string[];
+  forWho: string[];
+  steps: { title: string; text: string }[];
+  related: string[];
 };
 
 export const servicesIntro = {
@@ -124,7 +147,8 @@ export const servicesIntro = {
 
 export const services: Service[] = [
   {
-    unit: 'VLR Commerce',
+    unit: 'E-commerce',
+    slug: 'operacao-de-marketplaces',
     title: 'Operação de marketplaces',
     text: 'Assumimos a rotina dos seus canais com processos documentados, metas mensais e reporte de indicadores. As contas continuam no seu CNPJ.',
     items: [
@@ -135,12 +159,30 @@ export const services: Service[] = [
       'Reputação, prazos, reclamações e mediações',
       'Curva ABC, giro e ruptura; integração com Bling e NF-e',
     ],
-    mock: 'funnel',
+    image: { src: '/img/photos/servico-commerce.webp', alt: 'Carrinho de compras com caixas sobre um notebook aberto em uma loja online' },
     cta: 'Agendar diagnóstico',
     message: messages.diagnostico,
+    overview: [
+      'A Kairos assume a rotina diária dos seus canais: catálogo, preço, campanhas, logística e atendimento. As contas, os dados e o relacionamento com os marketplaces continuam no seu CNPJ.',
+      'Toda decisão parte da margem de contribuição por SKU e por canal. Vender mais só vale a pena quando cada pedido deixa dinheiro no caixa.',
+    ],
+    forWho: [
+      'Indústrias e distribuidores que querem vender direto ao consumidor',
+      'Lojas que já vendem, mas não sabem quanto sobra por pedido',
+      'Operações paradas ou com reputação baixa que precisam ser reativadas',
+      'Marcas que querem entrar no Full e no FBA com estoque planejado',
+    ],
+    steps: [
+      { title: 'Diagnóstico', text: 'Acesso às contas e ao ERP, margem por SKU e canal, análise de anúncios, Ads e reputação.' },
+      { title: 'Plano de 90 dias', text: 'Ações priorizadas por impacto em receita e margem, com metas mensuráveis.' },
+      { title: 'Execução diária', text: 'Catálogo, preço, campanhas, reposição e atendimento tocados pelo time da Kairos.' },
+      { title: 'Reporte e revisão', text: 'Indicadores todo mês, comparação com as metas e ajuste do plano.' },
+    ],
+    related: ['reativacao-de-marketplaces', 'loja-do-zero-ao-full', 'midia-paga-para-agencia'],
   },
   {
-    unit: 'VLR Tech',
+    unit: 'Desenvolvimento',
+    slug: 'sites-e-landing-pages',
     title: 'Sites e landing pages',
     text: 'Sites institucionais e páginas de conversão com design sob medida, carregamento rápido e mensuração desde o primeiro dia.',
     items: [
@@ -150,12 +192,30 @@ export const services: Service[] = [
       'GA4, Search Console e pixel configurados',
       'Integrações: WhatsApp, Google Agenda e formulários SMTP',
     ],
-    mock: 'site',
+    image: { src: '/img/photos/servico-web.webp', alt: 'Pessoa trabalhando em um notebook' },
     cta: 'Orçar um site',
     message: messages.tecnologia,
+    overview: [
+      'Sites institucionais, páginas de produto e landing pages feitos sob medida, sem tema pronto. O código fica no seu repositório e o domínio no seu nome.',
+      'Cada página é pensada para quem chega pelo Google e para quem precisa entrar em contato: carregamento rápido, conteúdo indexável e medição de contatos desde o primeiro dia.',
+    ],
+    forWho: [
+      'Indústrias e prestadores de serviço com portfólio técnico para apresentar',
+      'Marcas pessoais e profissionais que vendem pela agenda',
+      'Campanhas que precisam de uma página de conversão rápida',
+      'Empresas com site antigo, lento ou difícil de atualizar',
+    ],
+    steps: [
+      { title: 'Briefing', text: 'Objetivo do site, público, conteúdo disponível e referências visuais.' },
+      { title: 'Estrutura e design', text: 'Mapa de páginas, textos e layout aprovados antes do código.' },
+      { title: 'Desenvolvimento', text: 'React, TypeScript e Vite, com SEO técnico, GA4 e integrações.' },
+      { title: 'Publicação', text: 'Domínio, hospedagem, Search Console e orientação para atualizar o conteúdo.' },
+    ],
+    related: ['site-institucional-industrial', 'site-com-agenda-de-shows'],
   },
   {
-    unit: 'VLR Tech',
+    unit: 'Desenvolvimento',
+    slug: 'sistemas-crm-e-automacao',
     title: 'Sistemas, CRM e automação',
     text: 'Ferramentas internas que tiram a operação da planilha: cadastro, funil, orçamentos, relatórios e rotinas automáticas.',
     items: [
@@ -165,9 +225,26 @@ export const services: Service[] = [
       'Rotinas em Python para preço, alertas de estoque e relatórios',
       'Visão computacional aplicada (OpenCV, YOLO)',
     ],
-    mock: 'crm',
+    image: { src: '/img/photos/servico-sistemas.webp', alt: 'Notebook exibindo um painel de indicadores' },
     cta: 'Orçar um sistema',
     message: messages.tecnologia,
+    overview: [
+      'Sistemas internos que tiram a operação da planilha: cadastro de clientes, funil de vendas, orçamentos, relatórios e rotinas que rodam sozinhas.',
+      'Cada sistema nasce do processo real da empresa, com perfis de acesso, trilha de auditoria e banco de dados próprio.',
+    ],
+    forWho: [
+      'Times comerciais que controlam clientes e oportunidades em planilhas',
+      'Operações com tarefas repetitivas de preço, estoque ou relatório',
+      'Empresas que precisam integrar ERP, marketplaces e ferramentas do Google',
+      'Projetos que pedem visão computacional ou automação em Python',
+    ],
+    steps: [
+      { title: 'Levantamento', text: 'Conversas com quem usa, mapa do processo atual e dos dados existentes.' },
+      { title: 'Arquitetura', text: 'Telas, perfis de acesso, banco de dados e integrações definidos e aprovados.' },
+      { title: 'Entregas por etapa', text: 'Módulos publicados em ciclos curtos e testados com o time.' },
+      { title: 'Implantação e suporte', text: 'Migração de dados, treinamento, backups e evolução contínua.' },
+    ],
+    related: ['kairos-crm', 'embarque-por-reconhecimento-facial', 'monitoramento-com-alerta', 'organizador-de-arquivos'],
   },
 ];
 
@@ -185,45 +262,197 @@ export type Case = {
   period: string;
   role: string;
   summary: string;
+  /** Página do trabalho: o problema e como foi resolvido. */
+  challenge: string;
+  approach: string;
   delivered: string[];
   stack: string[];
   metric?: { value: string; label: string };
   link?: { href: string; label: string };
-  cover: { kind: 'image'; src: string; alt: string } | { kind: 'mock'; mock: CoverMock };
+  // real: true = print do próprio projeto (as demais são fotos de banco com licença CC0).
+  cover: { kind: 'image'; src: string; alt: string; real?: boolean } | { kind: 'mock'; mock: CoverMock };
   featured?: boolean;
+  /** Produto próprio: a página ganha o tour pelas telas, o claro/escuro, o celular e os módulos. */
+  product?: Product;
+};
+
+/** Print de tela: src (2000 px) e srcSmall (1000 px), ambos 16:10. */
+export type Shot = { src: string; srcSmall: string; alt: string };
+
+export type Product = {
+  name: string;
+  tagline: string;
+  numbers: { value: string; label: string }[];
+  tour: { kicker: string; title: string; text: string; points: string[]; shot: Shot }[];
+  themes: { light: Shot; dark: Shot };
+  phones: { src: string; alt: string }[];
+  modules: { group: string; items: { title: string; text: string }[] }[];
+};
+
+const crmShot = (name: string, alt: string): Shot => ({
+  src: `/img/crm/${name}.webp`,
+  srcSmall: `/img/crm/${name}-1000.webp`,
+  alt,
+});
+
+/* Prints do Kairos CRM em modo demonstração: nomes de empresas prospectadas e telefones são fictícios. */
+export const kairosCrm: Product = {
+  name: 'Kairos CRM',
+  tagline: 'O CRM da Kairos para indústrias e distribuidores que vendem para outras empresas.',
+  numbers: [
+    { value: '13', label: 'telas, liberadas por perfil de acesso' },
+    { value: '2 etapas', label: 'de verificação no login, com app autenticador' },
+    { value: '0 a 100', label: 'nota de prioridade para cada cliente e lead' },
+    { value: 'IA', label: 'conector MCP para Claude, ChatGPT, Copilot e Gemini' },
+  ],
+  tour: [
+    {
+      kicker: 'Meu dia',
+      title: 'O vendedor abre o sistema e já sabe o que fazer',
+      text: 'A tela de entrada junta as tarefas atrasadas, as de hoje e as dos próximos dias, os retornos agendados, a meta da equipe e os negócios que pedem atenção.',
+      points: ['Concluir tarefa direto na tela', 'Busca global com Ctrl+K', 'Atalhos favoritos por pessoa'],
+      shot: crmShot('meu-dia', 'Tela inicial do Kairos CRM com meta do mês, agenda de tarefas e negócios da equipe'),
+    },
+    {
+      kicker: 'Dashboard',
+      title: 'O mês inteiro em uma tela',
+      text: 'Vendido, meta, projeção, quanto falta vender por dia útil e pedidos em aberto. O gráfico compara o acumulado com o ritmo da meta, e o ranking mostra cada vendedor.',
+      points: ['Funil de orçamentos, pedidos e notas', 'Últimos 12 meses contra a meta', 'Comparativo com o ano anterior'],
+      shot: crmShot('dashboard', 'Dashboard do Kairos CRM com vendas do mês, meta, projeção e ranking da equipe'),
+    },
+    {
+      kicker: 'Oportunidades',
+      title: 'Quem ligar primeiro, em ordem',
+      text: 'Cada cliente e cada lead recebe uma nota de 0 a 100, calculada pela última compra, pelo ramo e pelo histórico. Os leads de prospecção chegam por integração e são cruzados com a base do ERP.',
+      points: ['Filtros por tempo sem comprar', 'Lead livre fica com quem fizer o primeiro contato', 'Importação de planilhas'],
+      shot: crmShot('oportunidades', 'Lista de oportunidades do Kairos CRM com nota de prioridade de cada empresa'),
+    },
+    {
+      kicker: 'Ficha do cliente',
+      title: 'Tudo sobre o cliente, sem abrir outro sistema',
+      text: 'Cadastro e compras vindos do ERP, dados da Receita Federal, análise de crédito no SPC, pessoas de contato, anexos e uma linha do tempo com contatos, comentários, notas e tarefas.',
+      points: ['Ligar, WhatsApp e e-mail em um clique', 'Anexos de até 10 MB, com arrastar e soltar', 'Consulta de crédito com motivo e senha'],
+      shot: crmShot('ficha-cliente', 'Ficha do cliente no Kairos CRM com cadastro, compras, negócios e Receita Federal'),
+    },
+    {
+      kicker: 'Funil de vendas',
+      title: 'Negócios em quadro, do primeiro contato ao fechamento',
+      text: 'Arraste o cartão para mudar a etapa. Cada coluna mostra o total e a previsão ponderada pela probabilidade, e o cartão avisa quando o negócio está parado.',
+      points: ['Etapas e probabilidades editáveis', 'Motivo obrigatório quando perde', 'Quadro ou lista'],
+      shot: crmShot('funil-escuro', 'Funil de vendas do Kairos CRM em quadro, no tema escuro'),
+    },
+    {
+      kicker: 'Usuários e acessos',
+      title: 'Cada pessoa vê só o que precisa',
+      text: 'Perfis com cor e telas próprias, verificação em 2 etapas, horário de acesso, dispositivos confiáveis e auditoria de cada ação. As regras ficam no banco de dados, não só na tela.',
+      points: ['Bloqueio após 5 tentativas', 'Integrações com chave e permissões', 'Administração completa pela web'],
+      shot: crmShot('usuarios', 'Tela de usuários e perfis de acesso do Kairos CRM'),
+    },
+  ],
+  themes: {
+    light: crmShot('dashboard', 'Dashboard do Kairos CRM no tema claro'),
+    dark: crmShot('dashboard-escuro', 'Dashboard do Kairos CRM no tema escuro'),
+  },
+  phones: [
+    { src: '/img/crm/celular-inicio.webp', alt: 'Tela inicial do Kairos CRM no celular' },
+    { src: '/img/crm/celular-painel.webp', alt: 'Dashboard do Kairos CRM no celular' },
+    { src: '/img/crm/celular-ficha-lead.webp', alt: 'Ficha de um lead no Kairos CRM pelo celular' },
+  ],
+  modules: [
+    {
+      group: 'Vendas',
+      items: [
+        { title: 'Dashboard', text: 'Meta, projeção, ranking e comparativos do mês.' },
+        { title: 'Relatório de vendas', text: 'Por cliente, produto, vendedor e período, com exportação para Excel.' },
+        { title: 'Últimas vendas', text: 'Quem comprou, quando e quanto, com filtros por tempo.' },
+        { title: 'Funil de vendas', text: 'Quadro arrastável com previsão ponderada e motivos de perda.' },
+        { title: 'Metas', text: 'Meta por vendedor e por mês, copiada do mês anterior em um clique.' },
+      ],
+    },
+    {
+      group: 'Clientes',
+      items: [
+        { title: 'Carteiras', text: 'Painel do gestor para ver e redistribuir clientes entre vendedores.' },
+        { title: 'Oportunidades', text: 'Clientes e leads em ordem de prioridade.' },
+        { title: 'Contatos', text: 'Retornos agendados e contatos registrados.' },
+        { title: 'Campanhas', text: 'Público, prazo, meta e o vendido por vendedor e por produto.' },
+      ],
+    },
+    {
+      group: 'Fiscal',
+      items: [
+        { title: 'Simulador da Reforma Tributária', text: 'CBS, IBS e Imposto Seletivo pela calculadora oficial da Receita, com memória de cálculo.' },
+        { title: 'Classificação fiscal', text: 'NCM, CST e cClassTrib por produto, com validação.' },
+      ],
+    },
+    {
+      group: 'Integrações',
+      items: [
+        { title: 'ERP', text: 'Clientes, vendas, orçamentos e notas sincronizados.' },
+        { title: 'Receita Federal e SPC', text: 'Situação cadastral, CNAE, sócios e análise de crédito.' },
+        { title: 'API de leads', text: 'Ferramentas de prospecção enviam e consultam leads com chave própria.' },
+        { title: 'Assistentes de IA', text: 'Conector MCP com OAuth: a IA vê só o que a pessoa vê e não apaga nada.' },
+      ],
+    },
+    {
+      group: 'Uso diário',
+      items: [
+        { title: 'App instalável', text: 'Ícone na tela inicial do celular e do computador.' },
+        { title: 'Claro e escuro', text: 'Segue o sistema ou a escolha da pessoa.' },
+        { title: 'Acessibilidade', text: 'Tamanho do texto, densidade, alto contraste e movimento reduzido.' },
+      ],
+    },
+  ],
 };
 
 export const cases: Case[] = [
   {
-    slug: 'nobre-crm',
+    slug: 'kairos-crm',
     unit: 'tech',
-    client: 'Nobre Brasil',
-    title: 'CRM comercial sob medida',
+    client: 'Produto Kairos',
+    title: 'Kairos CRM',
     period: '2026',
-    role: 'Levantamento, arquitetura e desenvolvimento',
-    // CONFIRA: ajuste módulos e tecnologias para refletir exatamente o que foi entregue.
+    role: 'Produto próprio: arquitetura, design e desenvolvimento',
     summary:
-      'Sistema web que centraliza clientes, oportunidades e orçamentos do time comercial de uma indústria de aquecimento e automação com mais de 12 mil itens em catálogo.',
+      'Nosso CRM web para indústrias e distribuidores B2B: carteira, oportunidades, funil, metas e campanhas num só lugar, integrado ao ERP. Em uso no time comercial de uma indústria de aquecimento e automação.',
+    challenge:
+      'Indústrias que vendem para outras empresas têm carteira grande, catálogo técnico e ciclos longos. O ERP registra a nota, mas não diz quem ligar hoje, qual cliente parou de comprar nem quanto falta para a meta. Isso ficava em planilhas e na memória de cada vendedor.',
+    approach:
+      'Construímos o Kairos CRM em cima dos dados que a empresa já tem: o ERP alimenta clientes e vendas, e o CRM organiza o trabalho do vendedor e a visão do gestor. Regras e permissões ficam no banco de dados, com auditoria de cada ação, e a entrega foi por módulos, testados com o time.',
+    metric: { value: '13 telas', label: 'liberadas por perfil, do vendedor ao fiscal' },
     delivered: [
-      'Base única de clientes e contatos, com histórico de interações por conta',
-      'Pipeline de vendas por etapa, com responsável, valor e previsão de fechamento',
-      'Orçamentos vinculados ao catálogo de produtos',
-      'Perfis de acesso para vendas, gestão e administração',
-      'Painéis de funil, conversão e carteira por vendedor',
+      'Tela "Meu dia" com tarefas, retornos e meta da equipe',
+      'Dashboard do mês com projeção, ranking e comparativos',
+      'Oportunidades com nota de prioridade e leads de prospecção integrados',
+      'Ficha do cliente com Receita Federal, SPC, anexos e linha do tempo',
+      'Funil de vendas em quadro, campanhas e metas por vendedor',
+      'Perfis de acesso, verificação em 2 etapas, horário de acesso e auditoria',
+      'Simulador da Reforma Tributária pela calculadora oficial da Receita',
+      'App instalável, tema claro e escuro e conector para assistentes de IA',
     ],
-    stack: ['Aplicação web', 'Banco relacional', 'Controle de acesso', 'Dashboards'],
-    cover: { kind: 'mock', mock: 'crm' },
+    stack: ['React + TypeScript', 'Python (FastAPI)', 'PostgreSQL', 'PWA', 'OAuth 2.1', 'MCP (IA)', 'Integração com ERP'],
+    cover: {
+      kind: 'image',
+      src: '/img/crm/dashboard-1000.webp',
+      alt: 'Dashboard do Kairos CRM com vendas do mês, meta e ranking da equipe',
+      real: true,
+    },
     featured: true,
+    product: kairosCrm,
   },
   {
-    slug: 'nobre-site',
+    slug: 'site-institucional-industrial',
     unit: 'tech',
-    client: 'Nobre Brasil',
+    client: 'Indústria de aquecimento',
     title: 'Site institucional industrial',
     period: '2026',
     role: 'Design e desenvolvimento',
     summary:
-      'Novo site da Nobre Brasil, fabricante de resistências elétricas, sensores e controladores de temperatura desde 2004, com foco em apresentar o portfólio técnico e gerar contatos comerciais.',
+      'Novo site de um fabricante de resistências elétricas, sensores e controladores de temperatura com mais de 20 anos de mercado, com foco em apresentar o portfólio técnico e gerar contatos comerciais.',
+    challenge:
+      'O portfólio técnico de resistências, sensores e controladores precisava ser encontrado no Google e virar contato comercial, sem depender de um tema pronto e lento.',
+    approach:
+      'Organizamos o conteúdo por linhas de solução e publicamos HTML pré-renderizado, com SEO técnico, GA4, WhatsApp e loja virtual integrados.',
     delivered: [
       'Estrutura por linhas de solução: resistências, controladores, sensores e automação',
       'HTML pré-renderizado: conteúdo indexável sem depender de JavaScript',
@@ -232,19 +461,23 @@ export const cases: Case[] = [
       'Build com Vite e preload de fontes para carregamento rápido',
     ],
     stack: ['Vite', 'Pré-renderização', 'SEO técnico', 'GA4'],
-    link: { href: 'https://gruponobrebrasil.com/', label: 'gruponobrebrasil.com' },
-    cover: { kind: 'mock', mock: 'site' },
+    link: { href: 'https://gruponobrebrasil.com/', label: 'Ver site no ar' },
+    cover: { kind: 'image', src: '/img/photos/nobre-site.webp', alt: 'Página inicial do site institucional da indústria', real: true },
     featured: true,
   },
   {
-    slug: 'tec-print',
+    slug: 'reativacao-de-marketplaces',
     unit: 'commerce',
-    client: 'Tec Print',
+    client: 'Varejo multicanal',
     title: 'Reativação de quatro marketplaces',
     period: '2023 – 2025',
     role: 'Operação de e-commerce',
     summary:
       'Shopee, Amazon, Magalu e B2W estavam parados. Reestruturamos catálogo, preços e campanhas, com a operação integrada ao ERP Bling.',
+    challenge:
+      'As contas na Shopee, Amazon, Magalu e B2W estavam paradas, com catálogo desatualizado e sem política de preço por canal.',
+    approach:
+      'Recadastramos o catálogo, definimos o preço de cada canal a partir da margem e integramos pedidos, estoque e notas fiscais ao Bling para tocar a operação no dia a dia.',
     delivered: [
       'Recadastro e otimização do catálogo nos quatro canais',
       'Política de preço por canal e atualização contínua',
@@ -253,18 +486,22 @@ export const cases: Case[] = [
     ],
     stack: ['Shopee', 'Amazon', 'Magalu', 'B2W', 'Bling', 'NF-e'],
     metric: { value: 'R$ 2M+', label: 'faturados no primeiro ano' },
-    cover: { kind: 'mock', mock: 'hub' },
+    cover: { kind: 'image', src: '/img/photos/tec-print.webp', alt: 'Centro de distribuição com pedidos sendo separados' },
     featured: true,
   },
   {
-    slug: 'mlj-store',
+    slug: 'loja-do-zero-ao-full',
     unit: 'commerce',
-    client: 'MLJ Store',
-    title: 'Operação própria, do zero ao Full',
+    client: 'Loja online',
+    title: 'Loja online, do zero ao Full',
     period: '2025 – atual',
-    role: 'Operação própria',
+    role: 'Operação de e-commerce',
     summary:
-      'E-commerce próprio usado como laboratório: todo processo que oferecemos a clientes é testado aqui primeiro, com capital próprio em jogo.',
+      'Loja estruturada desde a abertura para atingir a reputação, o volume e o giro exigidos pelo Mercado Livre.',
+    challenge:
+      'Abrir uma loja nova no Mercado Livre e chegar rápido à reputação, ao volume e ao giro exigidos para entrar no Full.',
+    approach:
+      'Estruturamos a loja desde o primeiro anúncio, com preço por SKU, fluxo de caixa, compras e campanhas acompanhados de perto.',
     delivered: [
       'Estruturação da loja para atingir reputação, volume e giro exigidos pelo Mercado Livre',
       'Fluxo de caixa, precificação e controle de margem por SKU',
@@ -273,18 +510,22 @@ export const cases: Case[] = [
     ],
     stack: ['Mercado Livre', 'Full', 'Precificação', 'Fluxo de caixa'],
     metric: { value: '< 90 dias', label: 'até a liberação do Full' },
-    cover: { kind: 'mock', mock: 'funnel' },
+    cover: { kind: 'image', src: '/img/photos/mlj-store.webp', alt: 'Compra sendo feita em uma loja online pelo celular' },
     featured: true,
   },
   {
-    slug: 'ro-vilari',
+    slug: 'site-com-agenda-de-shows',
     unit: 'tech',
-    client: 'Rô Vilari',
+    client: 'Marca pessoal · música',
     title: 'Site com agenda de shows integrada',
     period: '2026',
     role: 'Design e desenvolvimento',
     summary:
       'Site para cantora que permite ao contratante consultar datas livres e fazer a pré-reserva sozinho, direto da agenda do Google.',
+    challenge:
+      'Contratantes perguntavam datas livres por mensagem, e cada resposta exigia consultar a agenda manualmente.',
+    approach:
+      'O site lê a agenda do Google em tempo real: o contratante vê as datas livres e envia a pré-reserva sozinho.',
     delivered: [
       'Agenda conectada à Google Calendar API com conta de serviço',
       'Back-end em PHP sem dependências, com cache e limite de tentativas',
@@ -292,17 +533,21 @@ export const cases: Case[] = [
       'Formulário com envio SMTP e proteção contra robôs',
     ],
     stack: ['React', 'TypeScript', 'Vite', 'PHP', 'Google Calendar API'],
-    cover: { kind: 'image', src: '/img/cases/rovilari.webp', alt: 'Página inicial do site da cantora Rô Vilari' },
+    cover: { kind: 'image', src: '/img/cases/rovilari.webp', alt: 'Página inicial do site de uma cantora', real: true },
   },
   {
-    slug: 'safebus',
+    slug: 'embarque-por-reconhecimento-facial',
     unit: 'tech',
-    client: 'SafeBus · UNIP',
+    client: 'Transporte escolar',
     title: 'Embarque escolar por reconhecimento facial',
     period: '2026',
     role: 'Desenvolvimento (projeto em grupo)',
     summary:
       'Câmera na porta do ônibus identifica o aluno e registra o embarque, evitando que um aluno siga no veículo errado.',
+    challenge:
+      'Evitar que um aluno embarque no ônibus errado ou siga viagem sem registro de embarque.',
+    approach:
+      'Uma câmera na porta do ônibus identifica o aluno e aplica as regras de embarque, recusa e transferência, com histórico salvo em banco na nuvem.',
     delivered: [
       'Pipeline YOLOv8 → CLAHE → ArcFace com distância de cosseno (limiar 0,68)',
       'Regras de embarque, recusa e transferência com histórico',
@@ -311,10 +556,10 @@ export const cases: Case[] = [
     ],
     stack: ['Python', 'OpenCV', 'YOLOv8', 'DeepFace', 'MySQL', 'PySide6'],
     link: { href: 'https://www.youtube.com/watch?v=lbcazQpTB08', label: 'Ver demonstração' },
-    cover: { kind: 'mock', mock: 'vision' },
+    cover: { kind: 'image', src: '/img/photos/safebus.webp', alt: 'Tela do SafeBus reconhecendo um aluno na câmera', real: true },
   },
   {
-    slug: 'safehome',
+    slug: 'monitoramento-com-alerta',
     unit: 'tech',
     client: 'SafeHome',
     title: 'Monitoramento com alerta no Telegram',
@@ -322,6 +567,10 @@ export const cases: Case[] = [
     role: 'Desenvolvimento',
     summary:
       'Câmeras residenciais com reconhecimento facial que enviam alerta com foto quando um rosto desconhecido é confirmado.',
+    challenge:
+      'Receber aviso na hora em que um desconhecido aparece nas câmeras, sem alarme falso a cada movimento.',
+    approach:
+      'O sistema confirma o rosto em análises consecutivas antes de enviar o alerta com foto pelo Telegram.',
     delivered: [
       'Webcam ou câmera IP via RTSP, com reconexão automática',
       'Confirmação em análises consecutivas para evitar falso positivo',
@@ -330,33 +579,41 @@ export const cases: Case[] = [
     ],
     stack: ['Python', 'OpenCV', 'PostgreSQL', 'Telegram Bot API', 'RTSP'],
     link: { href: 'https://github.com/LuizVilarinho0/safehome', label: 'Código no GitHub' },
-    cover: { kind: 'mock', mock: 'alert' },
+    cover: { kind: 'image', src: '/img/photos/safehome.webp', alt: 'Câmera de segurança instalada em uma parede' },
   },
   {
-    slug: 'nova-singular',
+    slug: 'midia-paga-para-agencia',
     unit: 'commerce',
-    client: 'Nova Singular',
+    client: 'Agência de marketing',
     title: 'Mídia paga para clientes de agência',
     period: '2025 – 2026',
-    role: 'Assistente de tráfego pago',
+    role: 'Mídia paga',
     summary:
       'Acompanhamento diário de campanhas de Meta Ads e Google Ads, ligando métricas de mídia ao resultado comercial.',
+    challenge:
+      'Os clientes da agência precisavam ligar o investimento em mídia ao resultado comercial, e não apenas a cliques.',
+    approach:
+      'Acompanhamento diário de CTR, CPC, CPA e ROAS, com ajustes de público, criativo e orçamento e reporte ao cliente.',
     delivered: [
       'Monitoramento diário de CTR, CPC, CPA e ROAS',
       'Apoio a otimizações de público, criativo e orçamento',
       'Análise de desempenho e reporte ao cliente',
     ],
     stack: ['Meta Ads', 'Google Ads', 'Análise de desempenho'],
-    cover: { kind: 'mock', mock: 'ads' },
+    cover: { kind: 'image', src: '/img/photos/nova-singular.webp', alt: 'Notebook com gráficos de desempenho de campanhas' },
   },
   {
-    slug: 'file-organizer',
+    slug: 'organizador-de-arquivos',
     unit: 'tech',
     client: 'Open source',
     title: 'Automação de organização de arquivos',
     period: '2026',
     role: 'Desenvolvimento',
     summary: 'CLI em Python que classifica arquivos de um diretório em subpastas por tipo, com simulação antes de mover.',
+    challenge:
+      'Pastas de download e de trabalho acumulam centenas de arquivos misturados.',
+    approach:
+      'Uma ferramenta de linha de comando separa os arquivos por tipo, com simulação antes de mover e testes automatizados.',
     delivered: [
       'Tipagem completa com mypy --strict',
       'Testes com pytest para lógica, CLI e casos de borda',
@@ -364,7 +621,7 @@ export const cases: Case[] = [
     ],
     stack: ['Python', 'pytest', 'mypy', 'argparse'],
     link: { href: 'https://github.com/LuizVilarinho0/File-Organizer-Automa-o-de-Arquivos', label: 'Código no GitHub' },
-    cover: { kind: 'mock', mock: 'terminal' },
+    cover: { kind: 'image', src: '/img/photos/file-organizer.webp', alt: 'Código em uma tela escura' },
   },
 ];
 
@@ -392,7 +649,7 @@ export type Plan = {
 export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; plans: Plan[] }[] = [
   {
     id: 'commerce',
-    label: 'Commerce',
+    label: 'E-commerce',
     note:
       'Valores de referência. Não incluem verba de mídia, tarifas dos marketplaces nem custos de frete. Contrato mensal com aviso prévio de 30 dias, sem multa de fidelidade.',
     plans: [
@@ -456,7 +713,7 @@ export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; pl
           'Escopo do Multicanal, canais ilimitados',
           'Metas trimestrais definidas em contrato',
           'Revisão do percentual a cada 6 meses',
-          'Acesso direto ao fundador',
+          'Atendimento prioritário',
         ],
         sla: 'Reunião semanal · canal dedicado',
         cta: 'Falar sobre Performance',
@@ -466,7 +723,7 @@ export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; pl
   },
   {
     id: 'tech',
-    label: 'Tech',
+    label: 'Desenvolvimento',
     note:
       'Valores de referência. Pagamento em 50% na aprovação e 50% na entrega, ou parcelado em até 6x. Domínio e hospedagem de terceiros são contratados em nome do cliente.',
     plans: [
@@ -579,27 +836,40 @@ export const steps = [
 /* ------------------------------------------------------------------ */
 
 export const about = {
-  // Para trocar a foto, salve o arquivo em public/img/ (proporção 4:5, ex.: 960 x 1200 px) e ajuste o caminho.
-  photo: '/img/luiz-vilarinho-duotone.webp',
-  role: 'Fundador · Head de Operações e Engenharia',
+  // O significado do nome, mostrado no card ao lado do texto.
+  brand: [
+    {
+      word: 'Chronos',
+      translation: 'o tempo do relógio',
+      meaning: 'Para os gregos, o tempo que passa em sequência: dias, meses, relatórios.',
+      inPractice: 'A rotina da operação, que precisa rodar todos os dias.',
+    },
+    {
+      word: 'Kairós',
+      translation: 'o momento certo',
+      meaning: 'O instante oportuno, em que agir faz toda a diferença.',
+      inPractice: 'Ajustar preço, estoque ou campanha na hora em que os dados pedem.',
+    },
+  ],
   paragraphs: [
-    'A VLR Commerce & Tech nasceu de uma constatação prática: a maioria das operações de e-commerce perde margem em processos manuais que poderiam ser automatizados, e a maioria das software houses não conhece a rotina de um marketplace.',
-    'Luiz Vilarinho atua há mais de três anos em operações de marketplace, da assistência em e-commerce à gestão da própria loja, e cursa Ciência da Computação. Essa combinação define o método da empresa: decisões baseadas em dados e todo processo repetitivo tratado como candidato a automação.',
+    'A Kairos nasceu de uma constatação prática: a maioria das operações de e-commerce perde margem em processos manuais que poderiam ser automatizados, e a maioria das software houses não conhece a rotina de um marketplace.',
+    'A empresa reúne a operação diária de marketplaces (catálogo, precificação, mídia e logística) e a engenharia de software. Quem opera a loja é quem constrói as ferramentas que a aceleram: integrações, painéis e automações sob medida.',
   ],
   facts: [
-    { term: 'Experiência', value: '3+ anos em operação de marketplaces' },
-    { term: 'Formação', value: 'Ciência da Computação (UNIP, em curso)' },
-    { term: 'Base', value: 'Ribeirão Preto, SP · atendimento remoto' },
+    { term: 'Atuação', value: 'E-commerce e Desenvolvimento' },
+    { term: 'Canais', value: 'Mercado Livre, Shopee, Amazon e Magalu' },
+    { term: 'Base', value: 'Ribeirão Preto, SP · atendimento em todo o Brasil' },
   ],
-  timeline: [
-    { period: '2026 – atual', org: 'Nobre Brasil', what: 'E-commerce, CRM e site institucional' },
-    { period: '2025 – atual', org: 'MLJ Store', what: 'Operação própria em marketplaces' },
-    { period: '2025 – 2026', org: 'Nova Singular', what: 'Tráfego pago: Meta Ads e Google Ads' },
-    { period: '2023 – 2025', org: 'Tec Print', what: 'Operação de Shopee, Amazon, Magalu e B2W' },
+  // Princípios de trabalho da empresa
+  principles: [
+    { title: 'Dados antes de opinião', text: 'Preço, anúncio e mídia partem da margem de contribuição por SKU e por canal.' },
+    { title: 'Automação como regra', text: 'Tarefas repetitivas viram rotinas automáticas. O tempo vai para as decisões.' },
+    { title: 'Tudo no nome do cliente', text: 'Contas de marketplace no seu CNPJ. Código-fonte no seu repositório.' },
+    { title: 'Prazo e reporte', text: 'Cada etapa tem prazo, entregável e indicador acompanhado.' },
   ],
   stack: {
-    Commerce: ['Mercado Livre', 'Shopee', 'Amazon', 'Magalu', 'Bling', 'Mercado Ads', 'Meta Ads', 'Google Ads'],
-    Engenharia: ['TypeScript', 'React', 'Vite', 'Python', 'PHP', 'SQL', 'PostgreSQL', 'MySQL', 'OpenCV', 'REST APIs'],
+    'E-commerce': ['Mercado Livre', 'Shopee', 'Amazon', 'Magalu', 'Bling', 'Mercado Ads', 'Meta Ads', 'Google Ads'],
+    Desenvolvimento: ['TypeScript', 'React', 'Vite', 'Python', 'PHP', 'SQL', 'PostgreSQL', 'MySQL', 'OpenCV', 'REST APIs'],
   },
 };
 
@@ -622,7 +892,7 @@ export const faq = [
   },
   {
     q: 'Minha loja está parada. Ainda faz sentido?',
-    a: 'Sim. Reativação é uma das frentes em que mais atuamos. Na Tec Print, quatro marketplaces parados passaram de R$ 2 milhões em faturamento no primeiro ano.',
+    a: 'Sim. Reativação é uma das frentes em que mais atuamos. Em uma operação de varejo multicanal, quatro marketplaces parados passaram de R$ 2 milhões em faturamento no primeiro ano.',
   },
   {
     q: 'A verba de Ads está incluída no valor?',
@@ -630,7 +900,7 @@ export const faq = [
   },
   {
     q: 'Vocês desenvolvem para empresas que não são e-commerce?',
-    a: 'Sim. Sites institucionais, CRMs e sistemas internos atendem qualquer segmento. A Nobre Brasil, indústria de aquecimento e automação, é um exemplo.',
+    a: 'Sim. Sites institucionais, CRMs e sistemas internos atendem qualquer segmento. Um exemplo é o Kairos CRM, nosso sistema comercial, em uso numa indústria de aquecimento e automação, que também ganhou um site institucional novo.',
   },
   {
     q: 'Em quanto tempo aparecem resultados?',

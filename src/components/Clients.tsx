@@ -5,7 +5,7 @@ import { ArrowIcon } from './Icons';
 import { LinkButton } from './ui';
 
 export function openCase(slug: string) {
-  window.dispatchEvent(new CustomEvent('vlr:open-case', { detail: slug }));
+  window.dispatchEvent(new CustomEvent('kf:open-case', { detail: slug }));
 }
 
 export function Clients() {
@@ -28,7 +28,7 @@ export function Clients() {
       <div className="container">
         <div className="clients-head reveal">
           <h2 id="clientes-title" className="sr-only">
-            Clientes
+            Segmentos atendidos
           </h2>
           <p className="lead-center">{clientsIntro}</p>
           <LinkButton href="#cases" variant="outline">

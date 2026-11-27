@@ -1,11 +1,13 @@
-# VLR Commerce & Tech · site institucional
+# Kairos · site institucional
 
 React + TypeScript (Vite), com Lenis para a rolagem suave.
 
-Paleta: `#051F20` `#0B2B26` `#163832` `#235347` `#8EB69B` `#DAF1DE`.
-Fontes: Archivo expandida (títulos grandes), Satoshi (texto, via Fontshare) e Geist Mono (rótulos).
+Paleta: Ink `#0B0F14` (texto e blocos escuros), Navy `#0B1A5C` (profundidade), Royal `#2F5BFF`
+(destaque principal), Lime `#D4F53C` (botões de ação sobre fundo escuro) e branco, com o fundo da página
+em `#F3F5FC`. Ritmo: fundo claro e blocos escuros arredondados que se alternam.
+Fontes (Google Fonts, uso comercial livre): Schibsted Grotesk (títulos, números e texto) e IBM Plex Mono (rótulos). O logo usa Anton, já convertida em contornos nos arquivos da marca. Animações do topo com GSAP (ScrollTrigger), sincronizado com a rolagem suave (Lenis).
 
-Efeitos: nome gigante com a foto sobreposta que se abre ao rolar, blocos claros com entalhe,
+Efeitos: nome gigante com o card da marca que se abre ao rolar, blocos claros com entalhe,
 letras que entram uma a uma, botões com texto que rola, lista de clientes com prévia que segue o
 cursor, carrossel de cases arrastável com modal de detalhes e parallax. Tudo é desligado
 automaticamente para quem usa "reduzir movimento" no sistema.
@@ -45,37 +47,83 @@ Os arquivos finais ficam na pasta `dist/`.
 
 ## Antes de publicar
 
-- [ ] Conferir a descrição do **CRM da Nobre Brasil** em `content.ts` (módulos e tecnologias).
+- [ ] Conferir os textos do **Kairos CRM** (`kairosCrm` e o case `kairos-crm` em `content.ts`).
 - [ ] Preencher `company.cnpj` quando o CNPJ estiver ativo.
 - [ ] Revisar os preços dos planos (`pricing` em `content.ts`).
 - [ ] Adicionar depoimentos reais, com autorização dos clientes (`testimonials`).
-- [ ] Trocar a foto pela versão de terno, se gerar uma (veja abaixo).
+- [ ] Verificar o nome Kairos no INPI (classes 35 e 42), domínio e redes sociais.
 
-## Foto
+## Marca
 
-A foto em uso (`public/img/luiz-vilarinho-duotone.webp`) é a original com o fundo removido
-e duotone na paleta verde. O rosto não foi alterado. Também há versões em preto e branco
-(`luiz-vilarinho.webp`) e colorida (`luiz-vilarinho-cor.webp`) na mesma pasta.
+**Kairos** vem do grego *kairós* (καιρός), o momento oportuno. Os gregos tinham duas palavras
+para tempo: *chronos*, o tempo do relógio, e *kairós*, o instante certo de agir. A marca promete
+o segundo: agir no preço, no estoque ou na campanha na hora em que os dados pedem.
 
-Para a versão de terno com braços cruzados, use um editor de imagem com IA
-(por exemplo, Gemini ou ChatGPT), envie a foto original e use este prompt:
+O símbolo é um "K" desenhado como ampulheta: as barras de cima e de baixo, a haste e o braço
+formam a moldura, e a areia caindo dentro do vidro marca o tempo. A areia leva a cor de
+destaque: Lime sobre fundo escuro, Royal sobre fundo claro.
 
-> Use a foto enviada como referência exata do rosto. Mantenha 100% o rosto, a pele, o cabelo
-> cacheado, a barba e a cor dos olhos, sem suavizar, sem retocar e sem alterar traços.
-> Retrato profissional de meio corpo, homem de braços cruzados, vestindo terno preto slim
-> de corte moderno e camisa preta sem gravata. Fundo preto liso. Iluminação de estúdio
-> lateral suave a 45 graus, com leve luz de recorte nos ombros. Alto contraste, estilo
-> retrato corporativo editorial. Enquadramento vertical 4:5, cabeça no terço superior,
-> olhando para a câmera, expressão séria e confiante. Fotorrealista.
+Arquivos em `public/brand/`, com o texto já convertido em contornos:
 
-Salve o resultado em `public/img/` (proporção 4:5, por exemplo 960 x 1200 px)
-e ajuste `about.photo` em `src/data/content.ts`.
+| Arquivo | Uso |
+| --- | --- |
+| `kairos-icone.svg` / `.png` | Ícone quadrado escuro (favicon, avatar, app) |
+| `kairos-icone-claro.svg` / `.png` | Ícone quadrado claro |
+| `kairos-simbolo-para-fundo-escuro.svg` / `.png` | Só a ampulheta-K, sobre fundos escuros |
+| `kairos-simbolo-para-fundo-claro.svg` / `.png` | Só a ampulheta-K, sobre fundos claros |
+| `kairos-simbolo-mono-preto.svg` | Ampulheta-K em uma cor só |
+| `kairos-logo-para-fundo-escuro.svg` / `.png` | Logo horizontal sobre fundos escuros |
+| `kairos-logo-para-fundo-claro.svg` / `.png` | Logo horizontal sobre fundos claros |
+| `kairos-logo-mono-preto.svg` | Logo em uma cor só (documentos, carimbos, impressão) |
+| `kairos-og.png` | Imagem de compartilhamento em redes e WhatsApp (1200 x 630) |
+
+O símbolo foi redesenhado com formas geométricas a partir do desenho original (mesmas proporções),
+então as bordas ficam limpas em qualquer tamanho. O nome "KAIROS" usa Anton em maiúsculas com
+espaçamento de 12%, já convertida em contornos. No site, o símbolo vem de
+`src/components/kairosMarkPaths.ts`(os mesmos traçados dos arquivos acima).
+
+## Imagens dos trabalhos
+
+Ficam em `public/img/photos/` e `public/img/cases/`.
+
+- **Prints reais** (marcados com "Print real" no site): site da Nobre Brasil, site da Rô Vilari
+  e a tela do SafeBus (tirada do vídeo de demonstração no YouTube).
+- **Kairos CRM** (`public/img/crm/`): prints do sistema rodando em modo de demonstração, com a marca Kairos.
+  Nomes de empresas prospectadas e telefones foram trocados por fictícios. Cada tela tem a versão grande
+  (2000 px) e a `-1000`.
+- **Fotos de banco**: domínio público (CC0), encontradas pelo Openverse. Não exigem crédito, mas a
+  origem de cada uma está registrada em `public/img/photos/CREDITOS.json`.
+
+Para trocar uma imagem, substitua o arquivo mantendo o nome ou ajuste o caminho em
+`src/data/content.ts`.
+
+## Fotos pessoais
+
+O site não usa foto pessoal no momento. As versões tratadas da foto do fundador ficam em
+`fotos/`, fora da pasta `public/`, então não são publicadas.
 
 ## Publicar
 
 Funciona em qualquer hospedagem de site estático:
 
-- **Render** (Static Site): comando de build `npm run build`, pasta de publicação `dist`.
-- **Vercel** ou **Netlify**: importe o repositório. Elas detectam o Vite sozinhas.
+- **Render** (Static Site): comando de build `npm run build`, pasta de publicação `dist`. Em
+  **Redirects/Rewrites**, adicione a regra `/*` → `/index.html` (tipo **Rewrite**).
+- **Vercel** ou **Netlify**: importe o repositório. Elas detectam o Vite sozinhas, e a regra de páginas já
+  está em `vercel.json` e `public/_redirects`.
+
+O site tem páginas próprias (`/servicos/...` e `/trabalhos/...`). A regra acima faz quem abre um desses
+endereços direto, ou atualiza a página, receber o site em vez de um erro 404.
 
 Depois, aponte o seu domínio nas configurações da hospedagem.
+
+## Páginas
+
+| Endereço | Conteúdo |
+|---|---|
+| `/` | Página inicial |
+| `/servicos/<slug>` | Um serviço (slug em `services`, no `content.ts`) |
+| `/trabalhos/<slug>` | Um trabalho (slug em `cases`, no `content.ts`) |
+| `/trabalhos/kairos-crm` | Kairos CRM: tour pelas telas, claro e escuro, celular e módulos (`product` no case) |
+
+Clicar num serviço ou trabalho abre a prévia; o botão **Saiba mais** leva à página completa. Para criar uma
+página nova, basta adicionar o item em `src/data/content.ts`.

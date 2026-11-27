@@ -131,7 +131,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-mark" data-progress="view" aria-hidden="true">
-        <span>VLR</span>
+        <span>kairos</span>
       </div>
     </footer>
   );

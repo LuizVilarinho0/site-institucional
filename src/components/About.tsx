@@ -1,34 +1,39 @@
 import { about, company } from '../data/content';
-import { GitHubIcon, LinkedInIcon } from './Icons';
-import { LinkButton, MonoBar, TwoTone } from './ui';
+import { KairosMark } from './Brand';
+import { MonoBar, TwoTone } from './ui';
 
 export function About() {
   return (
     <section id="sobre" className="about" aria-labelledby="sobre-title">
       <div className="container">
-        <MonoBar left="Fundador" center={company.name} right={company.founder} />
+        <MonoBar left="Sobre" center={company.name} right="E-commerce · Desenvolvimento" />
 
         <div className="about-statement reveal">
-          <TwoTone id="sobre-title" lines={['Operação e engenharia', 'na mesma cabeça.']} className="display-lg" />
+          <TwoTone id="sobre-title" lines={['A hora certa de agir', 'vem dos dados.']} className="display-lg" />
         </div>
 
         <div className="about-grid">
-          <figure className="about-photo reveal">
-            <div className="about-photo-inner" data-speed="-0.06">
-              <img
-                src={about.photo}
-                alt={`${company.founder}, fundador da ${company.name}`}
-                width={960}
-                height={1200}
-                loading="lazy"
-                decoding="async"
-              />
+          {/* Card com o significado do nome (no lugar de foto). */}
+          <aside className="name-card reveal" aria-label="O significado de Kairos">
+            <div className="name-card-top">
+              <KairosMark height={64} />
+              <span className="mono">καιρός · kairós</span>
             </div>
-            <figcaption>
-              <strong>{company.founder}</strong>
-              <span className="mono">{about.role}</span>
-            </figcaption>
-          </figure>
+            <dl className="name-card-words">
+              {about.brand.map((b) => (
+                <div key={b.word} className="name-word">
+                  <dt>
+                    <span className="name-word-en">{b.word}</span>
+                    <span className="mono name-word-pt">{b.translation}</span>
+                  </dt>
+                  <dd>
+                    <p>{b.meaning}</p>
+                    <p className="name-word-practice">{b.inPractice}</p>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
 
           <div className="about-text">
             {about.paragraphs.map((p, i) => (
@@ -46,14 +51,14 @@ export function About() {
               ))}
             </dl>
 
-            <div className="timeline reveal">
-              <h3 className="mono">Trajetória</h3>
+            <div className="principles reveal">
+              <h3 className="mono">Como trabalhamos</h3>
               <ol>
-                {about.timeline.map((t) => (
-                  <li key={t.org}>
-                    <span className="mono tl-period">{t.period}</span>
-                    <span className="tl-org">{t.org}</span>
-                    <span className="tl-what">{t.what}</span>
+                {about.principles.map((p, i) => (
+                  <li key={p.title}>
+                    <span className="mono principle-num">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="principle-title">{p.title}</span>
+                    <span className="principle-text">{p.text}</span>
                   </li>
                 ))}
               </ol>
@@ -70,15 +75,6 @@ export function About() {
                   </ul>
                 </div>
               ))}
-            </div>
-
-            <div className="about-links reveal">
-              <LinkButton href={company.social.linkedin} variant="outline" icon={<LinkedInIcon size={16} />}>
-                LinkedIn
-              </LinkButton>
-              <LinkButton href={company.social.github} variant="outline" icon={<GitHubIcon size={16} />}>
-                GitHub
-              </LinkButton>
             </div>
           </div>
         </div>

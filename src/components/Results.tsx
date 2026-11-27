@@ -1,96 +1,77 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { cases, type Case } from '../data/content';
-import { lenis } from '../hooks/useSmoothScroll';
 import { CaseCover } from './CaseCover';
-import { ArrowIcon, CheckIcon, ChevronIcon, CloseIcon } from './Icons';
-import { MonoBar, TwoTone } from './ui';
+import { ArrowIcon, CheckIcon, ChevronIcon } from './Icons';
+import { PreviewDialog } from './Preview';
+import { LinkButton, MonoBar, TwoTone } from './ui';
 
 type Filter = 'all' | 'commerce' | 'tech';
 
 const FILTERS: { id: Filter; label: string }[] = [
   { id: 'all', label: 'Todos' },
-  { id: 'commerce', label: 'Commerce' },
-  { id: 'tech', label: 'Tech' },
+  { id: 'commerce', label: 'E-commerce' },
+  { id: 'tech', label: 'Desenvolvimento' },
 ];
 
-const unitLabel = { commerce: 'Commerce', tech: 'Tech' } as const;
+const unitLabel = { commerce: 'E-commerce', tech: 'Desenvolvimento' } as const;
+
+export const caseUrl = (slug: string) => `/trabalhos/${slug}`;
 
 function CaseModal({ item, onClose }: { item: Case | null; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (item && !d.open) {
-      d.showModal();
-      lenis?.stop();
-    } else if (!item && d.open) {
-      d.close();
-    }
-  }, [item]);
-
   return (
-    <dialog
-      ref={ref}
-      className="case-modal"
-      aria-labelledby="case-modal-title"
-      data-lenis-prevent
-      onClose={() => {
-        lenis?.start();
-        onClose();
-      }}
-      onClick={(e) => e.target === ref.current && ref.current?.close()}
+    <PreviewDialog
+      open={!!item}
+      onClose={onClose}
+      labelledBy="case-modal-title"
+      cover={item && <CaseCover cover={item.cover} />}
     >
       {item && (
-        <article className="cm">
-          <button type="button" className="cm-close" onClick={() => ref.current?.close()} aria-label="Fechar">
-            <CloseIcon />
-          </button>
-          <div className="cm-cover">
-            <CaseCover cover={item.cover} />
+        <>
+          <div className="cm-meta mono">
+            <span>{item.client}</span>
+            <span>{item.period}</span>
           </div>
-          <div className="cm-body">
-            <div className="cm-meta mono">
-              <span>{item.client}</span>
-              <span>{item.period}</span>
-            </div>
-            <h3 id="case-modal-title" className="cm-title">
-              {item.title}
-            </h3>
-            <p className="mono cm-role">
-              {unitLabel[item.unit]} · {item.role}
+          <h3 id="case-modal-title" className="cm-title">
+            {item.title}
+          </h3>
+          <p className="mono cm-role">
+            {unitLabel[item.unit]} · {item.role}
+          </p>
+          {item.metric && (
+            <p className="cm-metric">
+              <strong>{item.metric.value}</strong>
+              <span>{item.metric.label}</span>
             </p>
-            {item.metric && (
-              <p className="cm-metric">
-                <strong>{item.metric.value}</strong>
-                <span>{item.metric.label}</span>
-              </p>
-            )}
-            <p className="cm-summary">{item.summary}</p>
-            <h4 className="mono cm-h">Entregas</h4>
-            <ul className="check-list">
-              {item.delivered.map((d) => (
-                <li key={d}>
-                  <CheckIcon size={14} />
-                  {d}
-                </li>
-              ))}
-            </ul>
-            <h4 className="mono cm-h">Stack e canais</h4>
-            <ul className="chips">
-              {item.stack.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
+          )}
+          <p className="cm-summary">{item.summary}</p>
+          <h4 className="mono cm-h">Entregas</h4>
+          <ul className="check-list">
+            {item.delivered.map((d) => (
+              <li key={d}>
+                <CheckIcon size={14} />
+                {d}
+              </li>
+            ))}
+          </ul>
+          <h4 className="mono cm-h">Stack e canais</h4>
+          <ul className="chips">
+            {item.stack.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+          <div className="cm-actions">
+            <LinkButton href={caseUrl(item.slug)} icon={<ArrowIcon />}>
+              Saiba mais
+            </LinkButton>
             {item.link && (
               <a className="cm-link" href={item.link.href} target="_blank" rel="noopener noreferrer">
                 {item.link.label} <ArrowIcon size={14} />
               </a>
             )}
           </div>
-        </article>
+        </>
       )}
-    </dialog>
+    </PreviewDialog>
   );
 }
 
@@ -109,8 +90,8 @@ export function Results() {
       const found = cases.find((c) => c.slug === slug);
       if (found) setOpen(found);
     };
-    window.addEventListener('vlr:open-case', onOpen);
-    return () => window.removeEventListener('vlr:open-case', onOpen);
+    window.addEventListener('kf:open-case', onOpen);
+    return () => window.removeEventListener('kf:open-case', onOpen);
   }, []);
 
   useEffect(() => {
@@ -128,7 +109,12 @@ export function Results() {
   // Arrastar com o mouse (no toque, a rolagem nativa já funciona).
   const onDown = (e: PointerEvent) => {
     if (e.pointerType !== 'mouse' || !trackRef.current) return;
-    drag.current = { down: true, x: e.clientX, left: trackRef.current.scrollLeft, moved: false };
+    drag.current = {
+      down: true,
+      x: e.clientX,
+      left: trackRef.current.scrollLeft,
+      moved: false,
+    };
   };
   const onMove = (e: PointerEvent) => {
     const d = drag.current;

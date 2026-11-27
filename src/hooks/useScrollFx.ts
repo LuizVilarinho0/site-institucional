@@ -7,8 +7,10 @@ import { useEffect } from 'react';
  * - [data-progress="view"] --p vai de 0 (entrando por baixo) a 1 (centro do elemento no centro da tela).
  * - [data-speed]           parallax vertical (ex.: data-speed="0.15").
  * - .reveal                ganha .is-visible ao entrar na tela (uma vez).
+ *
+ * Recebe a página atual para recomeçar quando o conteúdo muda de rota.
  */
-export function useScrollFx(): void {
+export function useScrollFx(page = ''): void {
   useEffect(() => {
     const root = document.documentElement;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,5 +83,6 @@ export function useScrollFx(): void {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+    // Refaz a busca dos elementos a cada página nova.
+  }, [page]);
 }
