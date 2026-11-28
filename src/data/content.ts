@@ -1,5 +1,8 @@
 // Todo o texto do site fica aqui. Edite este arquivo para mudar conteúdo sem mexer nos componentes.
 
+/** Caminho de um arquivo de public/, respeitando o endereço base do site (ex.: GitHub Pages em /site-institucional/). */
+export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, '');
+
 /* ------------------------------------------------------------------ */
 /* Empresa e contato                                                   */
 /* ------------------------------------------------------------------ */
@@ -54,9 +57,9 @@ export const hero = {
   lead: 'A Kairos gere marketplaces e desenvolve sites, sistemas e automações para empresas que querem crescer com margem, do catálogo ao CRM.',
   // Foto CC0 (Thomas Elliott, Wikimedia Commons). Decorativa: o texto do hero já diz tudo.
   image: {
-    src: '/img/photos/hero-noite.webp',
-    srcSmall: '/img/photos/hero-noite-1280.webp',
-    srcMobile: '/img/photos/hero-noite-mobile.webp',
+    src: asset('/img/photos/hero-noite.webp'),
+    srcSmall: asset('/img/photos/hero-noite-1280.webp'),
+    srcMobile: asset('/img/photos/hero-noite-mobile.webp'),
   },
   // Números do rodapé do hero (mesmos dados das métricas, em versão curta).
   stats: [
@@ -66,10 +69,10 @@ export const hero = {
   ],
   // Logos oficiais (Wikimedia Commons e Simple Icons), usadas só para indicar os canais em que operamos.
   channelLogos: [
-    { name: 'Mercado Livre', src: '/img/marcas/mercado-livre.svg', key: 'ml' },
-    { name: 'Shopee', src: '/img/marcas/shopee.svg', key: 'shopee' },
-    { name: 'Amazon', src: '/img/marcas/amazon.svg', key: 'amazon' },
-    { name: 'Magalu', src: '/img/marcas/magalu.svg', key: 'magalu' },
+    { name: 'Mercado Livre', src: asset('/img/marcas/mercado-livre.svg'), key: 'ml' },
+    { name: 'Shopee', src: asset('/img/marcas/shopee.svg'), key: 'shopee' },
+    { name: 'Amazon', src: asset('/img/marcas/amazon.svg'), key: 'amazon' },
+    { name: 'Magalu', src: asset('/img/marcas/magalu.svg'), key: 'magalu' },
   ],
 };
 
@@ -159,7 +162,7 @@ export const services: Service[] = [
       'Reputação, prazos, reclamações e mediações',
       'Curva ABC, giro e ruptura; integração com Bling e NF-e',
     ],
-    image: { src: '/img/photos/servico-commerce.webp', alt: 'Carrinho de compras com caixas sobre um notebook aberto em uma loja online' },
+    image: { src: asset('/img/photos/servico-commerce.webp'), alt: 'Carrinho de compras com caixas sobre um notebook aberto em uma loja online' },
     cta: 'Agendar diagnóstico',
     message: messages.diagnostico,
     overview: [
@@ -192,7 +195,7 @@ export const services: Service[] = [
       'GA4, Search Console e pixel configurados',
       'Integrações: WhatsApp, Google Agenda e formulários SMTP',
     ],
-    image: { src: '/img/photos/servico-web.webp', alt: 'Pessoa trabalhando em um notebook' },
+    image: { src: asset('/img/photos/servico-web.webp'), alt: 'Pessoa trabalhando em um notebook' },
     cta: 'Orçar um site',
     message: messages.tecnologia,
     overview: [
@@ -225,7 +228,7 @@ export const services: Service[] = [
       'Rotinas em Python para preço, alertas de estoque e relatórios',
       'Visão computacional aplicada (OpenCV, YOLO)',
     ],
-    image: { src: '/img/photos/servico-sistemas.webp', alt: 'Notebook exibindo um painel de indicadores' },
+    image: { src: asset('/img/photos/servico-sistemas.webp'), alt: 'Notebook exibindo um painel de indicadores' },
     cta: 'Orçar um sistema',
     message: messages.tecnologia,
     overview: [
@@ -290,8 +293,8 @@ export type Product = {
 };
 
 const crmShot = (name: string, alt: string): Shot => ({
-  src: `/img/crm/${name}.webp`,
-  srcSmall: `/img/crm/${name}-1000.webp`,
+  src: asset(`/img/crm/${name}.webp`),
+  srcSmall: asset(`/img/crm/${name}-1000.webp`),
   alt,
 });
 
@@ -354,9 +357,9 @@ export const kairosCrm: Product = {
     dark: crmShot('dashboard-escuro', 'Dashboard do Kairos CRM no tema escuro'),
   },
   phones: [
-    { src: '/img/crm/celular-inicio.webp', alt: 'Tela inicial do Kairos CRM no celular' },
-    { src: '/img/crm/celular-painel.webp', alt: 'Dashboard do Kairos CRM no celular' },
-    { src: '/img/crm/celular-ficha-lead.webp', alt: 'Ficha de um lead no Kairos CRM pelo celular' },
+    { src: asset('/img/crm/celular-inicio.webp'), alt: 'Tela inicial do Kairos CRM no celular' },
+    { src: asset('/img/crm/celular-painel.webp'), alt: 'Dashboard do Kairos CRM no celular' },
+    { src: asset('/img/crm/celular-ficha-lead.webp'), alt: 'Ficha de um lead no Kairos CRM pelo celular' },
   ],
   modules: [
     {
@@ -433,7 +436,7 @@ export const cases: Case[] = [
     stack: ['React + TypeScript', 'Python (FastAPI)', 'PostgreSQL', 'PWA', 'OAuth 2.1', 'MCP (IA)', 'Integração com ERP'],
     cover: {
       kind: 'image',
-      src: '/img/crm/dashboard-1000.webp',
+      src: asset('/img/crm/dashboard-1000.webp'),
       alt: 'Dashboard do Kairos CRM com vendas do mês, meta e ranking da equipe',
       real: true,
     },
@@ -462,7 +465,7 @@ export const cases: Case[] = [
     ],
     stack: ['Vite', 'Pré-renderização', 'SEO técnico', 'GA4'],
     link: { href: 'https://gruponobrebrasil.com/', label: 'Ver site no ar' },
-    cover: { kind: 'image', src: '/img/photos/nobre-site.webp', alt: 'Página inicial do site institucional da indústria', real: true },
+    cover: { kind: 'image', src: asset('/img/photos/nobre-site.webp'), alt: 'Página inicial do site institucional da indústria', real: true },
     featured: true,
   },
   {
@@ -486,7 +489,7 @@ export const cases: Case[] = [
     ],
     stack: ['Shopee', 'Amazon', 'Magalu', 'B2W', 'Bling', 'NF-e'],
     metric: { value: 'R$ 2M+', label: 'faturados no primeiro ano' },
-    cover: { kind: 'image', src: '/img/photos/tec-print.webp', alt: 'Centro de distribuição com pedidos sendo separados' },
+    cover: { kind: 'image', src: asset('/img/photos/tec-print.webp'), alt: 'Centro de distribuição com pedidos sendo separados' },
     featured: true,
   },
   {
@@ -510,7 +513,7 @@ export const cases: Case[] = [
     ],
     stack: ['Mercado Livre', 'Full', 'Precificação', 'Fluxo de caixa'],
     metric: { value: '< 90 dias', label: 'até a liberação do Full' },
-    cover: { kind: 'image', src: '/img/photos/mlj-store.webp', alt: 'Compra sendo feita em uma loja online pelo celular' },
+    cover: { kind: 'image', src: asset('/img/photos/mlj-store.webp'), alt: 'Compra sendo feita em uma loja online pelo celular' },
     featured: true,
   },
   {
@@ -533,7 +536,7 @@ export const cases: Case[] = [
       'Formulário com envio SMTP e proteção contra robôs',
     ],
     stack: ['React', 'TypeScript', 'Vite', 'PHP', 'Google Calendar API'],
-    cover: { kind: 'image', src: '/img/cases/rovilari.webp', alt: 'Página inicial do site de uma cantora', real: true },
+    cover: { kind: 'image', src: asset('/img/cases/rovilari.webp'), alt: 'Página inicial do site de uma cantora', real: true },
   },
   {
     slug: 'embarque-por-reconhecimento-facial',
@@ -556,7 +559,7 @@ export const cases: Case[] = [
     ],
     stack: ['Python', 'OpenCV', 'YOLOv8', 'DeepFace', 'MySQL', 'PySide6'],
     link: { href: 'https://www.youtube.com/watch?v=lbcazQpTB08', label: 'Ver demonstração' },
-    cover: { kind: 'image', src: '/img/photos/safebus.webp', alt: 'Tela do SafeBus reconhecendo um aluno na câmera', real: true },
+    cover: { kind: 'image', src: asset('/img/photos/safebus.webp'), alt: 'Tela do SafeBus reconhecendo um aluno na câmera', real: true },
   },
   {
     slug: 'monitoramento-com-alerta',
@@ -579,7 +582,7 @@ export const cases: Case[] = [
     ],
     stack: ['Python', 'OpenCV', 'PostgreSQL', 'Telegram Bot API', 'RTSP'],
     link: { href: 'https://github.com/LuizVilarinho0/safehome', label: 'Código no GitHub' },
-    cover: { kind: 'image', src: '/img/photos/safehome.webp', alt: 'Câmera de segurança instalada em uma parede' },
+    cover: { kind: 'image', src: asset('/img/photos/safehome.webp'), alt: 'Câmera de segurança instalada em uma parede' },
   },
   {
     slug: 'midia-paga-para-agencia',
@@ -600,7 +603,7 @@ export const cases: Case[] = [
       'Análise de desempenho e reporte ao cliente',
     ],
     stack: ['Meta Ads', 'Google Ads', 'Análise de desempenho'],
-    cover: { kind: 'image', src: '/img/photos/nova-singular.webp', alt: 'Notebook com gráficos de desempenho de campanhas' },
+    cover: { kind: 'image', src: asset('/img/photos/nova-singular.webp'), alt: 'Notebook com gráficos de desempenho de campanhas' },
   },
   {
     slug: 'organizador-de-arquivos',
@@ -621,7 +624,7 @@ export const cases: Case[] = [
     ],
     stack: ['Python', 'pytest', 'mypy', 'argparse'],
     link: { href: 'https://github.com/LuizVilarinho0/File-Organizer-Automa-o-de-Arquivos', label: 'Código no GitHub' },
-    cover: { kind: 'image', src: '/img/photos/file-organizer.webp', alt: 'Código em uma tela escura' },
+    cover: { kind: 'image', src: asset('/img/photos/file-organizer.webp'), alt: 'Código em uma tela escura' },
   },
 ];
 

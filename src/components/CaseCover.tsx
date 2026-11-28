@@ -1,4 +1,4 @@
-import type { Case, CoverMock } from '../data/content';
+import { asset, type Case, type CoverMock } from '../data/content';
 
 /** Capas ilustrativas desenhadas em código, no estilo do site. */
 function Mock({ mock }: { mock: CoverMock }) {
@@ -52,7 +52,7 @@ function Mock({ mock }: { mock: CoverMock }) {
               <span className="mock-line short" />
               <span className="mock-btn" />
             </div>
-            <img src="/img/cases/nobre-fachada.webp" alt="" loading="lazy" decoding="async" width={400} height={400} />
+            <img src={asset('/img/cases/nobre-fachada.webp')} alt="" loading="lazy" decoding="async" width={400} height={400} />
           </div>
         </div>
       );

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { ScrollTrigger } from '../lib/gsap';
 import { lenis, scrollToHash } from './useSmoothScroll';
@@ -23,6 +23,9 @@ export function useRouteScroll(): void {
   const location = useLocation();
   const navigate = useNavigate();
   const navType = useNavigationType();
+  // Caminho atual sem o endereço base (o roteador já o remove).
+  const pathRef = useRef(location.pathname);
+  pathRef.current = location.pathname;
 
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -47,7 +50,7 @@ export function useRouteScroll(): void {
 
       e.preventDefault();
       const url = new URL(href, window.location.origin);
-      if (url.pathname === window.location.pathname) {
+      if (url.pathname === pathRef.current) {
         if (url.hash) {
           scrollToHash(url.hash);
           history.replaceState(history.state, '', url.hash);
