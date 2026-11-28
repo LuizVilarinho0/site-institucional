@@ -1,5 +1,5 @@
 import { about, company } from '../data/content';
-import { KairosMark } from './Brand';
+import { KairosDrop } from './Brand';
 import { MonoBar, TwoTone } from './ui';
 
 export function About() {
@@ -16,7 +16,7 @@ export function About() {
           {/* Card com o significado do nome (no lugar de foto). */}
           <aside className="name-card reveal" aria-label="O significado de Kairos">
             <div className="name-card-top">
-              <KairosMark height={64} />
+              <KairosDrop height={60} />
               <span className="mono">καιρός · kairós</span>
             </div>
             <dl className="name-card-words">

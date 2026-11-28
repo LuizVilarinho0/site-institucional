@@ -1,70 +1,64 @@
-import { useId } from 'react';
-import {
-  MARK_ARM,
-  MARK_DROP,
-  MARK_FRAME,
-  MARK_GLASS,
-  MARK_H,
-  MARK_SAND_BOTTOM,
-  MARK_SAND_TOP,
-  MARK_W,
-} from './kairosMarkPaths';
+import { DROP_PATH, DROP_RATIO, DROP_VIEWBOX, LOGO_DROP, LOGO_VIEWBOX, LOGO_WORD } from './kairosLogoPaths';
 
 /**
- * Símbolo da Kairos: um K desenhado como ampulheta. Barras, haste e braço formam
- * a moldura; a areia caindo marca o tempo (kairós: o momento certo de agir).
+ * Marca Kairos: "kairos" em minúsculas com uma gota dourada no lugar do pingo do "i".
+ * A gota é o instante decisivo (kairós: o momento certo de agir).
  */
-export function KairosMark({
+
+/** Só a gota (card "Sobre", ícones). */
+export function KairosDrop({
   height = 32,
-  frame = 'var(--mark-frame)',
-  sand = 'var(--mark-sand)',
+  fill = 'var(--gold)',
   className = '',
-  title,
 }: {
   height?: number;
-  frame?: string;
-  sand?: string;
+  fill?: string;
   className?: string;
-  title?: string;
 }) {
-  const clip = useId();
   return (
     <svg
       className={className}
-      viewBox={`0 0 ${MARK_W} ${MARK_H}`}
+      viewBox={DROP_VIEWBOX}
       height={height}
-      width={Math.round((MARK_W / MARK_H) * height)}
-      role={title ? 'img' : undefined}
-      aria-label={title}
-      aria-hidden={title ? undefined : true}
+      width={Math.round(DROP_RATIO * height)}
+      aria-hidden="true"
     >
-      <clipPath id={clip}>
-        <path d={MARK_GLASS} />
-      </clipPath>
-      <g fill={frame}>
-        {MARK_FRAME.map((r) => (
-          <rect key={`${r.x}-${r.y}`} x={r.x} y={r.y} width={r.width} height={r.height} rx={r.rx} />
-        ))}
-        <path d={MARK_ARM} />
-      </g>
-      <g fill={sand} clipPath={`url(#${clip})`}>
-        <path d={MARK_SAND_TOP} />
-        <rect x="103" y="236" width="8" height="52" rx="4" />
-        <path d={MARK_SAND_BOTTOM} />
-      </g>
-      <g fill={sand}>
-        <path d={MARK_DROP} />
-        <circle cx="107" cy="340" r="4.5" />
-      </g>
+      <path d={DROP_PATH} fill={fill} />
     </svg>
   );
 }
 
-/** Logo horizontal (símbolo + KAIROS), do arquivo oficial da marca. */
+/** Logo completo (palavra + gota). A palavra herda a cor do texto, a gota é dourada. */
+export function Wordmark({
+  className = '',
+  word = 'currentColor',
+  drop = 'var(--gold)',
+  title,
+}: {
+  className?: string;
+  word?: string;
+  drop?: string;
+  title?: string;
+}) {
+  return (
+    <svg
+      className={className}
+      viewBox={LOGO_VIEWBOX}
+      role={title ? 'img' : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : true}
+    >
+      <path d={LOGO_WORD} fill={word} />
+      <path d={LOGO_DROP} fill={drop} />
+    </svg>
+  );
+}
+
+/** Logo do cabeçalho. */
 export function Logo() {
   return (
     <span className="logo">
-      <img src="/brand/kairos-logo-para-fundo-escuro.svg" alt="Kairos" width={77} height={26} />
+      <Wordmark />
     </span>
   );
 }

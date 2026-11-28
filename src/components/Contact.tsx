@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { company, contactForm, messages, nav, whatsappLink, WHATSAPP_DISPLAY } from '../data/content';
+import { Wordmark } from './Brand';
 import { GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from './Icons';
 import { Button, LinkButton, SplitText } from './ui';
 
@@ -131,7 +132,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-mark" data-progress="view" aria-hidden="true">
-        <span>kairos</span>
+        <Wordmark word="var(--mist)" />
       </div>
     </footer>
   );

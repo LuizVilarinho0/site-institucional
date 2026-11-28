@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Kairos">
+  <rect width="512" height="512" rx="112" fill="#16171B"/>
+  <g transform="translate(136 371.2) scale(0.3114)">
+    <path fill="#FFFFFF" d="M547-551L293-275L547 0L393 0L189-237L189 0L75 0L75-740L189-740L189-310L389-551L547-551Z"/>
+    <path fill="#D9A23F" d="M632.3 -210.2C646.3 -148.5 695.7 -102.6 695.7 -63.3A63.3 63.3 0 0 1 569 -63.3C569 -102.6 618.4 -148.5 632.3 -210.2Z"/>
+  </g>
+</svg>

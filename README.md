@@ -2,10 +2,11 @@
 
 React + TypeScript (Vite), com Lenis para a rolagem suave.
 
-Paleta: Ink `#0B0F14` (texto e blocos escuros), Navy `#0B1A5C` (profundidade), Royal `#2F5BFF`
-(destaque principal), Lime `#D4F53C` (botões de ação sobre fundo escuro) e branco, com o fundo da página
-em `#F3F5FC`. Ritmo: fundo claro e blocos escuros arredondados que se alternam.
-Fontes (Google Fonts, uso comercial livre): Schibsted Grotesk (títulos, números e texto) e IBM Plex Mono (rótulos). O logo usa Anton, já convertida em contornos nos arquivos da marca. Animações do topo com GSAP (ScrollTrigger), sincronizado com a rolagem suave (Lenis).
+Paleta (a mesma da logo): Tinta `#16171B` (texto e blocos escuros), Instante `#D9A23F` (o dourado
+da gota: botões e destaques) e Papel `#F4EFE6` (fundo da página). Para texto dourado sobre o Papel
+usa-se o tom mais fundo `#8A5F12`, que mantém o contraste de leitura. Ritmo: fundo claro e blocos
+escuros arredondados que se alternam.
+Fontes (Google Fonts, uso comercial livre): Schibsted Grotesk (títulos, números e texto) e IBM Plex Mono (rótulos). O logo usa Poppins Medium, já convertida em contornos nos arquivos da marca. Animações do topo com GSAP (ScrollTrigger), sincronizado com a rolagem suave (Lenis).
 
 Efeitos: nome gigante com o card da marca que se abre ao rolar, blocos claros com entalhe,
 letras que entram uma a uma, botões com texto que rola, lista de clientes com prévia que segue o
@@ -59,28 +60,27 @@ Os arquivos finais ficam na pasta `dist/`.
 para tempo: *chronos*, o tempo do relógio, e *kairós*, o instante certo de agir. A marca promete
 o segundo: agir no preço, no estoque ou na campanha na hora em que os dados pedem.
 
-O símbolo é um "K" desenhado como ampulheta: as barras de cima e de baixo, a haste e o braço
-formam a moldura, e a areia caindo dentro do vidro marca o tempo. A areia leva a cor de
-destaque: Lime sobre fundo escuro, Royal sobre fundo claro.
+O logo é a palavra "kairos" em minúsculas, com uma gota dourada no lugar do pingo do "i": a gota
+é o instante decisivo. A palavra vai em Tinta sobre fundos claros e em branco sobre fundos escuros;
+a gota é sempre dourada.
 
 Arquivos em `public/brand/`, com o texto já convertido em contornos:
 
 | Arquivo | Uso |
 | --- | --- |
-| `kairos-icone.svg` / `.png` | Ícone quadrado escuro (favicon, avatar, app) |
-| `kairos-icone-claro.svg` / `.png` | Ícone quadrado claro |
-| `kairos-simbolo-para-fundo-escuro.svg` / `.png` | Só a ampulheta-K, sobre fundos escuros |
-| `kairos-simbolo-para-fundo-claro.svg` / `.png` | Só a ampulheta-K, sobre fundos claros |
-| `kairos-simbolo-mono-preto.svg` | Ampulheta-K em uma cor só |
-| `kairos-logo-para-fundo-escuro.svg` / `.png` | Logo horizontal sobre fundos escuros |
-| `kairos-logo-para-fundo-claro.svg` / `.png` | Logo horizontal sobre fundos claros |
+| `kairos-logo-para-fundo-claro.svg` / `.png` | Logo sobre fundos claros (palavra em Tinta) |
+| `kairos-logo-para-fundo-escuro.svg` / `.png` | Logo sobre fundos escuros (palavra em branco) |
 | `kairos-logo-mono-preto.svg` | Logo em uma cor só (documentos, carimbos, impressão) |
+| `kairos-icone.svg` / `.png` | Ícone quadrado em Tinta com a gota (favicon, avatar, app) |
+| `kairos-icone-claro.svg` / `.png` | Ícone quadrado em Papel com a gota |
+| `kairos-icone-circulo.svg` / `.png` | Ícone redondo (perfis em redes sociais) |
+| `kairos-icone-k.svg` / `.png` | Ícone "k." com a gota no lugar do ponto |
+| `kairos-simbolo-gota.svg` / `.png` | Só a gota |
 | `kairos-og.png` | Imagem de compartilhamento em redes e WhatsApp (1200 x 630) |
 
-O símbolo foi redesenhado com formas geométricas a partir do desenho original (mesmas proporções),
-então as bordas ficam limpas em qualquer tamanho. O nome "KAIROS" usa Anton em maiúsculas com
-espaçamento de 12%, já convertida em contornos. No site, o símbolo vem de
-`src/components/kairosMarkPaths.ts`(os mesmos traçados dos arquivos acima).
+O logo foi redesenhado em vetor a partir da arte original: a palavra é Poppins Medium convertida em
+contornos e a gota é desenhada com curvas, então as bordas ficam limpas em qualquer tamanho. No site,
+os traçados vêm de `src/components/kairosLogoPaths.ts` (os mesmos dos arquivos acima).
 
 ## Imagens dos trabalhos
 

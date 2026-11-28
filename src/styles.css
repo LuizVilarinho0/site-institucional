@@ -1,41 +1,37 @@
 /* =========================================================
    Kairos · sistema visual
-   Paleta: Ink #0B0F14 · Navy #0B1A5C · Royal #2F5BFF · Lime #D4F53C · branco
+   Paleta: Tinta #16171B · Instante (dourado) #D9A23F · Papel #F4EFE6
    Ritmo: fundo claro e blocos escuros arredondados que se alternam.
    ========================================================= */
 :root {
   /* Paleta da marca */
-  --ink: #0b0f14;
-  --navy: #0b1a5c;
-  --royal: #2f5bff;
-  --lime: #d4f53c;
+  --ink: #16171b; /* Tinta */
+  --ink-2: #25262c; /* caixas dentro dos blocos escuros */
+  --gold: #d9a23f; /* Instante: a gota da logo */
+  --gold-deep: #8a5f12; /* dourado para texto sobre o Papel (contraste AA) */
+  --paper: #f4efe6; /* Papel: fundo da página */
   --white: #ffffff;
-  --paper: #f3f5fc; /* fundo da página (branco levemente azulado) */
-  --mist: #e3e7f6; /* superfícies internas e detalhes no claro */
+  --mist: #e7dfd1; /* superfícies internas e detalhes no claro */
 
   /* Papéis usados pelos componentes (fora dos blocos escuros) */
   --g900: var(--paper); /* fundo */
-  --g800: var(--white); /* superfícies */
+  --g800: #fbf8f2; /* superfícies */
   --g700: var(--mist); /* superfícies internas */
-  --g600: var(--royal); /* detalhes fortes: ícones, rótulos, contornos */
-  --g400: #6b7390; /* tom médio */
-  --g300: var(--royal); /* destaque e botões */
+  --g600: var(--gold-deep); /* detalhes fortes: rótulos, ícones, links */
+  --g400: #7c776d; /* tom médio */
+  --g300: var(--gold); /* preenchimentos de destaque e botões */
   --g100: var(--ink); /* texto */
 
-  --line: rgba(11, 15, 20, 0.1);
-  --line-2: rgba(11, 15, 20, 0.2);
-  --soft: #4a5270;
-  --negative: #e5484d;
+  --line: rgba(22, 23, 27, 0.1);
+  --line-2: rgba(22, 23, 27, 0.2);
+  --soft: #5f5a51;
+  --negative: #c8423b;
 
   /* Dentro dos blocos escuros (.sheet) */
   --s-ink: #ffffff;
-  --s-soft: #a9b1c9;
+  --s-soft: #a9a497;
   --s-line: rgba(255, 255, 255, 0.12);
   --s-line-2: rgba(255, 255, 255, 0.24);
-
-  /* Símbolo da marca: moldura e areia */
-  --mark-frame: var(--ink);
-  --mark-sand: var(--royal);
 
   --sans: 'Schibsted Grotesk', 'Helvetica Neue', system-ui, sans-serif;
   /* Display: a mesma grotesca no peso 900, com espaçamento apertado. */
@@ -119,11 +115,11 @@ button {
 
 ::selection {
   background: var(--g300);
-  color: var(--g900);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--g300);
+  outline: 2px solid var(--g600);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -158,7 +154,7 @@ button {
   z-index: 100;
   padding: 10px 16px;
   background: var(--g300);
-  color: var(--g900);
+  color: var(--ink);
   border-radius: 999px;
   font-weight: 500;
 }
@@ -303,10 +299,11 @@ button {
 /* Escuro (padrão) */
 .btn--solid {
   background: var(--g300);
-  color: var(--g900);
+  color: var(--ink);
 }
 .btn--solid:hover {
   background: var(--g100);
+  color: var(--g900);
 }
 .btn--outline {
   border-color: var(--line-2);
@@ -327,7 +324,7 @@ button {
 
 /* Claro (dentro dos blocos) */
 .sheet .btn--solid {
-  background: var(--lime);
+  background: var(--gold);
   color: var(--ink);
 }
 .sheet .btn--solid:hover {
@@ -534,7 +531,7 @@ button {
   height: 48px;
   padding: 0 18px;
   border-radius: 999px;
-  background: rgba(11, 15, 20, 0.86);
+  background: rgba(22, 23, 27, 0.86);
   border: 1px solid var(--line);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
@@ -563,13 +560,13 @@ button {
 }
 .nav-cta {
   background: var(--g300);
-  border-color: var(--g300);
-  color: var(--g900);
+  border-color: var(--g600);
+  color: var(--ink);
   transition: background 0.3s var(--ease);
 }
 .nav-cta:hover {
-  background: var(--lime);
-  border-color: var(--lime);
+  background: var(--white);
+  border-color: var(--white);
   color: var(--ink);
 }
 .nav-toggle {
@@ -603,11 +600,6 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-}
-.logo img {
-  display: block;
-  height: 26px;
-  width: auto;
 }
 
 /* Menu em tela cheia (mobile) */
@@ -702,9 +694,9 @@ button {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(11, 15, 20, 0.88) 0%, rgba(11, 15, 20, 0.55) 38%, rgba(11, 15, 20, 0) 70%),
-    linear-gradient(0deg, rgba(11, 15, 20, 0.85) 0%, rgba(11, 15, 20, 0) 34%),
-    linear-gradient(180deg, rgba(11, 15, 20, 0.55) 0%, rgba(11, 15, 20, 0) 22%);
+    linear-gradient(90deg, rgba(22, 23, 27, 0.88) 0%, rgba(22, 23, 27, 0.55) 38%, rgba(22, 23, 27, 0) 70%),
+    linear-gradient(0deg, rgba(22, 23, 27, 0.85) 0%, rgba(22, 23, 27, 0) 34%),
+    linear-gradient(180deg, rgba(22, 23, 27, 0.55) 0%, rgba(22, 23, 27, 0) 22%);
 }
 .hero-content {
   max-width: 1000px;
@@ -735,7 +727,7 @@ button {
   }
 }
 .hero-line.is-accent {
-  color: var(--lime);
+  color: var(--gold);
 }
 .hero-lead {
   margin-top: 26px;
@@ -751,7 +743,7 @@ button {
   gap: 10px;
 }
 .btn--light {
-  background: var(--lime);
+  background: var(--gold);
   color: var(--ink);
 }
 .btn--light:hover {
@@ -803,7 +795,7 @@ button {
   padding: 6px 18px 6px 6px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
-  background: rgba(11, 15, 20, 0.35);
+  background: rgba(22, 23, 27, 0.35);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   font-size: 13.5px;
@@ -860,9 +852,7 @@ button {
   border-radius: var(--radius);
   background: var(--g100);
   color: var(--s-ink);
-  --g600: #8ea6ff;
-  --mark-frame: var(--white);
-  --mark-sand: var(--lime);
+  --g600: var(--gold);
 }
 .notch {
   position: absolute;
@@ -1059,8 +1049,8 @@ button {
 }
 .client-row.is-hover .client-go {
   background: var(--g300);
-  border-color: var(--g300);
-  color: var(--g900);
+  border-color: var(--g600);
+  color: var(--ink);
   transform: rotate(45deg);
 }
 .client-preview {
@@ -1350,7 +1340,7 @@ button {
   gap: 7px;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(11, 15, 20, 0.78);
+  background: rgba(22, 23, 27, 0.78);
   backdrop-filter: blur(6px);
   color: var(--white);
   font-family: var(--mono);
@@ -1366,7 +1356,7 @@ button {
   background: var(--g300);
 }
 .unit-tag--commerce::before {
-  background: var(--lime);
+  background: var(--gold);
 }
 .pcard-metric {
   position: absolute;
@@ -1423,7 +1413,7 @@ button {
   animation: modal-in 0.6s var(--ease);
 }
 .case-modal::backdrop {
-  background: rgba(11, 15, 20, 0.72);
+  background: rgba(22, 23, 27, 0.72);
   backdrop-filter: blur(8px);
 }
 @keyframes modal-in {
@@ -1504,7 +1494,7 @@ button {
   font-weight: 700;
   font-size: 26px;
   line-height: 1;
-  color: var(--g300);
+  color: var(--g600);
 }
 .cm-summary {
   font-size: 16.5px;
@@ -1559,7 +1549,7 @@ button {
 }
 .mock-bar i {
   font-style: normal;
-  color: var(--g300);
+  color: var(--g600);
 }
 .mock-kanban {
   flex: 1;
@@ -1574,7 +1564,7 @@ button {
   gap: 6px;
   padding: 8px;
   border-radius: 8px;
-  background: rgba(11, 15, 20, 0.04);
+  background: rgba(22, 23, 27, 0.04);
   border: 1px solid var(--line);
   overflow: hidden;
 }
@@ -1594,7 +1584,7 @@ button {
   border: 1px solid var(--line);
 }
 .mock-col span.is-won {
-  border-color: var(--g300);
+  border-color: var(--g600);
 }
 .mock-col em {
   height: 4px;
@@ -1705,7 +1695,7 @@ button {
   font-size: 14px;
   font-weight: 500;
   background: var(--g300);
-  color: var(--g900);
+  color: var(--ink);
   box-shadow: 0 0 40px rgba(167, 175, 194, 0.35);
 }
 .hub-node {
@@ -1747,7 +1737,7 @@ button {
 }
 .mock-funnel span.is-hot {
   background: var(--g300);
-  border-color: var(--g300);
+  border-color: var(--g600);
 }
 .mock-funnel span.is-hot b,
 .mock-funnel span.is-hot i {
@@ -1829,7 +1819,7 @@ button {
   padding: 2px 6px;
   border-radius: 3px;
   background: var(--g300);
-  color: var(--g900);
+  color: var(--ink);
 }
 .person .box.no em {
   background: var(--negative);
@@ -1839,7 +1829,7 @@ button {
   bottom: 12px;
   left: 18px;
   font-size: 10.5px;
-  color: var(--g300);
+  color: var(--g600);
 }
 
 /* Alerta */
@@ -1912,7 +1902,7 @@ button {
 }
 .t-p,
 .t-ok {
-  color: var(--g300);
+  color: var(--g600);
 }
 .t-d {
   color: var(--g400);
@@ -2002,7 +1992,7 @@ button {
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--g300);
-  color: var(--g900);
+  color: var(--ink);
 }
 .plan-name {
   font-size: 22px;
@@ -2072,7 +2062,7 @@ button {
   background: var(--g900);
   border-color: var(--g900);
   color: var(--g100);
-  box-shadow: 0 40px 80px -40px rgba(11, 15, 20, 0.6);
+  box-shadow: 0 40px 80px -40px rgba(22, 23, 27, 0.6);
 }
 .plan.is-featured .plan-top,
 .plan.is-featured .plan-for,
@@ -2087,14 +2077,15 @@ button {
 }
 .plan.is-featured .check-list svg,
 .plan.is-featured .plan-extra {
-  color: var(--g300);
+  color: var(--g600);
 }
 .plan.is-featured .btn--solid {
   background: var(--g300);
-  color: var(--g900);
+  color: var(--ink);
 }
 .plan.is-featured .btn--solid:hover {
   background: var(--g100);
+  color: var(--g900);
 }
 .plans-note {
   margin-top: 28px;
@@ -2139,7 +2130,7 @@ button {
   background: var(--g800);
   border: 1px solid var(--line);
   overflow: hidden;
-  box-shadow: 0 50px 100px -40px rgba(11, 26, 92, 0.22);
+  box-shadow: 0 50px 100px -40px rgba(22, 23, 27, 0.22);
 }
 .calc-head {
   display: flex;
@@ -2216,7 +2207,7 @@ button {
     box-shadow 0.2s;
 }
 .field-input:focus-within {
-  border-color: var(--g300);
+  border-color: var(--g600);
   box-shadow: 0 0 0 3px rgba(167, 175, 194, 0.18);
 }
 .field-input.is-suffix {
@@ -2295,7 +2286,7 @@ button {
   background: var(--g400);
 }
 .seg-3 {
-  background: var(--navy);
+  background: var(--ink-2);
 }
 .seg-4 {
   background: var(--g600);
@@ -2353,7 +2344,7 @@ button {
   gap: 6px;
   font-size: 14px;
   font-weight: 500;
-  color: var(--g300);
+  color: var(--g600);
   white-space: nowrap;
 }
 .calc-link:hover {
@@ -2409,7 +2400,7 @@ button {
   padding: 3px 9px;
   border-radius: 999px;
   background: var(--g900);
-  color: var(--g300);
+  color: var(--g600);
 }
 .step-num {
   display: block;
@@ -2501,7 +2492,7 @@ button {
 }
 .name-word-pt {
   flex-basis: 100%;
-  color: var(--g300);
+  color: var(--g600);
 }
 .name-word dd {
   display: grid;
@@ -2570,7 +2561,7 @@ button {
   align-items: baseline;
 }
 .principle-num {
-  color: var(--royal);
+  color: var(--g600);
 }
 .principle-title {
   font-weight: 600;
@@ -2725,7 +2716,7 @@ button {
 .contact {
   position: relative;
   padding: clamp(150px, 15vw, 220px) 0 clamp(100px, 10vw, 140px);
-  background: radial-gradient(ellipse 60% 40% at 50% 30%, rgba(47, 91, 255, 0.14), transparent 70%);
+  background: radial-gradient(ellipse 60% 40% at 50% 30%, rgba(217, 162, 63, 0.14), transparent 70%);
 }
 .contact-head {
   display: grid;
@@ -2746,7 +2737,7 @@ button {
   letter-spacing: -0.01em;
 }
 .contact-title .split + .split {
-  color: var(--royal);
+  color: var(--g600);
 }
 .contact-actions {
   display: flex;
@@ -2818,7 +2809,7 @@ button {
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  border-color: var(--g300);
+  border-color: var(--g600);
   box-shadow: 0 0 0 3px rgba(167, 175, 194, 0.18);
 }
 .form-field ::placeholder {
@@ -2872,21 +2863,8 @@ button {
   color: var(--g900);
 }
 .footer-mark {
-  --fs: 11vw;
-  height: calc(var(--fs) * 0.86);
   overflow: hidden;
-  text-align: center;
-}
-.footer-mark span {
-  display: block;
-  font-family: var(--wide);
-  font-weight: 800;
-  font-size: var(--fs);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: var(--mist);
-  transform: translateY(calc((1 - var(--p, 1)) * 45%));
+  padding-top: 24px;
 }
 
 /* WhatsApp flutuante */
@@ -2901,7 +2879,7 @@ button {
   place-items: center;
   border-radius: 50%;
   background: var(--g300);
-  color: var(--g900);
+  color: var(--ink);
   box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.5);
   opacity: 0;
   transform: translateY(16px) scale(0.9);
@@ -2918,6 +2896,7 @@ button {
 }
 .wa-float:hover {
   background: var(--g100);
+  color: var(--g900);
 }
 .menu-open .wa-float {
   opacity: 0;
@@ -3061,7 +3040,7 @@ button {
   }
   .hero-bg::after {
     background:
-      linear-gradient(0deg, rgba(11, 15, 20, 0.92) 0%, rgba(11, 15, 20, 0.55) 55%, rgba(11, 15, 20, 0.35) 100%);
+      linear-gradient(0deg, rgba(22, 23, 27, 0.92) 0%, rgba(22, 23, 27, 0.55) 55%, rgba(22, 23, 27, 0.35) 100%);
   }
   .hero-title {
     font-size: clamp(34px, 10.4vw, 48px);
@@ -3258,7 +3237,7 @@ button {
   transition: color 0.25s;
 }
 .crumbs a:hover {
-  color: var(--royal);
+  color: var(--g600);
 }
 .crumbs [aria-current] {
   color: var(--soft);
@@ -3271,7 +3250,7 @@ button {
   align-items: end;
 }
 .dhero-kicker {
-  color: var(--royal);
+  color: var(--g600);
 }
 .dhero-title {
   margin-top: 18px;
@@ -3321,7 +3300,7 @@ button {
   color: var(--g100);
 }
 .dhero-facts strong {
-  color: var(--royal);
+  color: var(--g600);
   font-weight: 700;
 }
 .dhero-media {
@@ -3332,7 +3311,7 @@ button {
   overflow: hidden;
   aspect-ratio: 16 / 8;
   border-radius: 28px;
-  background: var(--navy);
+  background: var(--ink-2);
   clip-path: inset(0 round 28px);
 }
 .dhero-media-inner > img,
@@ -3410,7 +3389,7 @@ button {
   font-size: clamp(36px, 3.4vw, 52px);
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--lime);
+  color: var(--gold);
 }
 .d-steps h3 {
   margin-top: 36px;
@@ -3437,7 +3416,7 @@ button {
   font-size: 17px;
 }
 .d-check svg {
-  color: var(--lime);
+  color: var(--gold);
 }
 .d-cta {
   display: grid;
@@ -3445,7 +3424,7 @@ button {
   gap: 20px;
   padding: 32px;
   border-radius: 22px;
-  background: var(--navy);
+  background: var(--ink-2);
   color: var(--white);
 }
 .d-cta p {
@@ -3454,7 +3433,7 @@ button {
   letter-spacing: -0.01em;
 }
 .sheet .d-cta .btn--solid {
-  background: var(--lime);
+  background: var(--gold);
   color: var(--ink);
 }
 .sheet .d-cta .btn--solid:hover {
@@ -3473,7 +3452,7 @@ button {
   gap: 8px 24px;
   padding: clamp(28px, 4vw, 48px);
   border-radius: 22px;
-  background: var(--navy);
+  background: var(--ink-2);
   color: var(--white);
 }
 .d-metric strong {
@@ -3482,7 +3461,7 @@ button {
   font-size: clamp(44px, 6vw, 96px);
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--lime);
+  color: var(--gold);
 }
 .d-metric span {
   font-size: clamp(17px, 1.5vw, 21px);
@@ -3508,7 +3487,7 @@ button {
   aspect-ratio: 4 / 3;
   margin-bottom: 12px;
   border-radius: 20px;
-  background: var(--navy);
+  background: var(--ink-2);
 }
 .rel-cover > img,
 .rel-cover .mock {
@@ -3524,7 +3503,7 @@ button {
   transform: scale(1.05);
 }
 .rel-unit {
-  color: var(--royal);
+  color: var(--g600);
 }
 .rel-title {
   font-size: 20px;
@@ -3563,7 +3542,7 @@ button {
   transition: transform 0.5s var(--ease);
 }
 .next-link:hover .next-title {
-  color: var(--royal);
+  color: var(--g600);
 }
 .next-link:hover .next-title svg {
   transform: translate(6px, -6px);
@@ -3642,7 +3621,7 @@ button {
   background: #0c111c;
   box-shadow:
     0 0 0 1px var(--line-2),
-    0 50px 100px -40px rgba(11, 26, 92, 0.35);
+    0 50px 100px -40px rgba(22, 23, 27, 0.35);
 }
 .appwin-bar {
   display: flex;
@@ -3691,7 +3670,7 @@ button {
   background: #0b0f18;
   box-shadow:
     0 0 0 1px var(--line-2),
-    0 40px 80px -30px rgba(11, 26, 92, 0.35);
+    0 40px 80px -30px rgba(22, 23, 27, 0.35);
 }
 .phone img {
   display: block;
@@ -3708,9 +3687,9 @@ button {
   overflow: hidden;
   perspective: 1600px;
   background:
-    radial-gradient(60% 70% at 85% 100%, rgba(47, 91, 255, 0.55), transparent 70%),
-    radial-gradient(50% 60% at 10% 0%, rgba(212, 245, 60, 0.16), transparent 70%),
-    var(--navy);
+    radial-gradient(60% 70% at 85% 100%, rgba(217, 162, 63, 0.32), transparent 70%),
+    radial-gradient(50% 60% at 10% 0%, rgba(217, 162, 63, 0.16), transparent 70%),
+    var(--ink-2);
 }
 .pstage-win {
   position: absolute;
@@ -3731,7 +3710,7 @@ button {
   padding: clamp(96px, 12vw, 180px) 0 clamp(40px, 6vw, 80px);
 }
 .product-kicker {
-  color: var(--royal);
+  color: var(--g600);
 }
 .product-head {
   display: grid;
@@ -3791,7 +3770,7 @@ button {
 .ptour-bar i {
   display: block;
   height: 100%;
-  background: var(--royal);
+  background: var(--gold);
   transform-origin: top;
 }
 .ptour-step {
@@ -3806,7 +3785,7 @@ button {
   opacity: 1;
 }
 .ptour-kicker {
-  color: var(--royal);
+  color: var(--g600);
 }
 .ptour-kicker span {
   color: var(--soft);
@@ -3838,7 +3817,7 @@ button {
 }
 .ptour-points svg {
   flex: none;
-  color: var(--royal);
+  color: var(--g600);
 }
 .ptour-inline {
   display: none;
@@ -3880,7 +3859,7 @@ button {
 }
 .ptour-dots li.is-active {
   width: 44px;
-  background: var(--royal);
+  background: var(--gold);
 }
 
 /* Blocos lado a lado: texto + demonstração */
@@ -3951,7 +3930,7 @@ button {
   border-left-color: var(--ink);
 }
 .pthemes:has(input:focus-visible) .pthemes-handle i {
-  outline: 2px solid var(--royal);
+  outline: 2px solid var(--g600);
   outline-offset: 3px;
 }
 .pthemes-tag {
@@ -3959,7 +3938,7 @@ button {
   bottom: 14px;
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(11, 15, 20, 0.78);
+  background: rgba(22, 23, 27, 0.78);
   color: var(--white);
   font-size: 10.5px;
   pointer-events: none;
@@ -4008,7 +3987,7 @@ button {
 }
 .pmod-group {
   margin-bottom: 10px;
-  color: var(--royal);
+  color: var(--g600);
 }
 .pmod li {
   display: grid;
@@ -4032,8 +4011,8 @@ button {
 .product-cta {
   margin-top: 56px;
   background:
-    radial-gradient(80% 140% at 100% 0%, rgba(47, 91, 255, 0.55), transparent 60%),
-    var(--navy);
+    radial-gradient(80% 140% at 100% 0%, rgba(217, 162, 63, 0.3), transparent 60%),
+    var(--ink-2);
 }
 .product-note {
   margin-top: 18px;
@@ -4123,4 +4102,28 @@ button {
     right: -2%;
     bottom: -14%;
   }
+}
+
+/* Dourado conforme o fundo: claro sobre os blocos escuros, escuro sobre o Papel */
+.case-modal {
+  --g600: var(--gold);
+}
+.plan.is-featured {
+  --g600: var(--gold-deep);
+}
+
+/* Logo no rodapé (palavra em Papel escurecido, gota dourada) */
+.footer-mark svg {
+  display: block;
+  width: min(100%, 1320px);
+  height: auto;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  transform: translateY(calc((1 - var(--p, 1)) * 30%));
+}
+.logo svg {
+  display: block;
+  height: 24px;
+  width: auto;
+  color: var(--white);
 }
