@@ -1,6 +1,5 @@
-import { useRef, useState, type MouseEvent } from 'react';
-import { cases, channels, clients, clientsIntro } from '../data/content';
-import { CaseCover } from './CaseCover';
+import { useState } from 'react';
+import { brandLogos, clients, clientsIntro } from '../data/content';
 import { ArrowIcon } from './Icons';
 import { LinkButton } from './ui';
 
@@ -9,19 +8,7 @@ export function openCase(slug: string) {
 }
 
 export function Clients() {
-  const listRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<number | null>(null);
-
-  // A prévia segue o cursor via variáveis CSS, sem re-renderizar.
-  const onMove = (e: MouseEvent) => {
-    const el = listRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    el.style.setProperty('--my', `${e.clientY - r.top}px`);
-  };
-
-  const hovered = hover !== null ? cases.find((c) => c.slug === clients[hover].slug) : undefined;
 
   return (
     <section id="clientes" className="clients" aria-labelledby="clientes-title">
@@ -36,12 +23,8 @@ export function Clients() {
           </LinkButton>
         </div>
 
-        <div
-          ref={listRef}
-          className={`client-list ${hover !== null ? 'has-hover' : ''}`}
-          onMouseMove={onMove}
-          onMouseLeave={() => setHover(null)}
-        >
+        {/* Cada linha abre o case correspondente ao clicar. */}
+        <div className={`client-list ${hover !== null ? 'has-hover' : ''}`} onMouseLeave={() => setHover(null)}>
           {clients.map((c, i) => (
             <button
               key={c.name}
@@ -59,20 +42,22 @@ export function Clients() {
               </span>
             </button>
           ))}
-
-          <div className="client-preview" aria-hidden="true">
-            {hovered && <CaseCover key={hovered.slug} cover={hovered.cover} />}
-          </div>
         </div>
       </div>
 
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
+      <div className="marquee" role="region" aria-label="Plataformas e tecnologias com que trabalhamos">
+        <ul className="sr-only">
+          {brandLogos.map((b) => (
+            <li key={b.name}>{b.name}</li>
+          ))}
+        </ul>
+        <div className="marquee-track" aria-hidden="true">
           {[0, 1].map((dup) => (
             <span key={dup} className="marquee-group">
-              {channels.map((c) => (
-                <span key={c} className="marquee-item">
-                  {c}
+              {brandLogos.map((b) => (
+                <span key={b.name} className={`marquee-item ${b.wordmark ? 'is-wordmark' : ''}`}>
+                  <img src={b.src} alt="" loading="lazy" decoding="async" />
+                  {!b.wordmark && <span>{b.name}</span>}
                 </span>
               ))}
             </span>

@@ -4,21 +4,56 @@ import { Logo } from './Brand';
 import { lenis } from '../hooks/useSmoothScroll';
 import { SplitText } from './ui';
 
+/** Diz se o que está atrás do ponto (x, y) é claro, olhando o primeiro fundo não transparente. */
+function isLightBehind(x: number, y: number): boolean {
+  const stack = document.elementsFromPoint(x, y);
+  for (const el of stack) {
+    if (el.closest('.nav, .menu')) continue;
+    let node: Element | null = el;
+    while (node) {
+      const bg = getComputedStyle(node).backgroundColor;
+      const m = bg.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
+      if (m && (m[4] === undefined || Number(m[4]) > 0.5)) {
+        const [r, g, b] = [m[1], m[2], m[3]].map(Number);
+        return 0.299 * r + 0.587 * g + 0.114 * b > 150;
+      }
+      node = node.parentElement;
+    }
+    return true;
+  }
+  return false;
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [light, setLight] = useState(false);
 
   // Esconde o menu ao rolar para baixo e mostra ao rolar para cima.
+  // O vidro troca de tom conforme o fundo que passa por trás (claro ou escuro).
   useEffect(() => {
     let last = window.scrollY;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      // Amostra no centro: é onde fica o vidro, e lá o bloco escuro já aparece mesmo durante a transição.
+      setLight(isLightBehind(window.innerWidth / 2, 40));
+    };
     const onScroll = () => {
       const y = window.scrollY;
       setHidden(y > 240 && y > last + 4);
       if (y < last - 4 || y < 240) setHidden(false);
       last = y;
+      if (!frame) frame = requestAnimationFrame(check);
     };
+    check();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -32,11 +67,11 @@ export function Header() {
 
   return (
     <>
-      <header className={`nav ${hidden && !open ? 'is-hidden' : ''}`}>
-        <a href="/" className="nav-pill nav-logo" aria-label={`${company.name}, início`}>
+      <header className={`nav ${hidden && !open ? 'is-hidden' : ''} ${light || open ? 'is-light' : ''}`}>
+        <a href="/" className="nav-logo" aria-label={`${company.name}, início`}>
           <Logo />
         </a>
-        <nav className="nav-pill nav-links" aria-label="Seções do site">
+        <nav className="nav-pill glass nav-links" aria-label="Seções do site">
           {nav.map((item) => (
             <a key={item.href} href={item.href}>
               {item.label}
@@ -53,7 +88,7 @@ export function Header() {
         </a>
         <button
           type="button"
-          className="nav-pill nav-toggle"
+          className="nav-pill glass nav-toggle"
           aria-expanded={open}
           aria-controls="menu"
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}

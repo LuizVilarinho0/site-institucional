@@ -8,52 +8,12 @@
     "page": "https://commons.wikimedia.org/wiki/File:Tucson_-_light_trails.jpg"
   },
   {
-    "file": "tec-print.webp",
-    "title": "U.S. Department of Agriculture (USDA)",
-    "creator": "U.S. Department of Agriculture",
-    "license": "cc0",
-    "source": "rawpixel",
-    "page": "https://www.rawpixel.com/image/3306101/free-photo-image-food-warehouse-package-goods"
-  },
-  {
-    "file": "mlj-store.webp",
-    "title": null,
-    "creator": null,
-    "license": "cc0",
-    "source": "rawpixel",
-    "page": "https://www.rawpixel.com/image/5960990/free-public-domain-cc0-photo"
-  },
-  {
-    "file": "nova-singular.webp",
-    "title": "Analytics Charts",
-    "creator": "Negative Space",
-    "license": "cc0",
-    "source": "stocksnap",
-    "page": "https://stocksnap.io/photo/analytics-charts-UA9F6JGXXM"
-  },
-  {
     "file": "nobre-crm.webp",
     "title": "Business Team",
     "creator": "Startup Stock Photos",
     "license": "cc0",
     "source": "stocksnap",
     "page": "https://stocksnap.io/photo/business-team-Q1OSKR7D42"
-  },
-  {
-    "file": "file-organizer.webp",
-    "title": "Free code computer screen image",
-    "creator": null,
-    "license": "cc0",
-    "source": "rawpixel",
-    "page": "https://www.rawpixel.com/image/5904920/photo-image-background-public-domain-technology"
-  },
-  {
-    "file": "safehome.webp",
-    "title": "Free cctv camera image",
-    "creator": null,
-    "license": "cc0",
-    "source": "rawpixel",
-    "page": "https://www.rawpixel.com/image/5922577/photo-image-public-domain-sky-camera"
   },
   {
     "file": "hero.webp",
@@ -86,5 +46,45 @@
     "license": "fornecida pelo cliente",
     "source": "enviada pelo cliente",
     "page": null
+  },
+  {
+    "file": "case-varejo.jpg",
+    "title": "Box Boxes",
+    "creator": null,
+    "license": "cc0",
+    "source": "stocksnap",
+    "page": "https://stocksnap.io/photo/WP1KHDXGOY"
+  },
+  {
+    "file": "case-loja.jpg",
+    "title": "People Girl",
+    "creator": null,
+    "license": "cc0",
+    "source": "stocksnap",
+    "page": "https://stocksnap.io/photo/R33KBON2SV"
+  },
+  {
+    "file": "case-safehome.jpg",
+    "title": "Cctv Camera",
+    "creator": null,
+    "license": "cc0",
+    "source": "stocksnap",
+    "page": "https://stocksnap.io/photo/1VZ50RICYR"
+  },
+  {
+    "file": "case-agencia.jpg",
+    "title": "Analytics Charts",
+    "creator": null,
+    "license": "cc0",
+    "source": "stocksnap",
+    "page": "https://stocksnap.io/photo/JVSII4KCCK"
+  },
+  {
+    "file": "case-automacao.jpg",
+    "title": "Code Coding",
+    "creator": null,
+    "license": "cc0",
+    "source": "stocksnap",
+    "page": "https://stocksnap.io/photo/FSPLFPQBCZ"
   }
 ]

@@ -36,7 +36,8 @@
   --sans: 'Schibsted Grotesk', 'Helvetica Neue', system-ui, sans-serif;
   /* Display: a mesma grotesca no peso 900, com espaçamento apertado. */
   --wide: 'Schibsted Grotesk', 'Helvetica Neue', system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  /* Rótulos: a mesma grotesca, em tamanho pequeno e caixa normal (sem a mono em caixa alta). */
+  --mono: 'Schibsted Grotesk', 'Helvetica Neue', system-ui, sans-serif;
 
   --ease: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
@@ -164,10 +165,11 @@ button {
 
 .mono {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 13.5px;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Tipografia ---------- */
@@ -456,24 +458,46 @@ button {
   color: var(--g600);
 }
 
-/* ---------- Linha de rótulos mono ---------- */
+/* ---------- Rótulo de seção ----------
+   Uma linha só: nome da seção à esquerda (com a gota dourada) e um complemento discreto à direita. */
 .mono-bar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
   margin-bottom: clamp(64px, 9vw, 128px);
-  font-family: var(--mono);
-  font-size: 11.5px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
   color: var(--soft);
+}
+.mono-bar > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--g100);
+  font-weight: 600;
+}
+.mono-bar > span:first-child::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--gold);
 }
 .sheet .mono-bar {
   color: var(--s-soft);
+  border-bottom-color: var(--s-line);
+}
+.sheet .mono-bar > span:first-child {
+  color: var(--s-ink);
 }
 .mono-bar-center {
-  text-align: center;
+  display: none;
 }
 .mono-bar-right {
   text-align: right;
@@ -510,63 +534,126 @@ button {
 /* =========================================================
    Navegação (pílulas flutuantes)
    ========================================================= */
+/* Logo à esquerda, seções no centro (vidro), contato à direita. */
 .nav {
   position: fixed;
   top: 16px;
-  left: 50%;
+  left: 0;
+  right: 0;
   z-index: 60;
-  display: flex;
-  gap: 6px;
-  /* left: 50% limitaria a largura à metade da tela; max-content evita o menu espremido */
-  width: max-content;
-  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 0 clamp(20px, 3vw, 44px);
+  pointer-events: none;
   transition: transform 0.6s var(--ease);
 }
-.nav.is-hidden {
-  transform: translate(-50%, -150%);
+.nav > * {
+  pointer-events: auto;
 }
+.nav.is-hidden {
+  transform: translateY(-150%);
+}
+
+/* ---------- Vidro líquido ----------
+   Inspirado no Liquid Glass da Apple: material translúcido que desfoca e satura o que passa
+   por trás, com borda de luz (reflexo especular) no alto e sombra suave embaixo. O tom
+   acompanha o fundo: vidro fumê sobre o escuro e vidro leitoso sobre o claro. */
+.glass {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%),
+    rgba(22, 23, 27, 0.52);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 0;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 10px 30px -10px rgba(0, 0, 0, 0.45);
+  transition:
+    background 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    color 0.5s var(--ease);
+}
+/* Brilho que escorre pela borda superior, como luz refratada na lente. */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 90% at 20% -30%, rgba(255, 255, 255, 0.28), transparent 55%),
+    radial-gradient(80% 70% at 90% 130%, rgba(255, 255, 255, 0.1), transparent 60%);
+  pointer-events: none;
+}
+.nav.is-light .glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.42) 100%),
+    rgba(244, 239, 230, 0.3);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0.5px rgba(22, 23, 27, 0.06),
+    inset 0 0 0 1px rgba(22, 23, 27, 0.07),
+    0 10px 30px -12px rgba(22, 23, 27, 0.28);
+  color: var(--ink);
+}
+
 .nav-pill {
   display: flex;
   align-items: center;
   height: 48px;
   padding: 0 18px;
   border-radius: 999px;
-  background: rgba(22, 23, 27, 0.86);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
   color: var(--white);
   font-size: 14.5px;
   font-weight: 500;
 }
 .nav-logo {
-  padding: 0 16px 0 11px;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 4px;
+  color: var(--white);
+  transition: color 0.5s var(--ease);
+}
+.nav.is-light .nav-logo {
+  color: var(--ink);
 }
 .nav-links {
   gap: 2px;
-  padding: 0 8px;
+  padding: 0 6px;
 }
 .nav-links a {
-  padding: 8px 12px;
+  padding: 8px 14px;
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.82);
+  color: inherit;
+  opacity: 0.86;
   transition:
-    color 0.25s,
+    opacity 0.25s,
     background 0.25s;
 }
 .nav-links a:hover {
-  color: var(--white);
-  background: rgba(255, 255, 255, 0.08);
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.14);
+}
+.nav.is-light .nav-links a:hover {
+  background: rgba(22, 23, 27, 0.06);
 }
 .nav-cta {
+  justify-self: end;
   background: var(--g300);
-  border-color: var(--g600);
   color: var(--ink);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.55),
+    0 10px 30px -12px rgba(138, 95, 18, 0.6);
   transition: background 0.3s var(--ease);
 }
 .nav-cta:hover {
   background: var(--white);
-  border-color: var(--white);
   color: var(--ink);
 }
 .nav-toggle {
@@ -805,40 +892,46 @@ button {
   display: flex;
   gap: 6px;
 }
+/* Todas as pílulas têm o mesmo tamanho; a logo fica centrada numa área fixa,
+   com a cor de fundo de cada marca. */
 .hero-logo {
   flex: none;
   display: grid;
   place-items: center;
-  height: 32px;
-  padding: 0 10px;
+  width: 76px;
+  height: 34px;
+  padding: 0;
   border-radius: 999px;
   background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 .hero-logo img {
   display: block;
-  height: 18px;
   width: auto;
+  height: auto;
+  max-width: 54px;
+  max-height: 20px;
 }
 /* Cores de cada marca */
 .hero-logo--ml {
   background: #ffe600;
 }
 .hero-logo--ml img {
-  height: 22px;
+  max-height: 24px;
 }
 .hero-logo--shopee {
   background: #ee4d2d;
-  padding: 0 8px;
 }
 .hero-logo--amazon {
   background: #232f3e;
-  padding: 0 8px;
 }
+.hero-logo--shopee img,
 .hero-logo--amazon img {
-  height: 17px;
+  height: 22px;
+  max-height: none;
 }
 .hero-logo--magalu img {
-  height: 15px;
+  max-width: 56px;
 }
 
 /* =========================================================
@@ -853,41 +946,6 @@ button {
   background: var(--g100);
   color: var(--s-ink);
   --g600: var(--gold);
-}
-.notch {
-  position: absolute;
-  left: 50%;
-  top: -42px;
-  width: 280px;
-  height: 44px;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-.notch svg {
-  width: 100%;
-  height: 100%;
-  fill: var(--g100);
-}
-.notch-btn {
-  position: absolute;
-  left: 50%;
-  top: 6px;
-  width: 40px;
-  height: 40px;
-  margin-left: -20px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid var(--s-line-2);
-  color: var(--s-ink);
-  pointer-events: auto;
-  transition:
-    background 0.3s var(--ease),
-    color 0.3s var(--ease);
-}
-.notch-btn:hover {
-  background: var(--g900);
-  color: var(--g100);
 }
 
 /* ---------- Intro ---------- */
@@ -952,23 +1010,25 @@ button {
   color: var(--g600);
   font-size: 10.5px;
 }
+/* "Desde 2023": palavra inteira, sem corte; sobe de dentro do bloco ao entrar na tela.
+   O tamanho acompanha a largura, então cabe em qualquer tela sem quebrar linha. */
 .since {
-  --fs: min(11.2vw, 210px);
-  margin: clamp(80px, 10vw, 140px) clamp(16px, 4vw, 56px) 0;
-  height: calc(var(--fs) * 0.8);
+  --fs: min(13.5vw, 210px);
+  margin: clamp(72px, 10vw, 140px) clamp(16px, 4vw, 56px) 0;
+  padding: 0 0 clamp(28px, 4vw, 56px);
   overflow: hidden;
-  border-bottom: 1px solid var(--s-line-2);
   text-align: center;
 }
 .since-text {
   display: block;
+  padding-top: 0.06em;
   font-family: var(--wide);
   font-weight: 700;
   font-size: var(--fs);
-  line-height: 1;
-  letter-spacing: -0.01em;
+  line-height: 0.84;
+  letter-spacing: -0.035em;
   white-space: nowrap;
-  transform: translateY(calc((1 - var(--p, 1)) * 70%));
+  transform: translateY(calc((1 - min(1, var(--p, 1) * 1.4)) * 105%));
 }
 .intro + .clients {
   padding-top: clamp(140px, 14vw, 200px);
@@ -1053,71 +1113,56 @@ button {
   color: var(--ink);
   transform: rotate(45deg);
 }
-.client-preview {
-  position: absolute;
-  left: var(--mx, 50%);
-  top: var(--my, 50%);
-  z-index: 3;
-  width: 340px;
-  aspect-ratio: 16 / 10;
-  border-radius: 16px;
-  overflow: hidden;
-  pointer-events: none;
-  background: var(--g800);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
-  transform: translate(-50%, -50%) scale(0) rotate(-6deg);
-  transition:
-    transform 0.6s var(--ease),
-    left 0.35s var(--ease),
-    top 0.35s var(--ease);
-}
-.client-list.has-hover .client-preview {
-  transform: translate(-50%, -50%) scale(1) rotate(-3deg);
-}
-.client-preview > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-@media (hover: none) {
-  .client-preview {
-    display: none;
-  }
-}
-
-/* Letreiro */
+/* Letreiro de logos: preto e branco, com fade nas bordas. Para ao passar o mouse. */
 .marquee {
   padding: clamp(96px, 11vw, 160px) 0 clamp(150px, 15vw, 220px);
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 60s linear infinite;
+  animation: marquee 50s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
 }
 .marquee-group {
   display: flex;
+  align-items: center;
 }
 .marquee-item {
+  --h: clamp(30px, 3.4vw, 44px);
   display: flex;
   align-items: center;
-  font-family: var(--wide);
+  gap: 0.45em;
+  height: var(--h);
+  margin: 0 clamp(32px, 4.5vw, 72px);
+  font-family: var(--sans);
   font-weight: 700;
-  font-size: clamp(44px, 7vw, 120px);
+  font-size: calc(var(--h) * 0.62);
+  letter-spacing: -0.03em;
   line-height: 1;
-  text-transform: uppercase;
   white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--g600);
+  color: var(--ink);
+  opacity: 0.62;
+  transition: opacity 0.4s var(--ease);
 }
-.marquee-item::after {
-  content: '';
-  width: 0.18em;
-  height: 0.18em;
-  margin: 0 0.5em;
-  border-radius: 50%;
-  background: var(--g300);
+.marquee-item:hover {
+  opacity: 1;
+}
+.marquee-item img {
+  display: block;
+  width: auto;
+  height: 80%;
+  /* Qualquer logo vira silhueta na cor Tinta: um só tom para todas. */
+  filter: brightness(0);
+}
+.marquee-item.is-wordmark img {
+  height: 100%;
+  max-width: clamp(120px, 13vw, 190px);
+  object-fit: contain;
 }
 @keyframes marquee {
   to {
@@ -1128,23 +1173,51 @@ button {
 /* =========================================================
    Serviços (colunas 001–003)
    ========================================================= */
+/* Três colunas de largura idêntica. Com subgrid, título, texto, foto e lista de cada coluna
+   ficam na mesma linha das vizinhas: as fotos sempre alinhadas e do mesmo tamanho. */
 .services {
+  --col-gap: clamp(40px, 4.8vw, 72px);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--col-gap);
 }
 .service {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 0 clamp(20px, 2.4vw, 36px);
+  padding: 0;
+}
+.service + .service::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--col-gap) / -2);
   border-left: 1px dashed var(--s-line-2);
 }
-.service:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-.service:last-child {
-  padding-right: 0;
+@media (min-width: 961px) {
+  .services {
+    grid-template-rows: repeat(6, auto);
+  }
+  .service {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    justify-items: start;
+    row-gap: 0;
+  }
+  .service > * {
+    width: 100%;
+  }
+  .service > .service-open {
+    width: auto;
+    align-self: end;
+  }
+  .service-title,
+  .service-text {
+    min-height: 0;
+  }
 }
 .service-top {
   width: 100%;
@@ -1324,6 +1397,18 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: top;
+  pointer-events: none;
+}
+/* Fotos centradas; prints de site/sistema mostram o topo da página. */
+.pcard-cover > img.is-photo {
+  object-position: center;
+}
+/* Leve escurecido embaixo para as etiquetas sobre a imagem lerem bem em qualquer foto. */
+.pcard-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(22, 23, 27, 0.18) 0%, rgba(22, 23, 27, 0) 30%, rgba(22, 23, 27, 0) 65%, rgba(22, 23, 27, 0.32) 100%);
   pointer-events: none;
 }
 .pcard-btn:hover .pcard-cover > img,
@@ -2929,14 +3014,8 @@ button {
     align-items: flex-start;
   }
   .nav {
-    left: 12px;
-    right: 12px;
-    width: auto;
-    transform: none;
-    justify-content: space-between;
-  }
-  .nav.is-hidden {
-    transform: translateY(-150%);
+    grid-template-columns: 1fr auto;
+    padding: 0 16px;
   }
   .nav-links,
   .nav-cta {
@@ -2944,6 +3023,7 @@ button {
   }
   .nav-toggle {
     display: block;
+    justify-self: end;
   }
   .section-intro {
     grid-template-columns: 1fr;
@@ -2960,6 +3040,9 @@ button {
   .service:last-child {
     padding: 0;
     border-left: 0;
+  }
+  .service + .service::before {
+    display: none;
   }
   .service-title {
     margin-top: 24px;
@@ -4123,7 +4206,7 @@ button {
 }
 .logo svg {
   display: block;
-  height: 24px;
+  height: 26px;
   width: auto;
-  color: var(--white);
+  color: inherit;
 }

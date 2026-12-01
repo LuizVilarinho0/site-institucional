@@ -6,7 +6,7 @@ Paleta (a mesma da logo): Tinta `#16171B` (texto e blocos escuros), Instante `#D
 da gota: botões e destaques) e Papel `#F4EFE6` (fundo da página). Para texto dourado sobre o Papel
 usa-se o tom mais fundo `#8A5F12`, que mantém o contraste de leitura. Ritmo: fundo claro e blocos
 escuros arredondados que se alternam.
-Fontes (Google Fonts, uso comercial livre): Schibsted Grotesk (títulos, números e texto) e IBM Plex Mono (rótulos). O logo usa Poppins Medium, já convertida em contornos nos arquivos da marca. Animações do topo com GSAP (ScrollTrigger), sincronizado com a rolagem suave (Lenis).
+Fontes (Google Fonts, uso comercial livre): Schibsted Grotesk (títulos, números, texto e rótulos). O logo usa Poppins Medium, já convertida em contornos nos arquivos da marca. Animações do topo com GSAP (ScrollTrigger), sincronizado com a rolagem suave (Lenis).
 
 Efeitos: nome gigante com o card da marca que se abre ao rolar, blocos claros com entalhe,
 letras que entram uma a uma, botões com texto que rola, lista de clientes com prévia que segue o

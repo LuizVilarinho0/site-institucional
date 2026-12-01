@@ -92,20 +92,24 @@ export const metrics = [
   { value: '2 frentes', label: 'e-commerce e desenvolvimento sob a mesma gestão', source: 'E-commerce + Desenvolvimento' },
 ];
 
-export const channels = [
-  'Mercado Livre',
-  'Shopee',
-  'Amazon',
-  'Magalu',
-  'Americanas',
-  'Bling ERP',
-  'Mercado Ads',
-  'Meta Ads',
-  'Google Ads',
-  'React',
-  'TypeScript',
-  'Python',
-  'SQL',
+/**
+ * Letreiro de plataformas e tecnologias (logos em preto e branco).
+ * `wordmark: true` = a logo já traz o nome escrito; nas demais (só símbolo) o nome aparece ao lado.
+ * Origem: Simple Icons (CC0), Wikimedia Commons e o site oficial do Bling. Uso apenas indicativo.
+ */
+export const brandLogos: { name: string; src: string; wordmark?: boolean }[] = [
+  { name: 'Mercado Livre', src: asset('/img/marcas/mercado-livre.svg'), wordmark: true },
+  { name: 'Shopee', src: asset('/img/marcas/letreiro/shopee.svg') },
+  { name: 'Amazon', src: asset('/img/marcas/letreiro/amazon.svg') },
+  { name: 'Magalu', src: asset('/img/marcas/magalu.svg'), wordmark: true },
+  { name: 'Americanas', src: asset('/img/marcas/letreiro/americanas.svg'), wordmark: true },
+  { name: 'Bling', src: asset('/img/marcas/letreiro/bling.svg'), wordmark: true },
+  { name: 'Meta Ads', src: asset('/img/marcas/letreiro/meta.svg') },
+  { name: 'Google Ads', src: asset('/img/marcas/letreiro/googleads.svg') },
+  { name: 'React', src: asset('/img/marcas/letreiro/react.svg') },
+  { name: 'TypeScript', src: asset('/img/marcas/letreiro/typescript.svg') },
+  { name: 'Python', src: asset('/img/marcas/letreiro/python.svg') },
+  { name: 'PostgreSQL', src: asset('/img/marcas/letreiro/postgresql.svg') },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -489,7 +493,7 @@ export const cases: Case[] = [
     ],
     stack: ['Shopee', 'Amazon', 'Magalu', 'B2W', 'Bling', 'NF-e'],
     metric: { value: 'R$ 2M+', label: 'faturados no primeiro ano' },
-    cover: { kind: 'image', src: asset('/img/photos/tec-print.webp'), alt: 'Centro de distribuição com pedidos sendo separados' },
+    cover: { kind: 'image', src: asset('/img/photos/case-varejo.jpg'), alt: 'Pessoa embalando pedidos em caixas de papelão' },
     featured: true,
   },
   {
@@ -513,7 +517,7 @@ export const cases: Case[] = [
     ],
     stack: ['Mercado Livre', 'Full', 'Precificação', 'Fluxo de caixa'],
     metric: { value: '< 90 dias', label: 'até a liberação do Full' },
-    cover: { kind: 'image', src: asset('/img/photos/mlj-store.webp'), alt: 'Compra sendo feita em uma loja online pelo celular' },
+    cover: { kind: 'image', src: asset('/img/photos/case-loja.jpg'), alt: 'Pessoa segurando sacolas de compras' },
     featured: true,
   },
   {
@@ -582,7 +586,7 @@ export const cases: Case[] = [
     ],
     stack: ['Python', 'OpenCV', 'PostgreSQL', 'Telegram Bot API', 'RTSP'],
     link: { href: 'https://github.com/LuizVilarinho0/safehome', label: 'Código no GitHub' },
-    cover: { kind: 'image', src: asset('/img/photos/safehome.webp'), alt: 'Câmera de segurança instalada em uma parede' },
+    cover: { kind: 'image', src: asset('/img/photos/case-safehome.jpg'), alt: 'Câmera de segurança instalada no teto' },
   },
   {
     slug: 'midia-paga-para-agencia',
@@ -603,7 +607,7 @@ export const cases: Case[] = [
       'Análise de desempenho e reporte ao cliente',
     ],
     stack: ['Meta Ads', 'Google Ads', 'Análise de desempenho'],
-    cover: { kind: 'image', src: asset('/img/photos/nova-singular.webp'), alt: 'Notebook com gráficos de desempenho de campanhas' },
+    cover: { kind: 'image', src: asset('/img/photos/case-agencia.jpg'), alt: 'Notebook com gráficos de desempenho de campanhas' },
   },
   {
     slug: 'organizador-de-arquivos',
@@ -624,7 +628,7 @@ export const cases: Case[] = [
     ],
     stack: ['Python', 'pytest', 'mypy', 'argparse'],
     link: { href: 'https://github.com/LuizVilarinho0/File-Organizer-Automa-o-de-Arquivos', label: 'Código no GitHub' },
-    cover: { kind: 'image', src: asset('/img/photos/file-organizer.webp'), alt: 'Código em uma tela escura' },
+    cover: { kind: 'image', src: asset('/img/photos/case-automacao.jpg'), alt: 'Notebook com código aberto no editor' },
   },
 ];
 

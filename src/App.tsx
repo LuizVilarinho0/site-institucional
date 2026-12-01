@@ -3,6 +3,7 @@ import { Footer, WhatsAppFloat } from './components/Contact';
 import { Header } from './components/Header';
 import { useRouteScroll } from './hooks/useRouteScroll';
 import { useScrollFx } from './hooks/useScrollFx';
+import { useSheetReveal } from './hooks/useSheetReveal';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { CasePage } from './pages/CasePage';
 import { Home } from './pages/Home';
@@ -14,6 +15,7 @@ export default function App() {
   useSmoothScroll();
   useRouteScroll();
   useScrollFx(pathname);
+  useSheetReveal(pathname);
 
   return (
     <>
