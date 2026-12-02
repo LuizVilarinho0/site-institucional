@@ -1,9 +1,11 @@
 import { LinkButton } from '../components/ui';
 import { ArrowIcon } from '../components/Icons';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { useLocation } from 'react-router-dom';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { notFoundMeta } from '../lib/seo';
 
 export function NotFound() {
-  usePageTitle('Página não encontrada');
+  usePageMeta(notFoundMeta(useLocation().pathname));
   return (
     <section className="notfound container">
       <p className="mono">Erro 404</p>

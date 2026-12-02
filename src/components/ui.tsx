@@ -2,8 +2,18 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, ReactNo
 
 type Variant = 'solid' | 'outline' | 'ghost' | 'dark' | 'light' | 'glass';
 
-/** Texto duplicado que rola para cima no hover. */
+/**
+ * Texto que rola para cima no hover. A segunda cópia vem do CSS (::after com data-text), fora do
+ * HTML: buscadores, IAs e leitores de tela leem o rótulo uma vez só.
+ */
 function Roll({ children }: { children: ReactNode }) {
+  if (typeof children === 'string') {
+    return (
+      <span className="roll" data-text={children}>
+        <span className="roll-a">{children}</span>
+      </span>
+    );
+  }
   return (
     <span className="roll">
       <span className="roll-a">{children}</span>
@@ -41,13 +51,15 @@ export function Button({ variant = 'solid', icon, size = 'md', className = '', c
   );
 }
 
-/** Divide o texto em letras para a animação de entrada. Leitores de tela recebem o texto inteiro. */
+/**
+ * Divide o texto em letras para a animação de entrada. As letras são o próprio texto (sem cópia
+ * escondida), então o HTML diz a palavra uma vez só.
+ */
 export function SplitText({ text, className = '', delay = 0 }: { text: string; className?: string; delay?: number }) {
   return (
     <span className={`split ${className}`}>
-      <span className="sr-only">{text}</span>
       {Array.from(text).map((ch, i) => (
-        <span key={i} className="ch-mask" aria-hidden="true">
+        <span key={i} className="ch-mask">
           <span className="ch" style={{ '--i': i + delay } as CSSProperties}>
             {ch === ' ' ? ' ' : ch}
           </span>

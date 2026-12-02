@@ -95,11 +95,8 @@ export function Header() {
           ))}
         </nav>
         <a className="nav-pill nav-cta" href="#contato">
-          <span className="roll">
+          <span className="roll" data-text="Fale conosco">
             <span className="roll-a">Fale conosco</span>
-            <span className="roll-b" aria-hidden="true">
-              Fale conosco
-            </span>
           </span>
         </a>
         <button

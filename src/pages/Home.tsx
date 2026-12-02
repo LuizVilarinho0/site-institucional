@@ -10,11 +10,12 @@ import { Process } from '../components/Process';
 import { Results } from '../components/Results';
 import { ProductBand } from '../components/ProductBand';
 import { Services } from '../components/Services';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { homeMeta } from '../lib/seo';
 
 // Ritmo das seções: escuro (fundo) e claro (blocos arredondados) se alternam.
 export function Home() {
-  usePageTitle();
+  usePageMeta(homeMeta);
   return (
     <>
       <Hero />
