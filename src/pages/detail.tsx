@@ -3,7 +3,7 @@ import { CaseCover } from '../components/CaseCover';
 import { ArrowIcon } from '../components/Icons';
 import { caseUrl } from '../components/Results';
 import { type Case } from '../data/content';
-import { gsap, useGSAP } from '../lib/gsap';
+import { gsap, SCROLL_MOTION, useGSAP } from '../lib/gsap';
 
 export const unitLabel = {
   commerce: 'E-commerce',
@@ -28,16 +28,17 @@ export function useDetailMotion(scope: RefObject<HTMLElement>, key: string) {
 
         // Só os trabalhos com print real ou produto têm imagem no topo.
         if (!scope.current?.querySelector('.dhero-media')) return;
-        tl.from(
-          '.dhero-media-inner',
-          {
-            clipPath: 'inset(100% 0% 0% 0% round 28px)',
-            duration: 1.5,
-            ease: 'power4.inOut',
-          },
-          0.3,
-        ).from('.dhero-media-inner > img', { scale: 1.2, duration: 2 }, 0.3);
+        const desktop = window.matchMedia(SCROLL_MOTION).matches;
+        // O recorte que abre a imagem redesenha a tela a cada quadro: no celular ela só sobe.
+        if (desktop) {
+          tl.from('.dhero-media-inner', { clipPath: 'inset(100% 0% 0% 0% round 28px)', duration: 1.5, ease: 'power4.inOut' }, 0.3);
+        } else {
+          tl.from('.dhero-media-inner', { y: 40, autoAlpha: 0, duration: 1.2 }, 0.3);
+        }
+        tl.from('.dhero-media-inner > img', { scale: 1.2, duration: 2 }, 0.3);
 
+        // Parallax da imagem: só no computador (no iPhone treme atrás do dedo).
+        if (!desktop) return;
         gsap.to('.dhero-media-inner > img', {
           yPercent: 10,
           ease: 'none',

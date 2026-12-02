@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { SCROLL_MOTION } from '../lib/gsap';
 
 /**
  * Efeitos ligados à rolagem, num único laço de requestAnimationFrame:
@@ -7,6 +8,10 @@ import { useEffect } from 'react';
  * - [data-progress="view"] --p vai de 0 (entrando por baixo) a 1 (centro do elemento no centro da tela).
  * - [data-speed]           parallax vertical (ex.: data-speed="0.15").
  * - .reveal                ganha .is-visible ao entrar na tela (uma vez).
+ *
+ * Em tela de toque não há laço nenhum: o --p vai de 0 a 1 de uma vez quando o bloco aparece
+ * (com transição no CSS) e o parallax fica parado. No iPhone a rolagem anda sozinha e o script
+ * chega um quadro atrasado, então o que segue a rolagem treme.
  *
  * Recebe a página atual para recomeçar quando o conteúdo muda de rota.
  */
@@ -38,6 +43,30 @@ export function useScrollFx(page = ''): void {
     reveals.forEach((el) => io?.observe(el));
 
     if (reduce) return () => io?.disconnect();
+
+    if (!window.matchMedia(SCROLL_MOTION).matches) {
+      root.classList.add('fx-touch');
+      const items = Array.from(document.querySelectorAll<HTMLElement>('[data-progress]'));
+      const enter = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            (entry.target as HTMLElement).style.setProperty('--p', '1');
+            enter.unobserve(entry.target);
+          }
+        },
+        { rootMargin: '0px 0px -15% 0px' },
+      );
+      items.forEach((el) => {
+        el.style.setProperty('--p', '0');
+        enter.observe(el);
+      });
+      return () => {
+        io?.disconnect();
+        enter.disconnect();
+        root.classList.remove('fx-touch');
+      };
+    }
 
     const clamp = (v: number) => Math.min(1, Math.max(0, v));
     let frame = 0;

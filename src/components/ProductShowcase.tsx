@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { type PhoneShot, type Product, type Shot, whatsappLink } from '../data/content';
-import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
+import { gsap, onEnter, SCROLL_MOTION, ScrollTrigger, TOUCH_MOTION, useGSAP } from '../lib/gsap';
 import { ArrowIcon, CheckIcon, WhatsAppIcon } from './Icons';
 import { LinkButton } from './ui';
 
@@ -74,6 +74,8 @@ export function ProductStage({ product }: { product: Product }) {
           .timeline({ defaults: { ease: 'expo.out' }, delay: 0.5 })
           .from('.pstage-win', { yPercent: 18, rotateX: 14, autoAlpha: 0, duration: 1.6 })
           .from('.pstage-phone', { yPercent: 30, autoAlpha: 0, duration: 1.4 }, 0.35);
+      });
+      mm.add(SCROLL_MOTION, () => {
         gsap
           .timeline({
             scrollTrigger: { trigger: root.current, start: 'top 60%', end: 'bottom top', scrub: true },
@@ -117,7 +119,7 @@ function Tour({ product }: { product: Product }) {
         }),
       );
       const mm = gsap.matchMedia();
-      mm.add(`${reduced} and (min-width: 961px)`, () => {
+      mm.add(`${SCROLL_MOTION} and (min-width: 961px)`, () => {
         gsap.fromTo(
           '.ptour-bar i',
           { scaleY: 0 },
@@ -248,7 +250,7 @@ function Phones({ product }: { product: Product }) {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(reduced, () => {
+      mm.add(SCROLL_MOTION, () => {
         const phones = gsap.utils.toArray<HTMLElement>('.pphones .phone');
         phones.forEach((el, i) => {
           gsap.fromTo(
@@ -261,6 +263,18 @@ function Phones({ product }: { product: Product }) {
               scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'center center', scrub: true },
             },
           );
+        });
+      });
+      // Toque: os celulares sobem uma vez ao aparecer, já na inclinação final.
+      mm.add(TOUCH_MOTION, () => {
+        const phones = gsap.utils.toArray<HTMLElement>('.pphones .phone');
+        phones.forEach((el, i) => gsap.set(el, { rotation: [-4, 0, 4][i] ?? 0, yPercent: [6, 0, 6][i] ?? 4 }));
+        gsap.from(phones, {
+          yPercent: '+=18',
+          duration: 1.3,
+          ease: 'expo.out',
+          stagger: 0.08,
+          scrollTrigger: onEnter(root.current, 'top 80%'),
         });
       });
       return () => mm.revert();
