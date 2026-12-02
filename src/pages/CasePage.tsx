@@ -7,7 +7,8 @@ import { caseUrl } from '../components/Results';
 import { ProductShowcase, ProductStage } from '../components/ProductShowcase';
 import { LinkButton, MonoBar, Sheet } from '../components/ui';
 import { cases, messages, whatsappLink } from '../data/content';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { caseMeta, notFoundMeta } from '../lib/seo';
 import { DetailHero, NextLink, RelatedCases, unitLabel, useDetailMotion } from './detail';
 import { NotFound } from './NotFound';
 
@@ -16,7 +17,7 @@ export function CasePage() {
   const root = useRef<HTMLElement>(null);
   const index = cases.findIndex((c) => c.slug === slug);
   const c = cases[index];
-  usePageTitle(c ? c.title : 'Página não encontrada');
+  usePageMeta(caseMeta(slug) ?? notFoundMeta(`/trabalhos/${slug}`));
   useDetailMotion(root, slug);
 
   if (!c) return <NotFound />;

@@ -5,7 +5,8 @@ import { ArrowIcon, CheckIcon, WhatsAppIcon } from '../components/Icons';
 import { serviceUrl } from '../components/Services';
 import { LinkButton, MonoBar, Sheet, TwoTone } from '../components/ui';
 import { cases, services, whatsappLink } from '../data/content';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { notFoundMeta, serviceMeta } from '../lib/seo';
 import { DetailHero, NextLink, RelatedCases, useDetailMotion } from './detail';
 import { NotFound } from './NotFound';
 
@@ -14,7 +15,7 @@ export function ServicePage() {
   const root = useRef<HTMLElement>(null);
   const index = services.findIndex((s) => s.slug === slug);
   const s = services[index];
-  usePageTitle(s ? s.title : 'Página não encontrada');
+  usePageMeta(serviceMeta(slug) ?? notFoundMeta(`/servicos/${slug}`));
   useDetailMotion(root, slug);
 
   if (!s) return <NotFound />;

@@ -1,7 +1,8 @@
 // Todo o texto do site fica aqui. Edite este arquivo para mudar conteúdo sem mexer nos componentes.
 
 /** Caminho de um arquivo de public/, respeitando o endereço base do site (ex.: GitHub Pages em /site-institucional/). */
-export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, '');
+// O `?.` deixa este arquivo ser lido também no build (vite.config), onde import.meta.env não existe.
+export const asset = (path: string) => (import.meta.env?.BASE_URL ?? '/') + path.replace(/^\//, '');
 
 /* ------------------------------------------------------------------ */
 /* Empresa e contato                                                   */
