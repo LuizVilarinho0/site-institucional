@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { pricing, whatsappLink } from '../data/content';
 import { CheckIcon } from './Icons';
 import { LinkButton, MonoBar, Sheet, TwoTone } from './ui';
@@ -6,17 +6,40 @@ import { LinkButton, MonoBar, Sheet, TwoTone } from './ui';
 export function Engagement() {
   const [tab, setTab] = useState<(typeof pricing)[number]['id']>('commerce');
   const current = pricing.find((p) => p.id === tab) ?? pricing[0];
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [slide, setSlide] = useState(0);
+
+  // No celular os planos ficam lado a lado e deslizam; os pontos mostram qual está à vista.
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    row.scrollTo({ left: 0 });
+    setSlide(0);
+    const onScroll = () => {
+      const card = row.querySelector<HTMLElement>('.plan');
+      if (!card) return;
+      setSlide(Math.round(row.scrollLeft / (card.offsetWidth + 12)));
+    };
+    row.addEventListener('scroll', onScroll, { passive: true });
+    return () => row.removeEventListener('scroll', onScroll);
+  }, [tab]);
+
+  const goTo = (i: number) => {
+    const cards = rowRef.current?.querySelectorAll<HTMLElement>('.plan');
+    if (!cards?.[i]) return;
+    rowRef.current!.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+  };
 
   return (
     <Sheet id="planos" labelledBy="planos-title" next="#calculadora">
       <div className="container">
-        <MonoBar left="Planos" center="Investimento" right="Valores de referência" />
+        <MonoBar left="Planos" center="Investimento" right="Orçamento sem compromisso" />
 
         <div className="section-intro reveal">
-          <TwoTone id="planos-title" lines={['Preço publicado.', 'Escopo claro.']} className="display-md" />
+          <TwoTone id="planos-title" lines={['Escopo claro.', 'Orçamento sob medida.']} className="display-md" />
           <p>
-            Valores alinhados ao mercado. A proposta final considera número de canais, tamanho do catálogo e complexidade
-            do projeto.
+            Cada proposta considera o número de canais, o tamanho do catálogo e a complexidade do projeto. Conte o seu
+            cenário e enviamos o orçamento sem compromisso.
           </p>
           <div className="pills pills--light" role="tablist" aria-label="Unidade">
             {pricing.map((p) => (
@@ -37,7 +60,7 @@ export function Engagement() {
         </div>
 
         <div id={`panel-${current.id}`} role="tabpanel" aria-labelledby={`tab-${current.id}`} key={current.id}>
-          <div className="plans">
+          <div className="plans" ref={rowRef}>
             {current.plans.map((plan, i) => (
               <article
                 key={plan.name}
@@ -52,13 +75,8 @@ export function Engagement() {
                 <p className="plan-for">{plan.forWho}</p>
 
                 <div className="plan-price">
-                  <span className="mono plan-prefix">{plan.prefix ?? ' '}</span>
-                  <p>
-                    <span className="plan-currency">R$</span>
-                    <strong>{plan.price}</strong>
-                    <span className="plan-period">{plan.period}</span>
-                  </p>
-                  {plan.extra && <span className="mono plan-extra">{plan.extra}</span>}
+                  <strong>{plan.quote}</strong>
+                  <span className="mono plan-period">{plan.billing}</span>
                 </div>
 
                 <ul className="check-list">
@@ -80,6 +98,17 @@ export function Engagement() {
                   {plan.cta}
                 </LinkButton>
               </article>
+            ))}
+          </div>
+          <div className="plans-dots" aria-hidden="true">
+            {current.plans.map((plan, i) => (
+              <button
+                key={plan.name}
+                type="button"
+                tabIndex={-1}
+                className={i === slide ? 'is-active' : undefined}
+                onClick={() => goTo(i)}
+              />
             ))}
           </div>
           <p className="plans-note">{current.note}</p>

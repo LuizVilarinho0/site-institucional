@@ -1,23 +1,49 @@
 import { useRef, useState } from 'react';
-import { type Product, type Shot, whatsappLink } from '../data/content';
+import { type PhoneShot, type Product, type Shot, whatsappLink } from '../data/content';
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
 import { CheckIcon, WhatsAppIcon } from './Icons';
 import { LinkButton } from './ui';
 
 const reduced = '(prefers-reduced-motion: no-preference)';
 
-/** Moldura de janela de aplicativo em volta de um print. */
-function AppWindow({ children, label }: { children: React.ReactNode; label: string }) {
+/** Moldura de janela de aplicativo em volta de um print (só os três pontos, sem legenda). */
+function AppWindow({ children }: { children: React.ReactNode }) {
   return (
     <div className="appwin">
       <div className="appwin-bar" aria-hidden="true">
         <i />
         <i />
         <i />
-        <span className="mono">{label}</span>
       </div>
       <div className="appwin-screen">{children}</div>
     </div>
+  );
+}
+
+/** Celular com moldura fina, ilha e barra de status no tom da tela (clara ou escura). */
+export function Phone({ shot, className, eager }: { shot: PhoneShot; className?: string; eager?: boolean }) {
+  return (
+    <figure className={`phone phone--${shot.theme}${className ? ` ${className}` : ''}`}>
+      <div className="phone-screen">
+        <span className="phone-status" aria-hidden="true">
+          <b>9:41</b>
+          <i className="phone-island" />
+          <span className="phone-icons">
+            <i />
+            <i />
+            <i />
+          </span>
+        </span>
+        <img
+          src={shot.src}
+          alt={shot.alt}
+          width={780}
+          height={1688}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      </div>
+    </figure>
   );
 }
 
@@ -63,12 +89,12 @@ export function ProductStage({ product }: { product: Product }) {
   return (
     <div className="pstage" ref={root}>
       <div className="pstage-win">
-        <AppWindow label={product.name}>
+        <AppWindow>
           <ShotImg shot={product.themes.dark} eager />
         </AppWindow>
       </div>
-      <div className="pstage-phone phone">
-        <img src={product.phones[0].src} alt={product.phones[0].alt} width={780} height={1688} decoding="async" />
+      <div className="pstage-phone">
+        <Phone shot={product.phones[0]} eager />
       </div>
     </div>
   );
@@ -114,8 +140,6 @@ function Tour({ product }: { product: Product }) {
     { scope: root },
   );
 
-  const current = product.tour[active];
-
   return (
     <div className="ptour" ref={root}>
       <div className="ptour-steps">
@@ -140,7 +164,7 @@ function Tour({ product }: { product: Product }) {
               ))}
             </ul>
             <div className="ptour-inline">
-              <AppWindow label={t.kicker}>
+              <AppWindow>
                 <ShotImg shot={t.shot} />
               </AppWindow>
             </div>
@@ -148,7 +172,7 @@ function Tour({ product }: { product: Product }) {
         ))}
       </div>
       <div className="ptour-sticky" aria-hidden="true">
-        <AppWindow label={`${product.name} · ${current.kicker}`}>
+        <AppWindow>
           {product.tour.map((t, i) => (
             <ShotImg key={t.kicker} shot={t.shot} className={i === active ? 'is-active' : undefined} />
           ))}
@@ -189,7 +213,7 @@ function Themes({ product }: { product: Product }) {
 
   return (
     <div className="pthemes" ref={root} style={{ '--x': `${x}%` } as React.CSSProperties}>
-      <AppWindow label="Claro e escuro">
+      <AppWindow>
         <ShotImg shot={product.themes.light} />
         <div className="pthemes-dark">
           <ShotImg shot={product.themes.dark} />
@@ -218,22 +242,23 @@ function Themes({ product }: { product: Product }) {
   );
 }
 
-/** Três celulares que sobem em velocidades diferentes. */
+/** Palco escuro com três celulares (claro, escuro, claro) que sobem de dentro dele ao rolar. */
 function Phones({ product }: { product: Product }) {
   const root = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(reduced, () => {
-        const phones = gsap.utils.toArray<HTMLElement>('.phone');
+        const phones = gsap.utils.toArray<HTMLElement>('.pphones .phone');
         phones.forEach((el, i) => {
           gsap.fromTo(
             el,
-            { yPercent: [18, 6, 26][i] ?? 12 },
+            { yPercent: [22, 14, 22][i] ?? 18, rotation: [-4, 0, 4][i] ?? 0 },
             {
-              yPercent: [-6, -14, -2][i] ?? -6,
+              yPercent: [6, 0, 6][i] ?? 4,
+              rotation: [-4, 0, 4][i] ?? 0,
               ease: 'none',
-              scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
+              scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'center center', scrub: true },
             },
           );
         });
@@ -246,9 +271,7 @@ function Phones({ product }: { product: Product }) {
   return (
     <div className="pphones" ref={root}>
       {product.phones.map((p) => (
-        <div key={p.src} className="phone">
-          <img src={p.src} alt={p.alt} width={780} height={1688} loading="lazy" decoding="async" />
-        </div>
+        <Phone key={p.src} shot={p} />
       ))}
     </div>
   );
@@ -260,9 +283,9 @@ export function ProductShowcase({ product }: { product: Product }) {
     <section id="tour" className="product" aria-labelledby="product-title">
       <div className="container">
         <header className="product-head">
-          <p className="mono product-kicker reveal">Por dentro do produto</p>
+          <p className="mono product-kicker reveal">Por dentro do sistema</p>
           <h2 id="product-title" className="two-tone display-md reveal">
-            <span className="tt-strong">{product.name}</span> <span className="tt-soft">em seis telas.</span>
+            <span className="tt-strong">{product.name}</span> <span className="tt-soft">no dia a dia.</span>
           </h2>
           <p className="product-lead reveal">{product.tagline}</p>
           <dl className="product-numbers">
@@ -298,8 +321,8 @@ export function ProductShowcase({ product }: { product: Product }) {
               <span className="tt-strong">Instala como app.</span> <span className="tt-soft">Abre na visita ao cliente.</span>
             </h2>
             <p className="reveal">
-              O Kairos CRM pode ser instalado no celular e no computador, com ícone na tela inicial e tela cheia. No
-              toque, o teclado fecha ao rolar e as janelas prendem a página de trás.
+              O Kairos CRM instala no celular como um app, com ícone na tela inicial. Na visita, o vendedor vê o
+              histórico do cliente, registra o contato e confere a meta sem abrir o computador, no tema claro ou escuro.
             </p>
           </div>
           <Phones product={product} />

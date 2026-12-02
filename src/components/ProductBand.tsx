@@ -3,6 +3,7 @@ import { kairosCrm } from '../data/content';
 import { gsap, useGSAP } from '../lib/gsap';
 import { ArrowIcon } from './Icons';
 import { caseUrl } from './Results';
+import { Phone } from './ProductShowcase';
 import { LinkButton } from './ui';
 
 /** Página inicial: o Kairos CRM em destaque, com a tela que se endireita ao rolar. */
@@ -64,8 +65,8 @@ export function ProductBand() {
               />
             </div>
           </div>
-          <div className="pband-phone phone">
-            <img src={p.phones[0].src} alt={p.phones[0].alt} width={780} height={1688} loading="lazy" decoding="async" />
+          <div className="pband-phone">
+            <Phone shot={p.phones[0]} />
           </div>
         </div>
         <dl className="product-numbers">

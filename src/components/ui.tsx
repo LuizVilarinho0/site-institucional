@@ -1,5 +1,4 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
-import { ArrowDownIcon } from './Icons';
 
 type Variant = 'solid' | 'outline' | 'ghost' | 'dark' | 'light' | 'glass';
 
@@ -93,32 +92,22 @@ export function MonoBar({ left, center, right }: { left: string; center?: string
   );
 }
 
-/** Bloco claro com cantos arredondados e entalhe com seta no topo. */
+/** Bloco escuro com cantos arredondados. Ao entrar na tela, abre das laterais até a largura total. */
 export function Sheet({
   id,
   labelledBy,
-  next,
   className = '',
   children,
 }: {
   id: string;
   labelledBy: string;
+  /** Mantido por compatibilidade; o entalhe com seta foi removido. */
   next?: string;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <section id={id} className={`sheet ${className}`} aria-labelledby={labelledBy}>
-      <div className="notch" aria-hidden={!next}>
-        <svg viewBox="0 0 280 44" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 44 C 64 44 86 2 140 2 C 194 2 216 44 280 44 Z" />
-        </svg>
-        {next && (
-          <a className="notch-btn" href={next} aria-label="Ir para a próxima seção">
-            <ArrowDownIcon />
-          </a>
-        )}
-      </div>
       {children}
     </section>
   );

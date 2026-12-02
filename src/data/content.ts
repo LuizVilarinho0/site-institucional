@@ -92,20 +92,24 @@ export const metrics = [
   { value: '2 frentes', label: 'e-commerce e desenvolvimento sob a mesma gestão', source: 'E-commerce + Desenvolvimento' },
 ];
 
-export const channels = [
-  'Mercado Livre',
-  'Shopee',
-  'Amazon',
-  'Magalu',
-  'Americanas',
-  'Bling ERP',
-  'Mercado Ads',
-  'Meta Ads',
-  'Google Ads',
-  'React',
-  'TypeScript',
-  'Python',
-  'SQL',
+/**
+ * Letreiro de plataformas e tecnologias (logos em preto e branco).
+ * `wordmark: true` = a logo já traz o nome escrito; nas demais (só símbolo) o nome aparece ao lado.
+ * Origem: Simple Icons (CC0), Wikimedia Commons e o site oficial do Bling. Uso apenas indicativo.
+ */
+export const brandLogos: { name: string; src: string; wordmark?: boolean }[] = [
+  { name: 'Mercado Livre', src: asset('/img/marcas/mercado-livre.svg'), wordmark: true },
+  { name: 'Shopee', src: asset('/img/marcas/letreiro/shopee.svg') },
+  { name: 'Amazon', src: asset('/img/marcas/letreiro/amazon.svg') },
+  { name: 'Magalu', src: asset('/img/marcas/magalu.svg'), wordmark: true },
+  { name: 'Americanas', src: asset('/img/marcas/letreiro/americanas.svg'), wordmark: true },
+  { name: 'Bling', src: asset('/img/marcas/letreiro/bling.svg'), wordmark: true },
+  { name: 'Meta Ads', src: asset('/img/marcas/letreiro/meta.svg') },
+  { name: 'Google Ads', src: asset('/img/marcas/letreiro/googleads.svg') },
+  { name: 'React', src: asset('/img/marcas/letreiro/react.svg') },
+  { name: 'TypeScript', src: asset('/img/marcas/letreiro/typescript.svg') },
+  { name: 'Python', src: asset('/img/marcas/letreiro/python.svg') },
+  { name: 'PostgreSQL', src: asset('/img/marcas/letreiro/postgresql.svg') },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -119,7 +123,6 @@ export const clients = [
   { name: 'Indústria', tags: 'Kairos CRM · Site institucional · E-commerce', slug: 'kairos-crm' },
   { name: 'Varejo multicanal', tags: 'Reativação de marketplaces', slug: 'reativacao-de-marketplaces' },
   { name: 'Loja online', tags: 'Operação do zero ao Full', slug: 'loja-do-zero-ao-full' },
-  { name: 'Marca pessoal', tags: 'Site com agenda integrada', slug: 'site-com-agenda-de-shows' },
   { name: 'Agência', tags: 'Mídia paga · Meta e Google Ads', slug: 'midia-paga-para-agencia' },
 ];
 
@@ -214,7 +217,7 @@ export const services: Service[] = [
       { title: 'Desenvolvimento', text: 'React, TypeScript e Vite, com SEO técnico, GA4 e integrações.' },
       { title: 'Publicação', text: 'Domínio, hospedagem, Search Console e orientação para atualizar o conteúdo.' },
     ],
-    related: ['site-institucional-industrial', 'site-com-agenda-de-shows'],
+    related: ['site-institucional-industrial'],
   },
   {
     unit: 'Desenvolvimento',
@@ -282,13 +285,16 @@ export type Case = {
 /** Print de tela: src (2000 px) e srcSmall (1000 px), ambos 16:10. */
 export type Shot = { src: string; srcSmall: string; alt: string };
 
+/** Print do celular (390 × 844 em 2x) e o tema em que foi tirado. */
+export type PhoneShot = { src: string; alt: string; theme: 'light' | 'dark' };
+
 export type Product = {
   name: string;
   tagline: string;
   numbers: { value: string; label: string }[];
   tour: { kicker: string; title: string; text: string; points: string[]; shot: Shot }[];
   themes: { light: Shot; dark: Shot };
-  phones: { src: string; alt: string }[];
+  phones: PhoneShot[];
   modules: { group: string; items: { title: string; text: string }[] }[];
 };
 
@@ -303,10 +309,10 @@ export const kairosCrm: Product = {
   name: 'Kairos CRM',
   tagline: 'O CRM da Kairos para indústrias e distribuidores que vendem para outras empresas.',
   numbers: [
-    { value: '13', label: 'telas, liberadas por perfil de acesso' },
-    { value: '2 etapas', label: 'de verificação no login, com app autenticador' },
-    { value: '0 a 100', label: 'nota de prioridade para cada cliente e lead' },
-    { value: 'IA', label: 'conector MCP para Claude, ChatGPT, Copilot e Gemini' },
+    { value: 'Ligado ao ERP', label: 'Clientes, vendas e notas entram sozinhos. Ninguém digita a mesma coisa duas vezes.' },
+    { value: 'Quem ligar hoje', label: 'Cada cliente e lead ganha uma nota de prioridade, e o vendedor começa pelo topo da lista.' },
+    { value: 'Meta à vista', label: 'Quanto falta vender por dia útil para bater o mês, por vendedor e para a equipe.' },
+    { value: 'No celular', label: 'Instala como app e abre na visita ao cliente, no tema claro ou escuro.' },
   ],
   tour: [
     {
@@ -334,7 +340,7 @@ export const kairosCrm: Product = {
       kicker: 'Ficha do cliente',
       title: 'Tudo sobre o cliente, sem abrir outro sistema',
       text: 'Cadastro e compras vindos do ERP, dados da Receita Federal, análise de crédito no SPC, pessoas de contato, anexos e uma linha do tempo com contatos, comentários, notas e tarefas.',
-      points: ['Ligar, WhatsApp e e-mail em um clique', 'Anexos de até 10 MB, com arrastar e soltar', 'Consulta de crédito com motivo e senha'],
+      points: ['Ligar, WhatsApp e e-mail em um clique', 'Propostas e documentos anexados à ficha', 'Consulta de crédito antes de vender a prazo'],
       shot: crmShot('ficha-cliente', 'Ficha do cliente no Kairos CRM com cadastro, compras, negócios e Receita Federal'),
     },
     {
@@ -345,11 +351,18 @@ export const kairosCrm: Product = {
       shot: crmShot('funil-escuro', 'Funil de vendas do Kairos CRM em quadro, no tema escuro'),
     },
     {
+      kicker: 'Conversas',
+      title: 'A equipe conversa sem sair do CRM',
+      text: 'Chat interno para vendedores, gestores e escritório, individual ou em grupo. O recado sobre o cliente fica junto do sistema, e não espalhado em grupos pessoais de WhatsApp.',
+      points: ['Conversas individuais e com toda a equipe', 'Aviso no celular, mesmo com o Kairos fechado', 'Cada conversa é vista só por quem participa'],
+      shot: crmShot('conversas', 'Tela de conversas do Kairos CRM, com a conversa de toda a equipe'),
+    },
+    {
       kicker: 'Usuários e acessos',
       title: 'Cada pessoa vê só o que precisa',
       text: 'Perfis com cor e telas próprias, verificação em 2 etapas, horário de acesso, dispositivos confiáveis e auditoria de cada ação. As regras ficam no banco de dados, não só na tela.',
-      points: ['Bloqueio após 5 tentativas', 'Integrações com chave e permissões', 'Administração completa pela web'],
-      shot: crmShot('usuarios', 'Tela de usuários e perfis de acesso do Kairos CRM'),
+      points: ['Login com verificação em 2 etapas', 'Histórico de quem fez o quê', 'Acesso só no horário combinado'],
+      shot: crmShot('usuarios-escuro', 'Tela de usuários e acessos do Kairos CRM, no tema escuro, com perfil, situação e verificação em 2 etapas de cada pessoa'),
     },
   ],
   themes: {
@@ -357,9 +370,9 @@ export const kairosCrm: Product = {
     dark: crmShot('dashboard-escuro', 'Dashboard do Kairos CRM no tema escuro'),
   },
   phones: [
-    { src: asset('/img/crm/celular-inicio.webp'), alt: 'Tela inicial do Kairos CRM no celular' },
-    { src: asset('/img/crm/celular-painel.webp'), alt: 'Dashboard do Kairos CRM no celular' },
-    { src: asset('/img/crm/celular-ficha-lead.webp'), alt: 'Ficha de um lead no Kairos CRM pelo celular' },
+    { src: asset('/img/crm/celular-inicio.webp'), alt: 'Tela inicial do Kairos CRM no celular', theme: 'light' },
+    { src: asset('/img/crm/celular-conversas-escuro.webp'), alt: 'Conversas da equipe no Kairos CRM pelo celular, no tema escuro', theme: 'dark' },
+    { src: asset('/img/crm/celular-ficha-lead.webp'), alt: 'Ficha de um lead no Kairos CRM pelo celular', theme: 'light' },
   ],
   modules: [
     {
@@ -400,6 +413,7 @@ export const kairosCrm: Product = {
     {
       group: 'Uso diário',
       items: [
+        { title: 'Conversas', text: 'Chat da equipe dentro do CRM, individual ou em grupo, com aviso no celular.' },
         { title: 'App instalável', text: 'Ícone na tela inicial do celular e do computador.' },
         { title: 'Claro e escuro', text: 'Segue o sistema ou a escolha da pessoa.' },
         { title: 'Acessibilidade', text: 'Tamanho do texto, densidade, alto contraste e movimento reduzido.' },
@@ -422,7 +436,6 @@ export const cases: Case[] = [
       'Indústrias que vendem para outras empresas têm carteira grande, catálogo técnico e ciclos longos. O ERP registra a nota, mas não diz quem ligar hoje, qual cliente parou de comprar nem quanto falta para a meta. Isso ficava em planilhas e na memória de cada vendedor.',
     approach:
       'Construímos o Kairos CRM em cima dos dados que a empresa já tem: o ERP alimenta clientes e vendas, e o CRM organiza o trabalho do vendedor e a visão do gestor. Regras e permissões ficam no banco de dados, com auditoria de cada ação, e a entrega foi por módulos, testados com o time.',
-    metric: { value: '13 telas', label: 'liberadas por perfil, do vendedor ao fiscal' },
     delivered: [
       'Tela "Meu dia" com tarefas, retornos e meta da equipe',
       'Dashboard do mês com projeção, ranking e comparativos',
@@ -431,6 +444,7 @@ export const cases: Case[] = [
       'Funil de vendas em quadro, campanhas e metas por vendedor',
       'Perfis de acesso, verificação em 2 etapas, horário de acesso e auditoria',
       'Simulador da Reforma Tributária pela calculadora oficial da Receita',
+      'Chat interno da equipe, com aviso no celular',
       'App instalável, tema claro e escuro e conector para assistentes de IA',
     ],
     stack: ['React + TypeScript', 'Python (FastAPI)', 'PostgreSQL', 'PWA', 'OAuth 2.1', 'MCP (IA)', 'Integração com ERP'],
@@ -489,7 +503,7 @@ export const cases: Case[] = [
     ],
     stack: ['Shopee', 'Amazon', 'Magalu', 'B2W', 'Bling', 'NF-e'],
     metric: { value: 'R$ 2M+', label: 'faturados no primeiro ano' },
-    cover: { kind: 'image', src: asset('/img/photos/tec-print.webp'), alt: 'Centro de distribuição com pedidos sendo separados' },
+    cover: { kind: 'image', src: asset('/img/photos/case-varejo.jpg'), alt: 'Pessoa embalando pedidos em caixas de papelão' },
     featured: true,
   },
   {
@@ -513,30 +527,8 @@ export const cases: Case[] = [
     ],
     stack: ['Mercado Livre', 'Full', 'Precificação', 'Fluxo de caixa'],
     metric: { value: '< 90 dias', label: 'até a liberação do Full' },
-    cover: { kind: 'image', src: asset('/img/photos/mlj-store.webp'), alt: 'Compra sendo feita em uma loja online pelo celular' },
+    cover: { kind: 'image', src: asset('/img/photos/case-loja.jpg'), alt: 'Pessoa segurando sacolas de compras' },
     featured: true,
-  },
-  {
-    slug: 'site-com-agenda-de-shows',
-    unit: 'tech',
-    client: 'Marca pessoal · música',
-    title: 'Site com agenda de shows integrada',
-    period: '2026',
-    role: 'Design e desenvolvimento',
-    summary:
-      'Site para cantora que permite ao contratante consultar datas livres e fazer a pré-reserva sozinho, direto da agenda do Google.',
-    challenge:
-      'Contratantes perguntavam datas livres por mensagem, e cada resposta exigia consultar a agenda manualmente.',
-    approach:
-      'O site lê a agenda do Google em tempo real: o contratante vê as datas livres e envia a pré-reserva sozinho.',
-    delivered: [
-      'Agenda conectada à Google Calendar API com conta de serviço',
-      'Back-end em PHP sem dependências, com cache e limite de tentativas',
-      'Mesa de ritmos tocável, com áudio gerado pela Web Audio API',
-      'Formulário com envio SMTP e proteção contra robôs',
-    ],
-    stack: ['React', 'TypeScript', 'Vite', 'PHP', 'Google Calendar API'],
-    cover: { kind: 'image', src: asset('/img/cases/rovilari.webp'), alt: 'Página inicial do site de uma cantora', real: true },
   },
   {
     slug: 'embarque-por-reconhecimento-facial',
@@ -559,7 +551,7 @@ export const cases: Case[] = [
     ],
     stack: ['Python', 'OpenCV', 'YOLOv8', 'DeepFace', 'MySQL', 'PySide6'],
     link: { href: 'https://www.youtube.com/watch?v=lbcazQpTB08', label: 'Ver demonstração' },
-    cover: { kind: 'image', src: asset('/img/photos/safebus.webp'), alt: 'Tela do SafeBus reconhecendo um aluno na câmera', real: true },
+    cover: { kind: 'image', src: asset('/img/photos/case-transporte.webp'), alt: 'Crianças com mochila embarcando em um ônibus escolar' },
   },
   {
     slug: 'monitoramento-com-alerta',
@@ -582,7 +574,7 @@ export const cases: Case[] = [
     ],
     stack: ['Python', 'OpenCV', 'PostgreSQL', 'Telegram Bot API', 'RTSP'],
     link: { href: 'https://github.com/LuizVilarinho0/safehome', label: 'Código no GitHub' },
-    cover: { kind: 'image', src: asset('/img/photos/safehome.webp'), alt: 'Câmera de segurança instalada em uma parede' },
+    cover: { kind: 'image', src: asset('/img/photos/case-safehome.jpg'), alt: 'Câmera de segurança instalada no teto' },
   },
   {
     slug: 'midia-paga-para-agencia',
@@ -603,7 +595,7 @@ export const cases: Case[] = [
       'Análise de desempenho e reporte ao cliente',
     ],
     stack: ['Meta Ads', 'Google Ads', 'Análise de desempenho'],
-    cover: { kind: 'image', src: asset('/img/photos/nova-singular.webp'), alt: 'Notebook com gráficos de desempenho de campanhas' },
+    cover: { kind: 'image', src: asset('/img/photos/case-agencia.jpg'), alt: 'Notebook com gráficos de desempenho de campanhas' },
   },
   {
     slug: 'organizador-de-arquivos',
@@ -624,24 +616,22 @@ export const cases: Case[] = [
     ],
     stack: ['Python', 'pytest', 'mypy', 'argparse'],
     link: { href: 'https://github.com/LuizVilarinho0/File-Organizer-Automa-o-de-Arquivos', label: 'Código no GitHub' },
-    cover: { kind: 'image', src: asset('/img/photos/file-organizer.webp'), alt: 'Código em uma tela escura' },
+    cover: { kind: 'image', src: asset('/img/photos/case-automacao.jpg'), alt: 'Notebook com código aberto no editor' },
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Planos e preços                                                     */
-/* Referência de mercado (2026): assessorias de marketplace entre      */
-/* R$ 2 mil e R$ 6 mil/mês; sites institucionais entre R$ 2,5 mil e    */
-/* R$ 15 mil; landing pages entre R$ 1,5 mil e R$ 5 mil.               */
+/* Planos                                                              */
+/* Sem preço publicado: cada plano leva a um pedido de orçamento.      */
 /* ------------------------------------------------------------------ */
 
 export type Plan = {
   name: string;
   forWho: string;
-  price: string;
-  prefix?: string;
-  period: string;
-  extra?: string;
+  /** Chamada no lugar do preço ("Faça um orçamento", "Consulte valores"…). */
+  quote: string;
+  /** Como é cobrado: pagamento único, mensal, por projeto. */
+  billing: string;
   includes: string[];
   sla: string;
   cta: string;
@@ -654,13 +644,13 @@ export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; pl
     id: 'commerce',
     label: 'E-commerce',
     note:
-      'Valores de referência. Não incluem verba de mídia, tarifas dos marketplaces nem custos de frete. Contrato mensal com aviso prévio de 30 dias, sem multa de fidelidade.',
+      'Os orçamentos não incluem verba de mídia, tarifas dos marketplaces nem custos de frete. Contrato mensal com aviso prévio de 30 dias, sem multa de fidelidade.',
     plans: [
       {
         name: 'Diagnóstico',
         forWho: 'Para entender onde a operação perde margem antes de contratar a gestão.',
-        price: '1.490',
-        period: 'pagamento único',
+        quote: 'Faça um orçamento',
+        billing: 'Pagamento único',
         includes: [
           'Auditoria de até 2 canais e 200 SKUs',
           'Margem de contribuição por SKU e por canal',
@@ -670,13 +660,13 @@ export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; pl
         ],
         sla: 'Entrega em 7 dias úteis',
         cta: 'Agendar diagnóstico',
-        message: 'Olá! Tenho interesse no Diagnóstico de operação (R$ 1.490).',
+        message: 'Olá! Quero um orçamento do Diagnóstico de operação.',
       },
       {
         name: 'Gestão Essencial',
         forWho: 'Para operações em um marketplace que precisam de rotina e método.',
-        price: '2.490',
-        period: '/mês',
+        quote: 'Consulte valores',
+        billing: 'Mensal, sem fidelidade',
         includes: [
           '1 marketplace, até 150 SKUs ativos',
           'Cadastro, otimização e precificação',
@@ -685,14 +675,14 @@ export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; pl
           'Relatório mensal de indicadores',
         ],
         sla: 'Reunião mensal · resposta em até 1 dia útil',
-        cta: 'Contratar Essencial',
-        message: 'Olá! Tenho interesse no plano Gestão Essencial (R$ 2.490/mês).',
+        cta: 'Quero o Essencial',
+        message: 'Olá! Quero consultar os valores do plano Gestão Essencial.',
       },
       {
         name: 'Gestão Multicanal',
         forWho: 'Para quem vende em vários canais e quer um único responsável pela operação.',
-        price: '4.490',
-        period: '/mês',
+        quote: 'Peça uma proposta',
+        billing: 'Mensal, sem fidelidade',
         includes: [
           'Até 3 marketplaces, até 500 SKUs ativos',
           'Tudo do Essencial, em todos os canais',
@@ -701,17 +691,15 @@ export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; pl
           'Automações de preço e alertas de estoque',
         ],
         sla: 'Reunião quinzenal · resposta no mesmo dia útil',
-        cta: 'Contratar Multicanal',
-        message: 'Olá! Tenho interesse no plano Gestão Multicanal (R$ 4.490/mês).',
+        cta: 'Quero o Multicanal',
+        message: 'Olá! Quero uma proposta do plano Gestão Multicanal.',
         featured: true,
       },
       {
         name: 'Performance',
         forWho: 'Para operações acima de R$ 150 mil/mês que preferem remuneração ligada ao resultado.',
-        prefix: 'a partir de',
-        price: '1.990',
-        period: '/mês',
-        extra: '+ 3% sobre o faturamento gerido',
+        quote: 'Proposta sob medida',
+        billing: 'Fee mensal + % sobre as vendas',
         includes: [
           'Escopo do Multicanal, canais ilimitados',
           'Metas trimestrais definidas em contrato',
@@ -720,7 +708,7 @@ export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; pl
         ],
         sla: 'Reunião semanal · canal dedicado',
         cta: 'Falar sobre Performance',
-        message: 'Olá! Quero entender o modelo Performance (fee + percentual sobre vendas).',
+        message: 'Olá! Quero uma proposta do modelo Performance (fee + percentual sobre vendas).',
       },
     ],
   },
@@ -728,14 +716,13 @@ export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; pl
     id: 'tech',
     label: 'Desenvolvimento',
     note:
-      'Valores de referência. Pagamento em 50% na aprovação e 50% na entrega, ou parcelado em até 6x. Domínio e hospedagem de terceiros são contratados em nome do cliente.',
+      'Pagamento em 50% na aprovação e 50% na entrega, ou parcelado em até 6x. Domínio e hospedagem de terceiros são contratados em nome do cliente.',
     plans: [
       {
         name: 'Landing Page',
         forWho: 'Para campanhas, lançamentos e captação de leads.',
-        prefix: 'a partir de',
-        price: '2.490',
-        period: 'projeto',
+        quote: 'Peça um orçamento',
+        billing: 'Por projeto',
         includes: [
           '1 página com até 7 seções, layout sob medida',
           'Responsiva, Lighthouse 90+',
@@ -750,9 +737,8 @@ export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; pl
       {
         name: 'Site Institucional',
         forWho: 'Para empresas que precisam de presença digital profissional e indexável.',
-        prefix: 'a partir de',
-        price: '5.900',
-        period: 'projeto',
+        quote: 'Solicite uma proposta',
+        billing: 'Por projeto',
         includes: [
           'Até 8 páginas ou seções, design exclusivo',
           'HTML pré-renderizado e dados estruturados',
@@ -768,9 +754,8 @@ export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; pl
       {
         name: 'Sistema / CRM',
         forWho: 'Para processos que já não cabem em planilha: vendas, pedidos, cadastro.',
-        prefix: 'a partir de',
-        price: '18.000',
-        period: 'projeto',
+        quote: 'Orçamento sob medida',
+        billing: 'Por projeto, em etapas',
         includes: [
           'Levantamento de requisitos e protótipo navegável',
           'Módulos sob medida com perfis de acesso',
@@ -785,9 +770,8 @@ export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; pl
       {
         name: 'Sustentação',
         forWho: 'Para manter site ou sistema seguro, atualizado e evoluindo.',
-        prefix: 'a partir de',
-        price: '390',
-        period: '/mês',
+        quote: 'Consulte valores',
+        billing: 'Mensal',
         includes: [
           'Monitoramento de disponibilidade',
           'Atualizações de segurança e dependências',
@@ -795,8 +779,8 @@ export const pricing: { id: 'commerce' | 'tech'; label: string; note: string; pl
           'Backups verificados',
         ],
         sla: 'Correções críticas em até 24 h',
-        cta: 'Contratar sustentação',
-        message: 'Olá! Tenho interesse no plano de Sustentação.',
+        cta: 'Quero a sustentação',
+        message: 'Olá! Quero consultar os valores do plano de Sustentação.',
       },
     ],
   },

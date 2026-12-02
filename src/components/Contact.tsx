@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
-import { company, contactForm, messages, nav, whatsappLink, WHATSAPP_DISPLAY } from '../data/content';
+import { company, contactForm, messages, nav, whatsappLink } from '../data/content';
 import { Wordmark } from './Brand';
 import { GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from './Icons';
 import { Button, LinkButton, SplitText } from './ui';
@@ -41,7 +41,7 @@ export function Contact() {
           </p>
           <div className="contact-actions">
             <LinkButton href={whatsappLink(messages.geral)} icon={<WhatsAppIcon size={18} />} size="lg">
-              {WHATSAPP_DISPLAY}
+              Chamar no WhatsApp
             </LinkButton>
             <LinkButton href={`mailto:${company.email}`} variant="outline" icon={<MailIcon size={18} />} size="lg">
               E-mail

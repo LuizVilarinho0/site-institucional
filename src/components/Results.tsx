@@ -24,6 +24,28 @@ function CaseModal({ item, onClose }: { item: Case | null; onClose: () => void }
       onClose={onClose}
       labelledBy="case-modal-title"
       cover={item && <CaseCover cover={item.cover} />}
+      aside={
+        item && (
+          <>
+            <h4 className="mono cm-h">Stack e canais</h4>
+            <ul className="chips">
+              {item.stack.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+            <div className="cm-actions">
+              <LinkButton href={caseUrl(item.slug)} icon={<ArrowIcon />}>
+                Ver o trabalho completo
+              </LinkButton>
+              {item.link && (
+                <a className="cm-link" href={item.link.href} target="_blank" rel="noopener noreferrer">
+                  {item.link.label} <ArrowIcon size={14} />
+                </a>
+              )}
+            </div>
+          </>
+        )
+      }
     >
       {item && (
         <>
@@ -53,22 +75,6 @@ function CaseModal({ item, onClose }: { item: Case | null; onClose: () => void }
               </li>
             ))}
           </ul>
-          <h4 className="mono cm-h">Stack e canais</h4>
-          <ul className="chips">
-            {item.stack.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-          <div className="cm-actions">
-            <LinkButton href={caseUrl(item.slug)} icon={<ArrowIcon />}>
-              Saiba mais
-            </LinkButton>
-            {item.link && (
-              <a className="cm-link" href={item.link.href} target="_blank" rel="noopener noreferrer">
-                {item.link.label} <ArrowIcon size={14} />
-              </a>
-            )}
-          </div>
         </>
       )}
     </PreviewDialog>

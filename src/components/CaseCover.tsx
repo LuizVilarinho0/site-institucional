@@ -176,7 +176,15 @@ export function CaseCover({ cover }: { cover: Case['cover'] }) {
   if (cover.kind === 'image') {
     return (
       <>
-        <img src={cover.src} alt={cover.alt} loading="lazy" decoding="async" width={1600} height={1000} />
+        <img
+          className={cover.real ? 'is-print' : 'is-photo'}
+          src={cover.src}
+          alt={cover.alt}
+          loading="lazy"
+          decoding="async"
+          width={1600}
+          height={1000}
+        />
         {cover.real && <span className="real-tag">Print real</span>}
       </>
     );
