@@ -56,7 +56,7 @@ export function About() {
               <ol>
                 {about.principles.map((p, i) => (
                   <li key={p.title}>
-                    <span className="mono principle-num">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="mono principle-num">{String(i + 1).padStart(2, '0')}</span>{' '}
                     <span className="principle-title">{p.title}</span>
                     <span className="principle-text">{p.text}</span>
                   </li>

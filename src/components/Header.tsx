@@ -116,7 +116,7 @@ export function Header() {
         <nav aria-label="Menu">
           {[...nav, { href: '#contato', label: 'Contato' }].map((item, i) => (
             <a key={item.href} href={item.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
-              <span className="menu-num">{String(i + 1).padStart(3, '0')}</span>
+              <span className="menu-num">{String(i + 1).padStart(3, '0')}</span>{' '}
               <SplitText text={item.label} delay={i * 2} />
             </a>
           ))}

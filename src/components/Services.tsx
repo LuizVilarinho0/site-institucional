@@ -64,7 +64,7 @@ export function Services() {
           {services.map((s, i) => (
             <li key={s.slug} className="service reveal" style={{ transitionDelay: `${i * 90}ms` }}>
               <div className="service-top">
-                <span className="mono">{String(i + 1).padStart(3, '0')}</span>
+                <span className="mono">{String(i + 1).padStart(3, '0')}</span>{' '}
                 <span className="mono service-unit">{s.unit}</span>
               </div>
               <h3 className="service-title">{s.title}</h3>

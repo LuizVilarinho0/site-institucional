@@ -66,7 +66,7 @@ export function Faq() {
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : i)}
                   >
-                    <span className="mono faq-num">{String(i + 1).padStart(3, '0')}</span>
+                    <span className="mono faq-num">{String(i + 1).padStart(3, '0')}</span>{' '}
                     <span className="faq-text">{item.q}</span>
                     <span className="faq-icon">
                       <PlusIcon />

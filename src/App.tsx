@@ -1,3 +1,4 @@
+import { useEffect, useLayoutEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Footer, WhatsAppFloat } from './components/Contact';
 import { Header } from './components/Header';
@@ -10,8 +11,17 @@ import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
 import { ServicePage } from './pages/ServicePage';
 
+// useLayoutEffect não roda no servidor (pré-renderização) e avisa; lá usa o useEffect, que também não roda.
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 export default function App() {
   const { pathname } = useLocation();
+  // As animações de entrada já se armaram nos filhos (efeitos de layout rodam antes, no mesmo
+  // quadro): pode tirar o "esconde até o JavaScript subir" do index.html.
+  useIsoLayoutEffect(() => {
+    (window as Window & { __kfReady?: boolean }).__kfReady = true;
+    document.documentElement.classList.remove('kf-wait');
+  }, []);
   useSmoothScroll();
   useRouteScroll();
   useScrollFx(pathname);

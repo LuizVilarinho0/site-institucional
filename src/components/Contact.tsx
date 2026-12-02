@@ -33,7 +33,7 @@ export function Contact() {
       <div className="container">
         <div className="contact-head reveal">
           <h2 id="contato-title" className="contact-title">
-            <SplitText text="VAMOS" />
+            <SplitText text="VAMOS" />{' '}
             <SplitText text="CONVERSAR" delay={5} />
           </h2>
           <p className="lead-center">
