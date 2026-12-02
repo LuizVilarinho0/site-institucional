@@ -8,7 +8,11 @@ import { cases, company, services } from '../data/content';
  */
 
 export type PageMeta = {
-  /** Caminho a partir da raiz do site, sempre terminando sem barra (exceto a home, "/"). */
+  /**
+   * Caminho a partir da raiz, sempre com barra no fim ("/", "/servicos/x/"). O Render só serve o
+   * HTML pré-renderizado (servicos/x/index.html) quando o endereço termina em barra; sem ela, a
+   * regra de Rewrite entrega o HTML da home.
+   */
   path: string;
   title: string;
   description: string;
@@ -41,12 +45,12 @@ export const notFoundMeta = (path: string): PageMeta => ({
 
 export const serviceMeta = (slug: string): PageMeta | null => {
   const s = services.find((x) => x.slug === slug);
-  return s ? { path: `/servicos/${s.slug}`, title: `${s.title} | ${company.name}`, description: clip(s.text) } : null;
+  return s ? { path: `/servicos/${s.slug}/`, title: `${s.title} | ${company.name}`, description: clip(s.text) } : null;
 };
 
 export const caseMeta = (slug: string): PageMeta | null => {
   const c = cases.find((x) => x.slug === slug);
-  return c ? { path: `/trabalhos/${c.slug}`, title: `${c.title} | ${company.name}`, description: clip(c.summary) } : null;
+  return c ? { path: `/trabalhos/${c.slug}/`, title: `${c.title} | ${company.name}`, description: clip(c.summary) } : null;
 };
 
 /** Todas as páginas que devem estar no Google, na ordem do sitemap. */

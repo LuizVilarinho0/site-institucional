@@ -15,7 +15,7 @@ export function ServicePage() {
   const root = useRef<HTMLElement>(null);
   const index = services.findIndex((s) => s.slug === slug);
   const s = services[index];
-  usePageMeta(serviceMeta(slug) ?? notFoundMeta(`/servicos/${slug}`));
+  usePageMeta(serviceMeta(slug) ?? notFoundMeta(`/servicos/${slug}/`));
   useDetailMotion(root, slug);
 
   if (!s) return <NotFound />;

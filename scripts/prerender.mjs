@@ -22,8 +22,11 @@ function swap(html, pattern, replacement) {
   return html.replace(pattern, replacement);
 }
 
-function page(meta, routePath = meta.path) {
-  const url = meta.path === '/' ? `${siteUrl}/` : `${siteUrl}${meta.path}`;
+// Rota sem a barra do fim, como o React Router e o main.tsx comparam ("/servicos/x").
+const routeOf = (p) => p.replace(/\/+$/, '') || '/';
+
+function page(meta, routePath = routeOf(meta.path)) {
+  const url = `${siteUrl}${meta.path}`;
   let html = template;
   html = swap(html, /<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
   html = swap(html, /(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${esc(meta.description)}$2`);
@@ -43,15 +46,10 @@ const write = (rel, html) => {
 };
 
 const pages = allPages();
-// Cada página sai em dois formatos, /servicos/x/index.html e /servicos/x.html: cada servidor
-// resolve "/servicos/x" (sem barra no fim) de um jeito, e assim um dos dois sempre existe.
+// /servicos/x/ → dist/servicos/x/index.html. Os endereços oficiais (links, canonical, sitemap)
+// terminam em barra: é assim que o Render encontra o arquivo.
 for (const meta of pages) {
-  const html = page(meta);
-  if (meta.path === '/') write('index.html', html);
-  else {
-    write(path.join(meta.path, 'index.html'), html);
-    write(`${meta.path}.html`, html);
-  }
+  write(path.join(meta.path, 'index.html'), page(meta));
 }
 write('404.html', page(notFoundMeta('/404'), '/404'));
 fs.rmSync(ssrDir, { recursive: true, force: true });
