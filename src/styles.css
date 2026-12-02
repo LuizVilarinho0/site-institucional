@@ -4261,6 +4261,20 @@ button {
   font-size: 15px;
   line-height: 1.45;
 }
+.d-cta-actions,
+.pband-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pband-actions {
+  justify-content: center;
+}
+.dhero-note {
+  flex-basis: 100%;
+  font-size: 13.5px;
+  color: var(--soft);
+}
 .product-cta {
   margin-top: 56px;
   background:

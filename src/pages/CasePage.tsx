@@ -60,6 +60,7 @@ export function CasePage() {
                 <LinkButton href={c.link.href} icon={<ArrowIcon />} size="lg" variant="solid">
                   {c.link.label}
                 </LinkButton>
+                {c.link.note && <p className="dhero-note">{c.link.note}</p>}
               </div>
             )}
           </>

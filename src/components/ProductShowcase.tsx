@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { type PhoneShot, type Product, type Shot, whatsappLink } from '../data/content';
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
-import { CheckIcon, WhatsAppIcon } from './Icons';
+import { ArrowIcon, CheckIcon, WhatsAppIcon } from './Icons';
 import { LinkButton } from './ui';
 
 const reduced = '(prefers-reduced-motion: no-preference)';
@@ -348,14 +348,22 @@ export function ProductShowcase({ product }: { product: Product }) {
             ))}
           </div>
           <div className="d-cta product-cta reveal">
-            <p>Quer ver o {product.name} com os dados da sua empresa? Mostramos o sistema numa conversa rápida.</p>
-            <LinkButton
-              href={whatsappLink(`Olá! Quero conhecer o ${product.name}.`)}
-              icon={<WhatsAppIcon size={18} />}
-              variant="light"
-            >
-              Agendar demonstração
-            </LinkButton>
+            <p>
+              Teste o {product.name} agora, sem cadastro: são 10 minutos com dados fictícios. Ou marque uma conversa e
+              mostramos o sistema com a realidade da sua empresa.
+            </p>
+            <div className="d-cta-actions">
+              <LinkButton href={product.demoUrl} icon={<ArrowIcon />} variant="light">
+                Testar a demonstração
+              </LinkButton>
+              <LinkButton
+                href={whatsappLink(`Olá! Quero conhecer o ${product.name}.`)}
+                icon={<WhatsAppIcon size={18} />}
+                variant="glass"
+              >
+                Agendar uma conversa
+              </LinkButton>
+            </div>
           </div>
           <p className="product-note">
             Prints do sistema em modo de demonstração: nomes de empresas prospectadas e telefones são fictícios.

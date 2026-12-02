@@ -38,9 +38,12 @@ export function ProductBand() {
           <p className="product-lead reveal">
             {p.tagline} Vendedor sabe quem ligar, gestor vê o mês inteiro e cada pessoa acessa só o que precisa.
           </p>
-          <div className="reveal">
+          <div className="pband-actions reveal">
             <LinkButton href={caseUrl('kairos-crm')} icon={<ArrowIcon />} size="lg" variant="solid">
               Conhecer o {p.name}
+            </LinkButton>
+            <LinkButton href={p.demoUrl} size="lg" variant="outline">
+              Testar a demonstração
             </LinkButton>
           </div>
         </div>
@@ -50,7 +53,6 @@ export function ProductBand() {
               <i />
               <i />
               <i />
-              <span className="mono">{p.name} · Dashboard</span>
             </div>
             <div className="appwin-screen">
               <img
