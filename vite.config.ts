@@ -105,6 +105,9 @@ export default defineConfig(({ mode }) => {
   return {
     base,
     define: { __SITE_URL__: JSON.stringify(siteUrl) },
+    // Build do servidor (pré-renderização): empacota as dependências junto, para rodar no Node sem
+    // depender de como cada pacote (GSAP, Lenis) se publica.
+    ssr: { noExternal: true },
     plugins: [react(), seoFiles(siteUrl, base)],
   };
 });

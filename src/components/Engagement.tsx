@@ -68,7 +68,7 @@ export function Engagement() {
                 style={{ animationDelay: `${i * 70}ms` }}
               >
                 <div className="plan-top">
-                  <span className="mono">{String(i + 1).padStart(3, '0')}</span>
+                  <span className="mono">{String(i + 1).padStart(3, '0')}</span>{' '}
                   {plan.featured && <span className="plan-flag">Recomendado</span>}
                 </div>
                 <h3 className="plan-name">{plan.name}</h3>

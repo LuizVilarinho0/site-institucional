@@ -12,6 +12,15 @@
     <link rel="canonical" href="__SITE_URL__/" />
     <meta name="theme-color" content="#F4EFE6" />
     <meta name="color-scheme" content="light" />
+    <script>
+      // O HTML vem pronto do build. Com JavaScript ligado, o que entra animado começa escondido desde
+      // o primeiro quadro (classes fx e kf-wait), senão o texto apareceria e sumiria para animar.
+      // Sem JavaScript (robôs) nada roda e tudo fica visível. Se o app não subir em 4 s, mostra tudo.
+      document.documentElement.classList.add('fx', 'kf-wait');
+      setTimeout(function () {
+        if (!window.__kfReady) document.documentElement.classList.remove('fx', 'kf-wait');
+      }, 4000);
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Kairos" />

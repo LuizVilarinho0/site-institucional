@@ -88,6 +88,8 @@ export function Hero() {
             {hero.title.map((line, i) => (
               <span key={line} className={`hero-line ${i === hero.title.length - 1 ? 'is-accent' : ''}`}>
                 <span className="hero-line-inner">{line}</span>
+                {/* Na tela cada linha é um bloco; no texto (Google, leitor de tela) as palavras não podem grudar. */}
+                {i < hero.title.length - 1 ? ' ' : ''}
               </span>
             ))}
           </h1>

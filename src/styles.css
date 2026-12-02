@@ -4465,3 +4465,20 @@ button {
 .fx-touch .steps-line::after {
   transition-duration: 2.2s;
 }
+
+/* Até o JavaScript subir (ver o script no index.html): esconde o que entra animado no topo das
+   páginas, para o HTML pré-renderizado não aparecer e sumir em seguida. A foto do topo fica visível. */
+.kf-wait .hero-line-inner,
+.kf-wait .hero-lead,
+.kf-wait .hero-actions,
+.kf-wait .hero-stat,
+.kf-wait .hero-badge,
+.kf-wait .crumbs,
+.kf-wait .dhero-kicker,
+.kf-wait .dhero-title-inner,
+.kf-wait .dhero-side > *,
+.kf-wait .dhero-media-inner,
+.kf-wait .pstage-win,
+.kf-wait .pstage-phone {
+  visibility: hidden;
+}

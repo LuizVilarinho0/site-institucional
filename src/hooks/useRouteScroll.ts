@@ -3,6 +3,9 @@ import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { ScrollTrigger } from '../lib/gsap';
 import { lenis, scrollToHash } from './useSmoothScroll';
 
+// No servidor (pré-renderização) o useLayoutEffect não roda e avisa; lá o useEffect, que também não roda.
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 // Posição de rolagem de cada entrada do histórico, para o botão "voltar" retornar ao mesmo ponto.
 const positions = new Map<string, number>();
 let currentKey = '';
@@ -72,7 +75,7 @@ export function useRouteScroll(): void {
   }, []);
 
   // Ao trocar de página: posiciona a nova (topo, posição salva ou seção da âncora).
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     currentKey = location.key;
     const saved = positions.get(location.key);
     const timers: number[] = [];
