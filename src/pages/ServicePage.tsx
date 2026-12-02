@@ -42,7 +42,6 @@ export function ServicePage() {
             </div>
           </>
         }
-        media={<img src={s.image.src} alt={s.image.alt} width={1600} height={1000} decoding="async" />}
       />
 
       <Sheet id="detalhes" labelledBy="detalhes-title" next="#como-funciona">

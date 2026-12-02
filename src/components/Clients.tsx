@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { brandLogos, clients, clientsIntro } from '../data/content';
 import { ArrowIcon } from './Icons';
 import { LinkButton } from './ui';
@@ -8,8 +7,6 @@ export function openCase(slug: string) {
 }
 
 export function Clients() {
-  const [hover, setHover] = useState<number | null>(null);
-
   return (
     <section id="clientes" className="clients" aria-labelledby="clientes-title">
       <div className="container">
@@ -24,15 +21,12 @@ export function Clients() {
         </div>
 
         {/* Cada linha abre o case correspondente ao clicar. */}
-        <div className={`client-list ${hover !== null ? 'has-hover' : ''}`} onMouseLeave={() => setHover(null)}>
-          {clients.map((c, i) => (
+        <div className="client-list">
+          {clients.map((c) => (
             <button
               key={c.name}
               type="button"
-              className={`client-row reveal ${hover === i ? 'is-hover' : ''}`}
-              onMouseEnter={() => setHover(i)}
-              onFocus={() => setHover(i)}
-              onBlur={() => setHover(null)}
+              className="client-row reveal"
               onClick={() => openCase(c.slug)}
             >
               <span className="client-name">{c.name}</span>

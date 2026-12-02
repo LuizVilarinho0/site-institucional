@@ -11,12 +11,15 @@ export function PreviewDialog({
   onClose,
   labelledBy,
   cover,
+  aside,
   children,
 }: {
   open: boolean;
   onClose: () => void;
   labelledBy: string;
   cover: ReactNode;
+  /** Conteúdo curto que fica embaixo da imagem, na coluna fixa (stack, botões). */
+  aside?: ReactNode;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -52,7 +55,10 @@ export function PreviewDialog({
           <button type="button" className="cm-close" onClick={() => ref.current?.close()} aria-label="Fechar">
             <CloseIcon />
           </button>
-          <div className="cm-cover">{cover}</div>
+          <div className="cm-side">
+            <div className="cm-cover">{cover}</div>
+            {aside && <div className="cm-aside">{aside}</div>}
+          </div>
           <div className="cm-body">{children}</div>
         </article>
       )}

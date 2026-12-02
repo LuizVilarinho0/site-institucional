@@ -64,7 +64,13 @@ export function CasePage() {
             )}
           </>
         }
-        media={c.product ? <ProductStage product={c.product} /> : <CaseCover cover={c.cover} />}
+        media={
+          c.product ? (
+            <ProductStage product={c.product} />
+          ) : c.cover.kind === 'image' && c.cover.real ? (
+            <CaseCover cover={c.cover} />
+          ) : undefined
+        }
       />
 
       <Sheet id="detalhes" labelledBy="detalhes-title" next={c.product ? '#tour' : '#outros'}>

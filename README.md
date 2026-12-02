@@ -86,8 +86,7 @@ os traçados vêm de `src/components/kairosLogoPaths.ts` (os mesmos dos arquivos
 
 Ficam em `public/img/photos/` e `public/img/cases/`.
 
-- **Prints reais** (marcados com "Print real" no site): site da Nobre Brasil, site da Rô Vilari
-  e a tela do SafeBus (tirada do vídeo de demonstração no YouTube).
+- **Prints reais** (marcados com "Print real" no site): site da Nobre Brasil e telas do Kairos CRM.
 - **Kairos CRM** (`public/img/crm/`): prints do sistema rodando em modo de demonstração, com a marca Kairos.
   Nomes de empresas prospectadas e telefones foram trocados por fictícios. Cada tela tem a versão grande
   (2000 px) e a `-1000`.

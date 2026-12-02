@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { company, nav } from '../data/content';
 import { Logo } from './Brand';
 import { lenis } from '../hooks/useSmoothScroll';
@@ -9,6 +10,9 @@ function isLightBehind(x: number, y: number): boolean {
   const stack = document.elementsFromPoint(x, y);
   for (const el of stack) {
     if (el.closest('.nav, .menu')) continue;
+    // Seções que declaram o próprio tom (o topo escuro ainda entrando na tela, por exemplo).
+    const toned = el.closest('[data-tone]');
+    if (toned) return toned.getAttribute('data-tone') === 'light';
     let node: Element | null = el;
     while (node) {
       const bg = getComputedStyle(node).backgroundColor;
@@ -28,6 +32,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [light, setLight] = useState(false);
+  const { pathname } = useLocation();
 
   // Esconde o menu ao rolar para baixo e mostra ao rolar para cima.
   // O vidro troca de tom conforme o fundo que passa por trás (claro ou escuro).
@@ -47,14 +52,17 @@ export function Header() {
       if (!frame) frame = requestAnimationFrame(check);
     };
     check();
+    // As animações de entrada mexem no que fica atrás do menu: confere de novo enquanto a página assenta.
+    const timers = [120, 400, 900, 1600, 2600].map((ms) => window.setTimeout(check, ms));
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
       cancelAnimationFrame(frame);
+      timers.forEach(clearTimeout);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (open) lenis?.stop();

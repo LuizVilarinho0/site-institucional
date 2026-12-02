@@ -62,7 +62,7 @@ export function Hero() {
   );
 
   return (
-    <section id="inicio" ref={root} className="hero" aria-labelledby="hero-title">
+    <section id="inicio" ref={root} className="hero" data-tone="dark" aria-labelledby="hero-title">
       <div className="hero-card">
         <div className="hero-bg" aria-hidden="true">
           <picture>

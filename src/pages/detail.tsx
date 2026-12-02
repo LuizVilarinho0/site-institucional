@@ -24,17 +24,19 @@ export function useDetailMotion(scope: RefObject<HTMLElement>, key: string) {
           stagger: 0.06,
         })
           .from('.dhero-title-inner', { yPercent: 110, duration: 1.3 }, 0.1)
-          .from('.dhero-side > *', { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.35)
-          .from(
-            '.dhero-media-inner',
-            {
-              clipPath: 'inset(100% 0% 0% 0% round 28px)',
-              duration: 1.5,
-              ease: 'power4.inOut',
-            },
-            0.3,
-          )
-          .from('.dhero-media-inner > img', { scale: 1.2, duration: 2 }, 0.3);
+          .from('.dhero-side > *', { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.35);
+
+        // Só os trabalhos com print real ou produto têm imagem no topo.
+        if (!scope.current?.querySelector('.dhero-media')) return;
+        tl.from(
+          '.dhero-media-inner',
+          {
+            clipPath: 'inset(100% 0% 0% 0% round 28px)',
+            duration: 1.5,
+            ease: 'power4.inOut',
+          },
+          0.3,
+        ).from('.dhero-media-inner > img', { scale: 1.2, duration: 2 }, 0.3);
 
         gsap.to('.dhero-media-inner > img', {
           yPercent: 10,
@@ -53,7 +55,7 @@ export function useDetailMotion(scope: RefObject<HTMLElement>, key: string) {
   );
 }
 
-/** Topo das páginas internas: trilha, título grande, texto e ações ao lado, imagem larga embaixo. */
+/** Topo das páginas internas: trilha, título grande, texto e ações ao lado e, quando houver, a imagem do trabalho. */
 export function DetailHero({
   crumbs,
   kicker,
@@ -65,7 +67,7 @@ export function DetailHero({
   kicker: string;
   title: string;
   side: ReactNode;
-  media: ReactNode;
+  media?: ReactNode;
 }) {
   return (
     <header className="dhero">
@@ -88,9 +90,11 @@ export function DetailHero({
           <div className="dhero-side">{side}</div>
         </div>
       </div>
-      <div className="container dhero-media">
-        <div className="dhero-media-inner">{media}</div>
-      </div>
+      {media && (
+        <div className="container dhero-media">
+          <div className="dhero-media-inner">{media}</div>
+        </div>
+      )}
     </header>
   );
 }
