@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { kairosCrm } from '../data/content';
-import { gsap, useGSAP } from '../lib/gsap';
+import { gsap, onEnter, SCROLL_MOTION, TOUCH_MOTION, useGSAP } from '../lib/gsap';
 import { ArrowIcon } from './Icons';
 import { caseUrl } from './Results';
 import { Phone } from './ProductShowcase';
@@ -14,13 +14,20 @@ export function ProductBand() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add(SCROLL_MOTION, () => {
         gsap
           .timeline({
             scrollTrigger: { trigger: '.pband-stage', start: 'top bottom', end: 'center 55%', scrub: true },
           })
           .fromTo('.pband-win', { rotateX: 28, scale: 0.84, yPercent: 6 }, { rotateX: 0, scale: 1, yPercent: 0, ease: 'none' })
           .fromTo('.pband-phone', { yPercent: 40 }, { yPercent: 0, ease: 'none' }, 0);
+      });
+      // Toque: a tela se endireita uma vez ao aparecer, sem seguir o dedo.
+      mm.add(TOUCH_MOTION, () => {
+        gsap
+          .timeline({ defaults: { duration: 1.2, ease: 'expo.out' }, scrollTrigger: onEnter('.pband-stage') })
+          .from('.pband-win', { rotateX: 18, scale: 0.9, yPercent: 6 })
+          .from('.pband-phone', { yPercent: 30 }, 0.1);
       });
       return () => mm.revert();
     },

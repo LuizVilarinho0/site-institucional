@@ -4433,3 +4433,14 @@ button {
   width: auto;
   color: inherit;
 }
+
+/* Tela de toque: os blocos que no computador acompanham a rolagem entram uma vez, sozinhos
+   (o --p vai de 0 a 1 quando aparecem; ver useScrollFx). */
+.fx-touch .since-text,
+.fx-touch .steps-line::after,
+.fx-touch .footer-mark svg {
+  transition: transform 1.4s var(--ease);
+}
+.fx-touch .steps-line::after {
+  transition-duration: 2.2s;
+}

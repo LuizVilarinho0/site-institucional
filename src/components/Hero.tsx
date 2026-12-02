@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { hero } from '../data/content';
-import { gsap, useGSAP } from '../lib/gsap';
+import { gsap, SCROLL_MOTION, useGSAP } from '../lib/gsap';
 import { ArrowIcon } from './Icons';
 import { LinkButton } from './ui';
 
@@ -17,11 +17,14 @@ export function Hero() {
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: SCROLL_MOTION }, (ctx) => {
+        if (!ctx.conditions?.motion) return;
+        const desktop = ctx.conditions.desktop;
         // Entrada: a foto assenta, o texto sobe linha a linha, os números contam.
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-        tl.from('.hero-card', { clipPath: 'inset(4% 3% 4% 3% round 48px)', duration: 1.6, ease: 'power4.inOut' })
-          .from('.hero-bg img', { scale: 1.25, duration: 2.4 }, 0)
+        // O recorte do cartão redesenha a tela toda a cada quadro: no celular a foto só assenta.
+        if (desktop) tl.from('.hero-card', { clipPath: 'inset(4% 3% 4% 3% round 48px)', duration: 1.6, ease: 'power4.inOut' });
+        tl.from('.hero-bg img', { scale: 1.25, duration: 2.4 }, 0)
           .from('.hero-line-inner', { yPercent: 110, duration: 1.3, stagger: 0.12 }, 0.75)
           .from('.hero-lead, .hero-actions', { y: 24, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 1.05)
           .from('.hero-stat', { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, 1.2)
@@ -45,7 +48,8 @@ export function Hero() {
           );
         });
 
-        // Ao rolar: a foto desce mais devagar, o conteúdo sobe e some, o cartão encolhe.
+        // Ao rolar (só no computador): a foto desce mais devagar, o conteúdo sobe e some, o cartão encolhe.
+        if (!desktop) return;
         const scroll = gsap.timeline({
           scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
         });
