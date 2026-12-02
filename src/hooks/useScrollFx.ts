@@ -43,28 +43,49 @@ export function useScrollFx(page = ''): void {
     let frame = 0;
     let ticking = false;
 
+    // Os elementos são buscados uma vez por página, não a cada quadro.
+    const progress = Array.from(document.querySelectorAll<HTMLElement>('[data-progress]'));
+    const speeds = Array.from(document.querySelectorAll<HTMLElement>('[data-speed]'));
+    // Último valor escrito em cada elemento: se não mudou, não escreve (evita recalcular o estilo).
+    const last = new Map<string, string>();
+    const keyOf = new Map<HTMLElement, number>();
+    const key = (el: HTMLElement, prop: string) => {
+      if (!keyOf.has(el)) keyOf.set(el, keyOf.size);
+      return `${keyOf.get(el)}${prop}`;
+    };
+
     const update = () => {
       ticking = false;
       const vh = window.innerHeight;
+      // Primeiro todas as leituras, depois todas as escritas: ler o layout depois de escrever
+      // obriga o navegador a recalcular a página no meio do quadro (pesado no celular).
+      const writes: [HTMLElement, string, string][] = [];
 
-      document.querySelectorAll<HTMLElement>('[data-progress]').forEach((el) => {
+      for (const el of progress) {
         const r = el.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > vh * 2) return;
+        if (r.bottom < -vh || r.top > vh * 2) continue;
         // "pin": 0 → 1 durante a fase em que o conteúdo fixo (sticky) fica parado na tela.
         const p =
           el.dataset.progress === 'pin'
             ? clamp(-r.top / Math.max(1, r.height - vh))
             : clamp((vh - r.top) / (vh / 2 + r.height / 2));
-        el.style.setProperty('--p', p.toFixed(4));
-      });
+        writes.push([el, '--p', p.toFixed(3)]);
+      }
 
-      document.querySelectorAll<HTMLElement>('[data-speed]').forEach((el) => {
+      for (const el of speeds) {
         const r = el.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > vh * 2) return;
+        if (r.bottom < -vh || r.top > vh * 2) continue;
         const speed = Number(el.dataset.speed) || 0;
         const offset = (r.top + r.height / 2 - vh / 2) * speed;
-        el.style.setProperty('--py', `${(-offset).toFixed(1)}px`);
-      });
+        writes.push([el, '--py', `${(-offset).toFixed(1)}px`]);
+      }
+
+      for (const [el, prop, value] of writes) {
+        const k = key(el, prop);
+        if (last.get(k) === value) continue;
+        last.set(k, value);
+        el.style.setProperty(prop, value);
+      }
     };
 
     const onScroll = () => {

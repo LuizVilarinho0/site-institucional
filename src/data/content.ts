@@ -274,7 +274,8 @@ export type Case = {
   delivered: string[];
   stack: string[];
   metric?: { value: string; label: string };
-  link?: { href: string; label: string };
+  /** Link externo; `note` aparece embaixo do botão no topo da página. */
+  link?: { href: string; label: string; note?: string };
   // real: true = print do próprio projeto (as demais são fotos de banco com licença CC0).
   cover: { kind: 'image'; src: string; alt: string; real?: boolean } | { kind: 'mock'; mock: CoverMock };
   featured?: boolean;
@@ -290,6 +291,8 @@ export type PhoneShot = { src: string; alt: string; theme: 'light' | 'dark' };
 
 export type Product = {
   name: string;
+  /** Demonstração pública, sem cadastro. */
+  demoUrl: string;
   tagline: string;
   numbers: { value: string; label: string }[];
   tour: { kicker: string; title: string; text: string; points: string[]; shot: Shot }[];
@@ -307,6 +310,7 @@ const crmShot = (name: string, alt: string): Shot => ({
 /* Prints do Kairos CRM em modo demonstração: nomes de empresas prospectadas e telefones são fictícios. */
 export const kairosCrm: Product = {
   name: 'Kairos CRM',
+  demoUrl: 'https://kairos-gpsn.onrender.com/',
   tagline: 'O CRM da Kairos para indústrias e distribuidores que vendem para outras empresas.',
   numbers: [
     { value: 'Ligado ao ERP', label: 'Clientes, vendas e notas entram sozinhos. Ninguém digita a mesma coisa duas vezes.' },
@@ -453,6 +457,11 @@ export const cases: Case[] = [
       src: asset('/img/crm/dashboard-1000.webp'),
       alt: 'Dashboard do Kairos CRM com vendas do mês, meta e ranking da equipe',
       real: true,
+    },
+    link: {
+      href: kairosCrm.demoUrl,
+      label: 'Testar a demonstração',
+      note: 'Sem cadastro: 10 minutos com dados fictícios.',
     },
     featured: true,
     product: kairosCrm,
