@@ -39,8 +39,11 @@ export function Header() {
   useEffect(() => {
     let last = window.scrollY;
     let frame = 0;
+    let lastCheck = 0;
+    let trailing = 0;
     const check = () => {
       frame = 0;
+      lastCheck = performance.now();
       // Amostra no centro: é onde fica o vidro, e lá o bloco escuro já aparece mesmo durante a transição.
       setLight(isLightBehind(window.innerWidth / 2, 40));
     };
@@ -49,7 +52,11 @@ export function Header() {
       setHidden(y > 240 && y > last + 4);
       if (y < last - 4 || y < 240) setHidden(false);
       last = y;
-      if (!frame) frame = requestAnimationFrame(check);
+      // O tom do fundo muda devagar: conferir a cada 120 ms basta e poupa o celular.
+      if (!frame && performance.now() - lastCheck > 120) frame = requestAnimationFrame(check);
+      // E uma última conferida quando a rolagem para.
+      window.clearTimeout(trailing);
+      trailing = window.setTimeout(check, 160);
     };
     check();
     // As animações de entrada mexem no que fica atrás do menu: confere de novo enquanto a página assenta.
@@ -58,6 +65,7 @@ export function Header() {
     window.addEventListener('resize', onScroll);
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(trailing);
       timers.forEach(clearTimeout);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);

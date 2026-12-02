@@ -617,6 +617,15 @@ button {
   color: var(--ink);
 }
 
+/* Em telas de toque o desfoque do vidro é mais leve: o menu fica fixo sobre a página que rola,
+   e o Safari refaz o desfoque a cada quadro. */
+@media (hover: none) {
+  .glass {
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+  }
+}
+
 .nav-pill {
   display: flex;
   align-items: center;
@@ -1143,16 +1152,36 @@ button {
   outline-offset: 4px;
 }
 /* Letreiro de logos: preto e branco, com fade nas bordas. Para ao passar o mouse. */
+/* O esmaecido das bordas é feito com duas faixas na cor do fundo por cima, e não com máscara:
+   máscara sobre algo que se move faz o Safari redesenhar o letreiro inteiro a cada quadro. */
 .marquee {
+  position: relative;
   padding: clamp(96px, 11vw, 160px) 0 clamp(150px, 15vw, 220px);
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee::before,
+.marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 12%;
+  pointer-events: none;
+}
+.marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--paper), rgba(244, 239, 230, 0));
+}
+.marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--paper), rgba(244, 239, 230, 0));
 }
 .marquee-track {
   display: flex;
   width: max-content;
   animation: marquee 50s linear infinite;
+  will-change: transform;
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;
