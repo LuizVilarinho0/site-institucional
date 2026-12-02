@@ -15,7 +15,8 @@ const FILTERS: { id: Filter; label: string }[] = [
 
 const unitLabel = { commerce: 'E-commerce', tech: 'Desenvolvimento' } as const;
 
-export const caseUrl = (slug: string) => `/trabalhos/${slug}`;
+// Com barra no fim: é o endereço em que o Render serve o HTML pré-renderizado da página.
+export const caseUrl = (slug: string) => `/trabalhos/${slug}/`;
 
 function CaseModal({ item, onClose }: { item: Case | null; onClose: () => void }) {
   return (

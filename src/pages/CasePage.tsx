@@ -17,7 +17,7 @@ export function CasePage() {
   const root = useRef<HTMLElement>(null);
   const index = cases.findIndex((c) => c.slug === slug);
   const c = cases[index];
-  usePageMeta(caseMeta(slug) ?? notFoundMeta(`/trabalhos/${slug}`));
+  usePageMeta(caseMeta(slug) ?? notFoundMeta(`/trabalhos/${slug}/`));
   useDetailMotion(root, slug);
 
   if (!c) return <NotFound />;

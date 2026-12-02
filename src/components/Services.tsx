@@ -4,7 +4,8 @@ import { ArrowIcon, CheckIcon } from './Icons';
 import { PreviewDialog } from './Preview';
 import { Button, LinkButton, MonoBar, Sheet, TwoTone } from './ui';
 
-export const serviceUrl = (slug: string) => `/servicos/${slug}`;
+// Com barra no fim: é o endereço em que o Render serve o HTML pré-renderizado da página.
+export const serviceUrl = (slug: string) => `/servicos/${slug}/`;
 
 function ServiceModal({ item, onClose }: { item: Service | null; onClose: () => void }) {
   return (
