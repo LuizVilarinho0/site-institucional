@@ -251,7 +251,7 @@ export const services: Service[] = [
       { title: 'Entregas por etapa', text: 'Módulos publicados em ciclos curtos e testados com o time.' },
       { title: 'Implantação e suporte', text: 'Migração de dados, treinamento, backups e evolução contínua.' },
     ],
-    related: ['kairos-crm', 'embarque-por-reconhecimento-facial', 'monitoramento-com-alerta', 'organizador-de-arquivos'],
+    related: ['kairos-crm', 'kairos-awh', 'embarque-por-reconhecimento-facial', 'monitoramento-com-alerta', 'organizador-de-arquivos'],
   },
 ];
 
@@ -290,16 +290,25 @@ export type Shot = { src: string; srcSmall: string; alt: string };
 /** Print do celular (390 × 844 em 2x) e o tema em que foi tirado. */
 export type PhoneShot = { src: string; alt: string; theme: 'light' | 'dark' };
 
+/** Texto de um bloco "texto + imagem" da página do produto. */
+export type SplitCopy = { kicker: string; strong: string; soft: string; text: string };
+
 export type Product = {
   name: string;
-  /** Demonstração pública, sem cadastro. */
-  demoUrl: string;
+  /** Demonstração pública, sem cadastro. Sem ela, o fim da página oferece só a conversa pelo WhatsApp. */
+  demoUrl?: string;
   tagline: string;
   numbers: { value: string; label: string }[];
   tour: { kicker: string; title: string; text: string; points: string[]; shot: Shot }[];
   themes: { light: Shot; dark: Shot };
   phones: PhoneShot[];
   modules: { group: string; items: { title: string; text: string }[] }[];
+  /** Planos com preço (opcional): aparecem depois dos módulos. */
+  plans?: { name: string; price: string; period: string; text: string; items: string[]; featured?: boolean }[];
+  /** Perguntas frequentes do produto (opcional). */
+  faq?: { q: string; a: string }[];
+  /** Textos que mudam de um produto para outro. Sem eles, valem os do Kairos CRM. */
+  copy?: { themes?: SplitCopy; phones?: SplitCopy; cta?: string; note?: string };
 };
 
 const crmShot = (name: string, alt: string): Shot => ({
@@ -427,6 +436,171 @@ export const kairosCrm: Product = {
   ],
 };
 
+const awhShot = (name: string, alt: string): Shot => ({
+  src: asset(`/img/awh/${name}.webp`),
+  srcSmall: asset(`/img/awh/${name}-1000.webp`),
+  alt,
+});
+
+/* Prints do kairos AWH em modo demonstração: empresa, pessoas e telefones são fictícios e nada foi enviado. */
+export const kairosAwh: Product = {
+  name: 'kairos AWH',
+  tagline:
+    'Mensagens de WhatsApp para a sua lista de clientes, no horário comercial e no ritmo de uma pessoa. Cada empresa tem o próprio painel, o próprio número e as próprias campanhas.',
+  numbers: [
+    { value: 'Horário comercial', label: 'Só envia nas faixas de horário que você definir, com fuso e feriados. Fora delas, espera.' },
+    { value: 'Ritmo humano', label: 'Intervalos aleatórios, pausas longas e "digitando..." entre uma conversa e outra.' },
+    { value: 'Só quem autorizou', label: 'Contato sem autorização fica de fora, e quem responde SAIR sai da lista sozinho.' },
+    { value: 'Ao vivo', label: 'Fila, enviados, horário e saúde do número na tela, do computador ou do celular.' },
+  ],
+  tour: [
+    {
+      kicker: 'Início',
+      title: 'A situação dos envios em uma tela',
+      text: 'Ao entrar, a empresa vê se os envios estão ligados, quantas pessoas estão na fila, quantas mensagens saíram hoje e quando o horário comercial abre de novo.',
+      points: ['Ligar e pausar com um botão', 'Nota de saúde do número de 0 a 100', 'Limite do plano e do dia à vista'],
+      shot: awhShot('inicio', 'Tela inicial do kairos AWH com a situação dos envios, a fila e a saúde do número'),
+    },
+    {
+      kicker: 'Campanhas',
+      title: 'Escreva uma vez, cada pessoa recebe a sua versão',
+      text: 'A mensagem usa os dados da planilha, como nome e cidade, e variações de texto: cada contato recebe uma combinação diferente. A prévia mostra a conversa como a pessoa vai ver.',
+      points: ['Texto, imagem, vídeo, áudio e PDF em sequência', 'Público por etiquetas e período da campanha', 'Previsão do dia e da hora de cada envio'],
+      shot: awhShot('campanha', 'Editor de campanha do kairos AWH com a prévia da conversa no WhatsApp'),
+    },
+    {
+      kicker: 'Contatos',
+      title: 'A planilha que você já tem vira a lista de envio',
+      text: 'Importe o Excel ou o CSV do seu sistema. O painel confere os números, junta repetidos e separa quem autorizou receber mensagens.',
+      points: ['Importação de Excel e CSV', 'Etiquetas para separar públicos', 'Descadastro automático por SAIR'],
+      shot: awhShot('contatos', 'Lista de contatos do kairos AWH com etiquetas e autorização de cada pessoa'),
+    },
+    {
+      kicker: 'Regras de envio',
+      title: 'Proteções que o cliente não desliga',
+      text: 'O ritmo é escolhido entre perfis prontos, com limite por hora e por dia, pausas e aquecimento de número novo. O painel para sozinho se vir falhas seguidas, sinal de bloqueio.',
+      points: ['Perfis Conservador e Moderado', 'Várias faixas de horário por dia', 'Aquecimento automático de número novo'],
+      shot: awhShot('regras', 'Regras de envio do kairos AWH com ritmo, limites e horário comercial'),
+    },
+    {
+      kicker: 'Histórico',
+      title: 'Prestação de contas de cada mensagem',
+      text: 'Quem recebeu, quando, por qual campanha e o que aconteceu. O histórico vai para o Excel em um clique e o envio retoma de onde parou se a conexão cair.',
+      points: ['Exportação para Excel', 'Não reenvia para quem já recebeu', 'Registro ao vivo dos envios'],
+      shot: awhShot('historico', 'Histórico de envios do kairos AWH'),
+    },
+    {
+      kicker: 'Como usar',
+      title: 'Um guia com os dados da própria conta',
+      text: 'Do QR Code à primeira campanha, passo a passo. Cada etapa mostra se já foi feita, e o guia traz as boas práticas contra bloqueio.',
+      points: ['Passos marcados como feitos ou pendentes', 'Boas práticas e dúvidas frequentes', 'Pode ser impresso ou salvo em PDF'],
+      shot: awhShot('como-usar', 'Guia Como usar do kairos AWH com os passos da conta'),
+    },
+  ],
+  themes: {
+    light: awhShot('campanha', 'Editor de campanha do kairos AWH no tema claro'),
+    dark: awhShot('campanha-escuro', 'Editor de campanha do kairos AWH no tema escuro'),
+  },
+  phones: [
+    { src: asset('/img/awh/celular-inicio.webp'), alt: 'Situação dos envios no kairos AWH pelo celular', theme: 'light' },
+    { src: asset('/img/awh/celular-campanha-escuro.webp'), alt: 'Campanha no kairos AWH pelo celular, no tema escuro', theme: 'dark' },
+    { src: asset('/img/awh/celular-contatos.webp'), alt: 'Contatos no kairos AWH pelo celular', theme: 'light' },
+  ],
+  modules: [
+    {
+      group: 'Envio',
+      items: [
+        { title: 'Campanhas', text: 'Sequência de mensagens com mídia, variações de texto e roteiros A/B.' },
+        { title: 'Horário comercial', text: 'Faixas por dia da semana, fuso horário e feriados.' },
+        { title: 'Ritmo e limites', text: 'Intervalos aleatórios, pausas, limite por hora e por dia.' },
+        { title: 'Simulação', text: 'Mostra o dia e a hora em que cada mensagem sairia, sem enviar nada.' },
+      ],
+    },
+    {
+      group: 'Contatos',
+      items: [
+        { title: 'Importação', text: 'Excel e CSV, com conferência de números e repetidos.' },
+        { title: 'Autorização', text: 'Só recebe quem autorizou; SAIR descadastra na hora.' },
+        { title: 'Etiquetas', text: 'Públicos separados para cada campanha.' },
+      ],
+    },
+    {
+      group: 'Acompanhamento',
+      items: [
+        { title: 'Ao vivo', text: 'WhatsApp, envios e horário no topo de todas as telas.' },
+        { title: 'Saúde do número', text: 'Nota de 0 a 100 com o que melhorar.' },
+        { title: 'Histórico', text: 'Cada envio registrado, com exportação para Excel.' },
+      ],
+    },
+    {
+      group: 'Conta e segurança',
+      items: [
+        { title: 'Equipe', text: 'Gestor, operador e somente leitura, com permissões conferidas no servidor.' },
+        { title: 'Verificação em 2 etapas', text: 'Código do aplicativo autenticador e códigos de recuperação.' },
+        { title: 'Dados criptografados', text: 'Sessão do WhatsApp, 2FA e backups protegidos por chave.' },
+      ],
+    },
+  ],
+  plans: [
+    {
+      name: 'Básico',
+      price: 'R$ 97',
+      period: '/mês',
+      text: 'Para começar com uma lista pequena e um número novo.',
+      items: ['1.000 envios por mês', 'Ritmo Conservador', 'Painel, campanhas e histórico'],
+    },
+    {
+      name: 'Profissional',
+      price: 'R$ 197',
+      period: '/mês',
+      text: 'Para quem já fala com a carteira toda semana.',
+      items: ['3.000 envios por mês', 'Ritmo até Moderado', 'Equipe com perfis de acesso'],
+      featured: true,
+    },
+    {
+      name: 'Premium',
+      price: 'R$ 397',
+      period: '/mês',
+      text: 'Para listas grandes e várias campanhas ao mesmo tempo.',
+      items: ['10.000 envios por mês', 'Ritmo até Moderado', 'Equipe com perfis de acesso'],
+    },
+  ],
+  faq: [
+    {
+      q: 'Meu número pode ser bloqueado?',
+      a: 'O risco existe em qualquer envio em volume, e nenhuma ferramenta pode prometer o contrário. O kairos AWH reduz esse risco: envia só para quem autorizou, no horário comercial, com ritmo de pessoa, aquecimento de número novo e parada automática quando vê falhas seguidas.',
+    },
+    {
+      q: 'Como fica a LGPD?',
+      a: 'O painel só envia para contatos marcados como autorizados, registra cada envio e descadastra automaticamente quem responde SAIR. A autorização dos contatos e a finalidade das mensagens continuam sendo da sua empresa.',
+    },
+    {
+      q: 'Preciso deixar o computador ligado?',
+      a: 'Não. O painel fica num servidor e envia sozinho no horário que você definiu. O celular com o WhatsApp só precisa ficar com internet.',
+    },
+    {
+      q: 'Funciona junto com o Kairos CRM?',
+      a: 'Sim. A integração usa a API do Kairos CRM: os contatos de uma etapa ou segmento viram o público da campanha, e cada envio fica registrado na ficha do cliente.',
+    },
+  ],
+  copy: {
+    themes: {
+      kicker: 'Claro e escuro',
+      strong: 'O mesmo visual',
+      soft: 'do Kairos CRM.',
+      text: 'Papel, tinta e o dourado da marca Kairos, no tema claro ou escuro. Arraste a linha para comparar as duas versões do editor de campanha.',
+    },
+    phones: {
+      kicker: 'No celular',
+      strong: 'Acompanhe de qualquer lugar.',
+      soft: 'Pause com um toque.',
+      text: 'O painel funciona no navegador do celular: veja a fila, os enviados e a saúde do número, e ligue ou pause os envios sem abrir o computador.',
+    },
+    cta: 'Quer ver o kairos AWH com a sua lista de contatos? Marque uma conversa e montamos uma simulação: o painel mostra o dia e a hora de cada mensagem, sem enviar nada.',
+    note: 'Prints do painel em modo de demonstração: empresa, pessoas e telefones são fictícios e nenhuma mensagem foi enviada.',
+  },
+};
+
 export const cases: Case[] = [
   {
     slug: 'kairos-crm',
@@ -460,12 +634,48 @@ export const cases: Case[] = [
       real: true,
     },
     link: {
-      href: kairosCrm.demoUrl,
+      href: kairosCrm.demoUrl!,
       label: 'Testar a demonstração',
       note: 'Sem cadastro: 10 minutos com dados fictícios.',
     },
     featured: true,
     product: kairosCrm,
+  },
+  {
+    slug: 'kairos-awh',
+    unit: 'tech',
+    client: 'Produto Kairos',
+    title: 'kairos AWH',
+    period: '2026',
+    role: 'Produto próprio: arquitetura, design e desenvolvimento',
+    summary:
+      'Nosso painel de mensagens no WhatsApp: cada empresa conecta o próprio número, importa a planilha de contatos e monta campanhas que saem no horário comercial, no ritmo de uma pessoa e só para quem autorizou.',
+    challenge:
+      'Avisar a carteira inteira pelo WhatsApp tomava horas de alguém copiando e colando, ou virava disparo em massa: tudo de uma vez, fora de hora, para quem nunca pediu, e o número acabava bloqueado.',
+    approach:
+      'Construímos um painel em que as proteções vêm ligadas e o cliente não consegue desligar: horário comercial, intervalos aleatórios, limites por hora e por dia, aquecimento de número novo, autorização obrigatória e descadastro por SAIR. Cada empresa tem login, equipe e plano próprios.',
+    delivered: [
+      'Conexão do WhatsApp pelo QR Code, por empresa',
+      'Importação de contatos por Excel e CSV, com autorização e etiquetas',
+      'Campanhas com texto, imagem, vídeo, áudio e PDF, variações e prévia da conversa',
+      'Horário comercial, ritmo, limites e aquecimento de número novo',
+      'Situação ao vivo, nota de saúde do número e histórico exportável',
+      'Painel da Kairos para empresas, planos, pagamentos, suporte e auditoria',
+      'Verificação em 2 etapas, perfis de acesso e dados criptografados',
+    ],
+    stack: ['React', 'Node.js (Express)', 'SQLite', 'WhatsApp', 'Docker + HTTPS', '2FA (TOTP)'],
+    cover: {
+      kind: 'image',
+      src: asset('/img/awh/inicio-1000.webp'),
+      alt: 'Tela inicial do kairos AWH com a situação dos envios e a saúde do número',
+      real: true,
+    },
+    link: {
+      href: whatsappLink('Olá! Quero conhecer o kairos AWH.'),
+      label: 'Agendar uma demonstração',
+      note: 'Mostramos o painel com uma simulação da sua lista, sem enviar nada.',
+    },
+    product: kairosAwh,
   },
   {
     slug: 'site-institucional-industrial',

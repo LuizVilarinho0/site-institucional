@@ -4337,6 +4337,145 @@ button {
   font-size: 13px;
 }
 
+/* Planos (produtos com preço): cartões brancos; o destacado é cor de tinta, com o botão dourado. */
+.product-plans,
+.product-faq {
+  margin-top: clamp(120px, 14vw, 200px);
+}
+.product-plans .product-kicker {
+  margin-bottom: 14px;
+}
+.pplan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+.pplan {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px 28px 28px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--white);
+}
+.pplan-name {
+  color: var(--g600);
+}
+.pplan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.pplan-price strong {
+  font-size: clamp(36px, 3.6vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.pplan-price span,
+.pplan-text {
+  color: var(--soft);
+  font-size: 15px;
+}
+.pplan ul {
+  display: grid;
+  gap: 10px;
+  padding: 16px 0 8px;
+  margin: 0 0 auto;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.pplan li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15.5px;
+}
+.pplan li svg {
+  flex: none;
+  color: var(--g600);
+}
+.pplan .btn {
+  align-self: flex-start;
+}
+.pplan--featured {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+.pplan--featured .pplan-name,
+.pplan--featured li svg {
+  color: var(--gold);
+}
+.pplan--featured .pplan-price span,
+.pplan--featured .pplan-text {
+  color: rgba(255, 255, 255, 0.66);
+}
+.pplan--featured ul {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Perguntas do produto */
+.pfaq {
+  margin-top: 40px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--white);
+  padding: 4px clamp(18px, 3vw, 36px);
+}
+.pfaq-item + .pfaq-item {
+  border-top: 1px solid var(--line);
+}
+.pfaq-item summary {
+  display: grid;
+  grid-template-columns: 48px 1fr 24px;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.pfaq-item summary::-webkit-details-marker {
+  display: none;
+}
+.pfaq-item summary::after {
+  content: '+';
+  justify-self: end;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--g600);
+  transition: transform 0.3s var(--ease);
+}
+.pfaq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+.pfaq-item summary:focus-visible {
+  outline: 2px solid var(--g600);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.pfaq-num {
+  color: var(--soft);
+}
+.pfaq-q {
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.pfaq-item p {
+  max-width: 720px;
+  padding: 0 32px 24px 56px;
+  color: var(--soft);
+  font-size: 16px;
+}
+@media (max-width: 640px) {
+  .pfaq-item p {
+    padding-left: 0;
+  }
+}
+
 @media (max-width: 960px) {
   .product-numbers {
     grid-template-columns: repeat(2, minmax(0, 1fr));

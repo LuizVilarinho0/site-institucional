@@ -49,9 +49,11 @@ export function ProductBand() {
             <LinkButton href={caseUrl('kairos-crm')} icon={<ArrowIcon />} size="lg" variant="solid">
               Conhecer o {p.name}
             </LinkButton>
-            <LinkButton href={p.demoUrl} size="lg" variant="outline">
-              Testar a demonstração
-            </LinkButton>
+            {p.demoUrl && (
+              <LinkButton href={p.demoUrl} size="lg" variant="outline">
+                Testar a demonstração
+              </LinkButton>
+            )}
           </div>
         </div>
         <div className="pband-stage">

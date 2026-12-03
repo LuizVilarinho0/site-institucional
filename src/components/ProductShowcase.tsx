@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { type PhoneShot, type Product, type Shot, whatsappLink } from '../data/content';
+import { type PhoneShot, type Product, type Shot, type SplitCopy, whatsappLink } from '../data/content';
 import { gsap, onEnter, SCROLL_MOTION, ScrollTrigger, TOUCH_MOTION, useGSAP } from '../lib/gsap';
 import { ArrowIcon, CheckIcon, WhatsAppIcon } from './Icons';
 import { LinkButton } from './ui';
@@ -291,8 +291,104 @@ function Phones({ product }: { product: Product }) {
   );
 }
 
+/** Textos padrão (os do Kairos CRM); cada produto pode trocar em `product.copy`. */
+const COPY_PADRAO = {
+  themes: {
+    kicker: 'Claro e escuro',
+    strong: 'Para o escritório',
+    soft: 'e para o fim do dia.',
+    text: 'O tema segue o do sistema ou a escolha de cada pessoa. Arraste a linha para comparar as duas versões do mesmo dashboard.',
+  },
+  phones: {
+    kicker: 'No celular',
+    strong: 'Instala como app.',
+    soft: 'Abre na visita ao cliente.',
+    text: 'O Kairos CRM instala no celular como um app, com ícone na tela inicial. Na visita, o vendedor vê o histórico do cliente, registra o contato e confere a meta sem abrir o computador, no tema claro ou escuro.',
+  },
+  cta: 'Teste o Kairos CRM agora, sem cadastro: são 10 minutos com dados fictícios. Ou marque uma conversa e mostramos o sistema com a realidade da sua empresa.',
+  note: 'Prints do sistema em modo de demonstração: nomes de empresas prospectadas e telefones são fictícios.',
+} satisfies Required<NonNullable<Product['copy']>>;
+
+function SplitText({ copy }: { copy: SplitCopy }) {
+  return (
+    <div className="product-split-copy">
+      <p className="mono product-kicker reveal">{copy.kicker}</p>
+      <h2 className="two-tone display-sm reveal">
+        <span className="tt-strong">{copy.strong}</span> <span className="tt-soft">{copy.soft}</span>
+      </h2>
+      <p className="reveal">{copy.text}</p>
+    </div>
+  );
+}
+
+/** Planos com preço: o destacado fica na cor de tinta. */
+function Plans({ product }: { product: Product }) {
+  return (
+    <div className="product-plans">
+      <p className="mono product-kicker reveal">Planos</p>
+      <h2 className="two-tone display-sm reveal">
+        <span className="tt-strong">Pague pelo volume.</span> <span className="tt-soft">As proteções vêm em todos.</span>
+      </h2>
+      <div className="pplan-grid">
+        {product.plans!.map((p, i) => (
+          <section
+            key={p.name}
+            className={`pplan reveal${p.featured ? ' pplan--featured' : ''}`}
+            style={{ transitionDelay: `${i * 70}ms` }}
+            aria-label={`Plano ${p.name}`}
+          >
+            <h3 className="mono pplan-name">{p.name}</h3>
+            <p className="pplan-price">
+              <strong>{p.price}</strong>
+              <span>{p.period}</span>
+            </p>
+            <p className="pplan-text">{p.text}</p>
+            <ul>
+              {p.items.map((it) => (
+                <li key={it}>
+                  <CheckIcon size={16} />
+                  {it}
+                </li>
+              ))}
+            </ul>
+            <LinkButton
+              href={whatsappLink(`Olá! Quero contratar o plano ${p.name} do ${product.name}.`)}
+              variant={p.featured ? 'light' : 'outline'}
+            >
+              Quero este plano
+            </LinkButton>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Perguntas do produto: um <details> por pergunta (abre sem JavaScript). */
+function ProductFaq({ items }: { items: { q: string; a: string }[] }) {
+  return (
+    <div className="product-faq">
+      <h2 className="two-tone display-sm reveal">
+        <span className="tt-strong">Perguntas</span> <span className="tt-soft">antes de contratar.</span>
+      </h2>
+      <div className="pfaq reveal">
+        {items.map((it, i) => (
+          <details key={it.q} className="pfaq-item" open={i === 0}>
+            <summary>
+              <span className="mono pfaq-num">{String(i + 1).padStart(2, '0')}</span>
+              <span className="pfaq-q">{it.q}</span>
+            </summary>
+            <p>{it.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Seção completa do produto, depois do bloco "desafio e solução". */
 export function ProductShowcase({ product }: { product: Product }) {
+  const copy = { ...COPY_PADRAO, ...product.copy };
   return (
     <section id="tour" className="product" aria-labelledby="product-title">
       <div className="container">
@@ -315,30 +411,12 @@ export function ProductShowcase({ product }: { product: Product }) {
         <Tour product={product} />
 
         <div className="product-split">
-          <div className="product-split-copy">
-            <p className="mono product-kicker reveal">Claro e escuro</p>
-            <h2 className="two-tone display-sm reveal">
-              <span className="tt-strong">Para o escritório</span> <span className="tt-soft">e para o fim do dia.</span>
-            </h2>
-            <p className="reveal">
-              O tema segue o do sistema ou a escolha de cada pessoa. Arraste a linha para comparar as duas versões do
-              mesmo dashboard.
-            </p>
-          </div>
+          <SplitText copy={copy.themes} />
           <Themes product={product} />
         </div>
 
         <div className="product-split product-split--phones">
-          <div className="product-split-copy">
-            <p className="mono product-kicker reveal">No celular</p>
-            <h2 className="two-tone display-sm reveal">
-              <span className="tt-strong">Instala como app.</span> <span className="tt-soft">Abre na visita ao cliente.</span>
-            </h2>
-            <p className="reveal">
-              O Kairos CRM instala no celular como um app, com ícone na tela inicial. Na visita, o vendedor vê o
-              histórico do cliente, registra o contato e confere a meta sem abrir o computador, no tema claro ou escuro.
-            </p>
-          </div>
+          <SplitText copy={copy.phones} />
           <Phones product={product} />
         </div>
 
@@ -361,28 +439,29 @@ export function ProductShowcase({ product }: { product: Product }) {
               </section>
             ))}
           </div>
-          <div className="d-cta product-cta reveal">
-            <p>
-              Teste o {product.name} agora, sem cadastro: são 10 minutos com dados fictícios. Ou marque uma conversa e
-              mostramos o sistema com a realidade da sua empresa.
-            </p>
-            <div className="d-cta-actions">
+        </div>
+
+        {product.plans && <Plans product={product} />}
+        {product.faq && <ProductFaq items={product.faq} />}
+
+        <div className="d-cta product-cta reveal">
+          <p>{copy.cta}</p>
+          <div className="d-cta-actions">
+            {product.demoUrl && (
               <LinkButton href={product.demoUrl} icon={<ArrowIcon />} variant="light">
                 Testar a demonstração
               </LinkButton>
-              <LinkButton
-                href={whatsappLink(`Olá! Quero conhecer o ${product.name}.`)}
-                icon={<WhatsAppIcon size={18} />}
-                variant="glass"
-              >
-                Agendar uma conversa
-              </LinkButton>
-            </div>
+            )}
+            <LinkButton
+              href={whatsappLink(`Olá! Quero conhecer o ${product.name}.`)}
+              icon={<WhatsAppIcon size={18} />}
+              variant={product.demoUrl ? 'glass' : 'light'}
+            >
+              Agendar uma conversa
+            </LinkButton>
           </div>
-          <p className="product-note">
-            Prints do sistema em modo de demonstração: nomes de empresas prospectadas e telefones são fictícios.
-          </p>
         </div>
+        <p className="product-note">{copy.note}</p>
       </div>
     </section>
   );
