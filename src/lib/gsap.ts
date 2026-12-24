@@ -1,9 +1,10 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
+import { Flip } from 'gsap/Flip';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // Registro único dos plugins, antes de qualquer animação.
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger, Flip);
 
 // No celular, a barra de endereço some e volta ao rolar e muda a altura da tela. Sem isto, cada
 // mudança recalcula todas as animações de rolagem no meio do gesto (engasgo no iPhone).
@@ -24,4 +25,4 @@ export const TOUCH_MOTION =
 /** Dispara uma animação uma vez, quando o elemento entra na tela. */
 export const onEnter = (trigger: gsap.DOMTarget, start = 'top 85%') => ({ trigger, start, once: true }) as ScrollTrigger.Vars;
 
-export { gsap, ScrollTrigger, useGSAP };
+export { Flip, gsap, ScrollTrigger, useGSAP };

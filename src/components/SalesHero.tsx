@@ -4,6 +4,7 @@ import { gsap, SCROLL_MOTION, useGSAP } from '../lib/gsap';
 import { KairosDrop } from './Brand';
 import { IPhone, MacBook, openLid, ShotImg } from './Devices';
 import { ArrowIcon, WhatsAppIcon } from './Icons';
+import { HeroTitle } from './HeroTitle';
 import { LinkButton } from './ui';
 
 /**
@@ -50,20 +51,7 @@ export function SalesHero({ product, cta }: { product: Product; cta: NonNullable
           <KairosDrop height={20} />
           {product.name}
         </p>
-        <h1 className="shero-title">
-          {s.headline.map((line) => (
-            <span key={line} className="shero-line">
-              {line.split(' ').map((w, i, all) => (
-                <span key={w}>
-                  <span className="shero-word">
-                    <span>{w}</span>
-                  </span>
-                  {i < all.length - 1 && ' '}
-                </span>
-              ))}{' '}
-            </span>
-          ))}
-        </h1>
+        <HeroTitle lines={s.headline} />
         <p className="shero-lead">{s.lead}</p>
         <div className="shero-actions">
           <LinkButton href={cta.href} icon={product.demoUrl ? <ArrowIcon /> : <WhatsAppIcon size={18} />} size="lg" variant="light">

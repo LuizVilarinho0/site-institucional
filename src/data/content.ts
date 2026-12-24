@@ -251,7 +251,7 @@ export const services: Service[] = [
       { title: 'Entregas por etapa', text: 'Módulos publicados em ciclos curtos e testados com o time.' },
       { title: 'Implantação e suporte', text: 'Migração de dados, treinamento, backups e evolução contínua.' },
     ],
-    related: ['kairos-crm', 'kairos-awh', 'embarque-por-reconhecimento-facial', 'monitoramento-com-alerta', 'organizador-de-arquivos'],
+    related: ['kairos-crm', 'kairos-awh', 'embarque-por-reconhecimento-facial'],
   },
 ];
 
@@ -892,29 +892,6 @@ export const cases: Case[] = [
     cover: { kind: 'image', src: asset('/img/photos/case-transporte.webp'), alt: 'Crianças com mochila embarcando em um ônibus escolar' },
   },
   {
-    slug: 'monitoramento-com-alerta',
-    unit: 'tech',
-    client: 'SafeHome',
-    title: 'Monitoramento com alerta no Telegram',
-    period: '2026',
-    role: 'Desenvolvimento',
-    summary:
-      'Câmeras residenciais com reconhecimento facial que enviam alerta com foto quando um rosto desconhecido é confirmado.',
-    challenge:
-      'Receber aviso na hora em que um desconhecido aparece nas câmeras, sem alarme falso a cada movimento.',
-    approach:
-      'O sistema confirma o rosto em análises consecutivas antes de enviar o alerta com foto pelo Telegram.',
-    delivered: [
-      'Webcam ou câmera IP via RTSP, com reconexão automática',
-      'Confirmação em análises consecutivas para evitar falso positivo',
-      'API local com vídeo MJPEG ao vivo e recarga de cadastro sem reinício',
-      'Persistência em PostgreSQL e painel em CustomTkinter',
-    ],
-    stack: ['Python', 'OpenCV', 'PostgreSQL', 'Telegram Bot API', 'RTSP'],
-    link: { href: 'https://github.com/LuizVilarinho0/safehome', label: 'Código no GitHub' },
-    cover: { kind: 'image', src: asset('/img/photos/case-safehome.jpg'), alt: 'Câmera de segurança instalada no teto' },
-  },
-  {
     slug: 'midia-paga-para-agencia',
     unit: 'commerce',
     client: 'Agência de marketing',
@@ -934,27 +911,6 @@ export const cases: Case[] = [
     ],
     stack: ['Meta Ads', 'Google Ads', 'Análise de desempenho'],
     cover: { kind: 'image', src: asset('/img/photos/case-agencia.jpg'), alt: 'Notebook com gráficos de desempenho de campanhas' },
-  },
-  {
-    slug: 'organizador-de-arquivos',
-    unit: 'tech',
-    client: 'Open source',
-    title: 'Automação de organização de arquivos',
-    period: '2026',
-    role: 'Desenvolvimento',
-    summary: 'CLI em Python que classifica arquivos de um diretório em subpastas por tipo, com simulação antes de mover.',
-    challenge:
-      'Pastas de download e de trabalho acumulam centenas de arquivos misturados.',
-    approach:
-      'Uma ferramenta de linha de comando separa os arquivos por tipo, com simulação antes de mover e testes automatizados.',
-    delivered: [
-      'Tipagem completa com mypy --strict',
-      'Testes com pytest para lógica, CLI e casos de borda',
-      'Modo --dry-run e tratamento de nomes duplicados',
-    ],
-    stack: ['Python', 'pytest', 'mypy', 'argparse'],
-    link: { href: 'https://github.com/LuizVilarinho0/File-Organizer-Automa-o-de-Arquivos', label: 'Código no GitHub' },
-    cover: { kind: 'image', src: asset('/img/photos/case-automacao.jpg'), alt: 'Notebook com código aberto no editor' },
   },
 ];
 

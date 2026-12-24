@@ -1,0 +1,30 @@
+import { gsap } from '../lib/gsap';
+
+/** Título grande do topo escuro: cada palavra sobe de dentro da própria máscara. */
+export function HeroTitle({ lines }: { lines: string[] }) {
+  return (
+    <h1 className="shero-title">
+      {lines.map((line) => (
+        <span key={line} className="shero-line">
+          {line.split(' ').map((w, i, all) => (
+            <span key={w}>
+              <span className="shero-word">
+                <span>{w}</span>
+              </span>
+              {i < all.length - 1 && ' '}
+            </span>
+          ))}{' '}
+        </span>
+      ))}
+    </h1>
+  );
+}
+
+/** Entrada do topo: título, textos e, por último, a demonstração. */
+export function heroEntrance() {
+  return gsap
+    .timeline({ defaults: { ease: 'expo.out' } })
+    .from('.shero-word > span', { yPercent: 115, duration: 1.2, stagger: 0.05 }, 0.05)
+    .from('.shero-brand, .shero-lead, .shero-actions, .shero-price', { y: 20, autoAlpha: 0, duration: 0.9, stagger: 0.07 }, 0.4)
+    .from('.shero-demo', { y: 90, autoAlpha: 0, duration: 1.1 }, 0.55);
+}
