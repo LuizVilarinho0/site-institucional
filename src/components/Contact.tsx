@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { company, contactForm, messages, nav, whatsappLink } from '../data/content';
+import { legalDocs } from '../data/legal';
 import { Wordmark } from './Brand';
 import { GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from './Icons';
 import { Button, LinkButton, SplitText } from './ui';
@@ -94,7 +95,10 @@ export function Contact() {
           <Button type="submit" size="lg" className="btn--block" icon={<WhatsAppIcon size={18} />}>
             Enviar pelo WhatsApp
           </Button>
-          <p className="form-note">A mensagem abre pronta no WhatsApp. Nenhum dado é armazenado neste site.</p>
+          <p className="form-note">
+            A mensagem abre pronta no WhatsApp. Nenhum dado é armazenado neste site. Veja a{' '}
+            <a href="/privacidade/">Política de Privacidade</a>.
+          </p>
         </form>
       </div>
     </section>
@@ -130,6 +134,13 @@ export function Footer() {
             </a>
           </div>
         </div>
+        <nav className="footer-legal" aria-label="Privacidade e termos">
+          {legalDocs.map((d) => (
+            <a key={d.slug} href={d.path}>
+              {d.label}
+            </a>
+          ))}
+        </nav>
       </div>
       <div className="footer-mark" data-progress="view" aria-hidden="true">
         <Wordmark word="var(--mist)" />

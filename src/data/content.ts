@@ -18,6 +18,9 @@ export const company = {
   email: 'luizvilarinho948@gmail.com',
   // Preencha quando o CNPJ estiver ativo. Vazio = não aparece no rodapé.
   cnpj: '',
+  // Usados na Política de Privacidade e nos termos (src/data/legal.ts). Só aparecem com nome, CNPJ e endereço preenchidos.
+  legalName: '',
+  address: '',
   social: {
     linkedin: 'https://www.linkedin.com/in/luiz-vilarinho-b0b5272b6/',
     github: 'https://github.com/LuizVilarinho0',
@@ -316,6 +319,8 @@ export type Product = {
   plans?: { name: string; price: string; period: string; yearly?: string; text: string; items: string[]; featured?: boolean; badge?: string }[];
   /** Condições que valem para todos os planos (opcional): aparecem abaixo dos cartões. */
   plansNote?: string;
+  /** Termos de uso do produto, com link, abaixo dos planos (opcional). */
+  terms?: { text: string; link: string; href: string };
   /** Perguntas frequentes do produto (opcional). */
   faq?: { q: string; a: string }[];
   /** Janela da ferramenta na página inicial: o que ela resolve, sem ficha técnica. */
@@ -679,6 +684,11 @@ export const kairosAwh: Product = {
   ],
   plansNote:
     'No plano anual, você paga 10 meses, usa 12 e não paga a implantação. No mensal, ela custa R$\u00a0297, uma vez. Precisa de mais números? Cada um a mais sai por R$\u00a0247 por mês, ou R$\u00a0197 a partir de 5 números, com limite e acessos próprios.',
+  terms: {
+    text: 'O WhatsApp pode bloquear números que enviam mensagens em volume. Antes de contratar, leia os',
+    link: 'Termos de Uso do kairos AWH',
+    href: '/termos/kairos-awh/',
+  },
   faq: [
     {
       q: 'Meu número pode ser bloqueado?',

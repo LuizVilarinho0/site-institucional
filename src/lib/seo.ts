@@ -1,4 +1,5 @@
 import { cases, company, services } from '../data/content';
+import { isDraft, legalDocs, type LegalDoc } from '../data/legal';
 
 /**
  * Título, descrição e endereço de cada página do site, num só lugar.
@@ -53,13 +54,21 @@ export const caseMeta = (slug: string): PageMeta | null => {
   return c ? { path: `/trabalhos/${c.slug}/`, title: `${c.title} | ${company.name}`, description: clip(c.summary) } : null;
 };
 
-/** Todas as páginas que devem estar no Google, na ordem do sitemap. */
+export const legalMeta = (doc: LegalDoc): PageMeta => ({
+  path: doc.path,
+  title: `${doc.title} | ${company.name}`,
+  description: clip(doc.description),
+  noindex: isDraft(doc),
+});
+
+/** Todas as páginas do site, na ordem do sitemap (que deixa de fora as marcadas com noindex). */
 export function allPages(): PageMeta[] {
   const unique = <T extends { slug: string }>(list: T[]) => list.filter((x, i) => list.findIndex((y) => y.slug === x.slug) === i);
   return [
     homeMeta,
     ...services.map((s) => serviceMeta(s.slug)!),
     ...unique(cases).map((c) => caseMeta(c.slug)!),
+    ...legalDocs.map(legalMeta),
   ];
 }
 

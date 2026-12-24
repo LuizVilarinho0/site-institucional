@@ -30,7 +30,7 @@ function seoFiles(siteUrl: string, base: string): Plugin {
       },
     },
     generateBundle() {
-      const pages = allPages();
+      const pages = allPages().filter((p) => !p.noindex);
 
       const sitemap = [
         '<?xml version="1.0" encoding="UTF-8"?>',

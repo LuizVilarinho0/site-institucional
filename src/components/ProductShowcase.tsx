@@ -365,6 +365,11 @@ function Plans({ product }: { product: Product }) {
         ))}
       </div>
       {product.plansNote && <p className="pplan-note reveal">{product.plansNote}</p>}
+      {product.terms && (
+        <p className="pplan-note pplan-terms reveal">
+          {product.terms.text} <a href={product.terms.href}>{product.terms.link}</a>.
+        </p>
+      )}
     </div>
   );
 }
