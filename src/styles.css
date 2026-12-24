@@ -1639,6 +1639,49 @@ button {
 .cm-cover > img.is-print {
   object-position: top center;
 }
+/* Janela das nossas ferramentas: o MacBook com o sistema aberto e o que ela resolve */
+.cm-cover--mac {
+  display: grid;
+  align-items: end;
+  aspect-ratio: 16 / 11;
+  padding: 0 6% 7%;
+  background: radial-gradient(70% 80% at 50% 100%, rgba(217, 162, 63, 0.6), rgba(217, 162, 63, 0.1) 65%, transparent), var(--ink-2);
+}
+.cm-tool {
+  padding-right: 52px;
+  color: var(--g600);
+  font-weight: 600;
+}
+.cm-title.cm-title--tool {
+  font-size: clamp(32px, 3.6vw, 50px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.cm-points {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+.cm-points strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.cm-points span {
+  display: block;
+  margin-top: 2px;
+  color: var(--s-soft);
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+.cm-price {
+  flex-basis: 100%;
+  color: var(--s-soft);
+  font-size: 15px;
+}
 .cm-body {
   padding: clamp(20px, 2.4vw, 32px) clamp(8px, 1.4vw, 20px) clamp(20px, 2.4vw, 32px) 0;
   display: grid;
@@ -3843,38 +3886,133 @@ button {
   font-size: clamp(30px, 3.4vw, 52px);
 }
 
-/* Janela de aplicativo em volta dos prints */
-.appwin {
+/* MacBook. Tudo em cqw (1cqw = 1% da largura da base), para crescer e encolher por igual. */
+.mac {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  perspective: 1900px;
+  perspective-origin: 50% 12%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', var(--sans);
+}
+.mac-lid {
+  position: relative;
+  width: 87cqw;
+  margin: 0 auto;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+}
+.mac-front {
+  position: relative;
+  padding: 1.05cqw 1.05cqw 1.25cqw;
+  border-radius: 2.3cqw 2.3cqw 0.4cqw 0.4cqw;
+  background: #050506;
+  box-shadow:
+    inset 0 0 0 0.12cqw #2c2d31,
+    0 0 0 0.16cqw #b9bbc0,
+    0 0 0 0.24cqw #6d6f75;
+  backface-visibility: hidden;
+}
+.mac-display {
   position: relative;
   overflow: hidden;
-  border-radius: clamp(12px, 1.4vw, 18px);
-  background: #0c111c;
-  box-shadow:
-    0 0 0 1px var(--line-2),
-    0 50px 100px -40px rgba(22, 23, 27, 0.35);
+  aspect-ratio: 1512 / 982;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.3cqw 1.3cqw 0.2cqw 0.2cqw;
+  background: #f2f1ef;
+  color: #1c1c1e;
 }
-.appwin-bar {
+.mac-menubar {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 1.85cqw;
+  padding: 0 1.3cqw;
+  background: #dcd9d3;
+  font-size: 0.84cqw;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.mac-menu {
   display: flex;
   align-items: center;
-  gap: 7px;
-  height: 34px;
-  padding: 0 14px;
-  background: #121a29;
-  border-bottom: 1px solid var(--line);
+  gap: 1.1cqw;
 }
-.appwin-bar i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
+.mac-menu b {
+  font-weight: 700;
 }
-.appwin-screen {
+.mac-menu svg {
+  height: 0.75cqw;
+  width: auto;
+}
+.mac-browser {
+  flex: none;
   position: relative;
-  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.7cqw;
+  padding: 0 1.3cqw;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  background: #f4f3f1;
+}
+.mac-lights {
+  display: flex;
+  gap: 0.55cqw;
+}
+.mac-lights i {
+  width: 0.82cqw;
+  height: 0.82cqw;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.mac-lights i:nth-child(2) {
+  background: #febc2e;
+}
+.mac-lights i:nth-child(3) {
+  background: #28c840;
+}
+.mac-address {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45cqw;
+  width: 34cqw;
+  height: 1.8cqw;
+  border-radius: 0.55cqw;
+  background: #e5e3df;
+  font-size: 0.9cqw;
+  line-height: 1;
+  letter-spacing: 0;
+  transform: translate(-50%, -50%);
+}
+.mac-address svg {
+  height: 0.8cqw;
+  opacity: 0.55;
+}
+.mac-tools {
+  display: flex;
+  gap: 0.9cqw;
+}
+.mac-tools i {
+  width: 0.95cqw;
+  height: 0.95cqw;
+  border: 0.11cqw solid rgba(0, 0, 0, 0.45);
+  border-radius: 0.22cqw;
+}
+.mac-page {
+  position: relative;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   background: #f6f7f9;
 }
-.appwin-screen img {
+.mac-page img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -3882,88 +4020,314 @@ button {
   object-fit: cover;
   object-position: top left;
 }
+.mac-notch {
+  position: absolute;
+  top: 1cqw;
+  left: 50%;
+  width: 10.6cqw;
+  height: 1.8cqw;
+  border-radius: 0 0 0.6cqw 0.6cqw;
+  background: #050506;
+  transform: translateX(-50%);
+}
+.mac-notch::after {
+  content: '';
+  position: absolute;
+  top: 0.45cqw;
+  left: 50%;
+  width: 0.62cqw;
+  height: 0.62cqw;
+  margin-left: -0.31cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #33415c, #0d1018 65%);
+}
+/* Tela apagada enquanto a tampa abre. */
+.mac-sleep {
+  position: absolute;
+  inset: 0;
+  background: #050506;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Costas da tampa: aparecem enquanto ela está fechada. */
+.mac-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 2.3cqw 2.3cqw 0.4cqw 0.4cqw;
+  background: linear-gradient(200deg, #d3d5d9, #a3a5ab 60%, #8c8e94);
+  color: #6f7177;
+  transform: rotateX(180deg);
+  backface-visibility: hidden;
+}
+/* Tampa fechada, vista de frente: uma lâmina de alumínio sobre a base. */
+.mac-shut {
+  position: absolute;
+  left: 6.5cqw;
+  right: 6.5cqw;
+  bottom: 100%;
+  height: 0.95cqw;
+  border-radius: 0.6cqw 0.6cqw 0 0;
+  background: linear-gradient(180deg, #eceef0, #b4b6bb 55%, #7c7e84);
+  opacity: 0;
+}
+/* Base vista de frente: dobradiça, alumínio claro em cima e o recorte para abrir com o dedo. */
+.mac-base {
+  position: relative;
+  height: 2.15cqw;
+  border-radius: 0.25cqw 0.25cqw 3.4cqw 3.4cqw / 0.25cqw 0.25cqw 1.7cqw 1.7cqw;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.34), transparent 3%, transparent 97%, rgba(0, 0, 0, 0.34)),
+    linear-gradient(180deg, #f1f2f4 0, #d5d7db 38%, #a6a8ae 62%, #6a6c72 100%);
+}
+.mac-base::before {
+  content: '';
+  position: absolute;
+  top: -0.3cqw;
+  left: 6.5cqw;
+  right: 6.5cqw;
+  height: 0.34cqw;
+  background: #1b1c1f;
+}
+.mac-base::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 60%;
+  left: -2cqw;
+  right: -2cqw;
+  height: 4.4cqw;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.42), transparent);
+}
+.mac-base i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14cqw;
+  height: 0.95cqw;
+  border-radius: 0 0 1cqw 1cqw;
+  background: linear-gradient(180deg, #8d8f95, #c3c5c9);
+  box-shadow: inset 0 0.1cqw 0.2cqw rgba(0, 0, 0, 0.3);
+  transform: translateX(-50%);
+}
 
-/* Celular: moldura fina de metal escuro, ilha e barra de status no tom da tela. */
+/* iPhone. --pt é um ponto da tela de 393 pontos: as medidas do sistema valem as do aparelho. */
 .phone {
-  --ph-r: clamp(24px, 2.9vw, 46px);
+  --pt: 0.2392cqw;
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
   margin: 0;
-  padding: clamp(4px, 0.42vw, 7px);
-  border-radius: var(--ph-r);
-  background: linear-gradient(150deg, #3a3b42, #121317 45%, #2a2b31);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', var(--sans);
+  letter-spacing: 0;
+}
+.phone-body {
+  position: relative;
+  padding: 3cqw;
+  border-radius: 16.6cqw;
+  background: #060607;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 1px 0 rgba(255, 255, 255, 0.08),
-    0 40px 70px -28px rgba(0, 0, 0, 0.55);
+    inset 0 0 0 0.35cqw #37383c,
+    inset 0 0 0 1.15cqw #a9a49b,
+    inset 0 0 0 1.4cqw #4b4945,
+    inset 0 0 1cqw 1.6cqw #000,
+    0 14cqw 22cqw -12cqw rgba(0, 0, 0, 0.55);
+}
+.phone-btn {
+  position: absolute;
+  left: -0.75cqw;
+  width: 1.4cqw;
+  border-radius: 0.6cqw 0 0 0.6cqw;
+  background: linear-gradient(90deg, #6c6963, #a9a49b);
+}
+.phone-btn--acao {
+  top: 36cqw;
+  height: 7.6cqw;
+}
+.phone-btn--mais {
+  top: 50cqw;
+  height: 13.5cqw;
+}
+.phone-btn--menos {
+  top: 66.5cqw;
+  height: 13.5cqw;
+}
+.phone-btn--lado {
+  left: auto;
+  right: -0.75cqw;
+  top: 56cqw;
+  height: 21.5cqw;
+  border-radius: 0 0.6cqw 0.6cqw 0;
+  background: linear-gradient(270deg, #6c6963, #a9a49b);
 }
 .phone-screen {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border-radius: calc(var(--ph-r) - clamp(4px, 0.42vw, 7px));
+  aspect-ratio: 393 / 852;
+  border-radius: 13.7cqw;
   background: #ffffff;
 }
 .phone--dark .phone-screen {
   background: #0f1115;
 }
-.phone-status {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  aspect-ratio: 390 / 46;
-  padding: 0 7.5% 0 9%;
-  color: #111318;
-  font-size: clamp(6px, 0.62vw, 10px);
-  font-weight: 600;
-}
-.phone--dark .phone-status {
-  color: #f3f4f6;
-}
-.phone-island {
+.phone-app {
   position: absolute;
-  top: 22%;
-  left: 50%;
-  width: 30%;
-  height: 62%;
-  border-radius: 999px;
-  background: #000;
-  transform: translateX(-50%);
+  inset: calc(55 * var(--pt)) 0 0;
 }
-.phone-icons {
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-}
-.phone-icons i {
-  width: clamp(3px, 0.28vw, 4px);
-  border-radius: 1px;
-  background: currentColor;
-}
-.phone-icons i:nth-child(1) {
-  height: 5px;
-}
-.phone-icons i:nth-child(2) {
-  height: 7px;
-}
-.phone-icons i:nth-child(3) {
-  width: clamp(12px, 1.1vw, 17px);
-  height: 7px;
-  margin-left: 3px;
-  border-radius: 2px;
-}
-.phone img {
+.phone-shot {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 390 / 844;
+  height: 100%;
   object-fit: cover;
   object-position: top;
 }
+.phone-status {
+  position: absolute;
+  top: calc(19 * var(--pt));
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(22 * var(--pt));
+  padding: 0 calc(30 * var(--pt)) 0 calc(48 * var(--pt));
+  color: #000;
+  font-size: calc(17 * var(--pt));
+  line-height: 1;
+}
+.phone--dark .phone-status {
+  color: #fff;
+}
+.phone-status b {
+  font-weight: 650;
+}
+.phone-status span {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--pt));
+}
+.phone-status svg {
+  height: calc(12.5 * var(--pt));
+  width: auto;
+}
+.phone-island {
+  position: absolute;
+  top: calc(12 * var(--pt));
+  left: 50%;
+  width: calc(124 * var(--pt));
+  height: calc(36 * var(--pt));
+  border-radius: 99px;
+  background: #000;
+  transform: translateX(-50%);
+}
+.phone-home {
+  position: absolute;
+  bottom: calc(8 * var(--pt));
+  left: 50%;
+  width: calc(139 * var(--pt));
+  height: calc(5 * var(--pt));
+  border-radius: 99px;
+  background: #000;
+  transform: translateX(-50%);
+}
+.phone--dark .phone-home {
+  background: #fff;
+}
 
-/* Topo da página: janela com o dashboard e o celular por cima */
+/* Tela de bloqueio com as respostas chegando */
+.phone--lock .phone-app {
+  inset: 0;
+}
+.ios-lock {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  padding: calc(74 * var(--pt)) calc(12 * var(--pt)) 0;
+  background: #0b1a5e;
+  color: #fff;
+  text-align: center;
+}
+.ios-wall {
+  object-fit: cover;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ios-lock > :not(.ios-wall) {
+  position: relative;
+  z-index: 1;
+}
+.ios-date {
+  font-size: calc(19 * var(--pt));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.ios-clock {
+  font-size: calc(98 * var(--pt));
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.ios-notifs {
+  margin-top: calc(26 * var(--pt));
+}
+.ios-notif {
+  height: calc(74 * var(--pt));
+  margin-bottom: calc(8 * var(--pt));
+}
+.ios-notif > div {
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--pt));
+  height: calc(74 * var(--pt));
+  padding: 0 calc(14 * var(--pt)) 0 calc(12 * var(--pt));
+  border-radius: calc(24 * var(--pt));
+  background: rgba(58, 60, 66, 0.82);
+  color: #fff;
+  text-align: left;
+}
+.ios-appicon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(40 * var(--pt));
+  height: calc(40 * var(--pt));
+  border-radius: calc(10 * var(--pt));
+  background: #25b45b;
+  color: #fff;
+}
+.ios-appicon svg {
+  width: 62%;
+  height: 62%;
+}
+.ios-appicon--kairos {
+  background: var(--ink);
+}
+.ios-notif p {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: calc(15 * var(--pt));
+  line-height: 1.25;
+}
+.ios-notif time {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: calc(13 * var(--pt));
+}
+.ios-notif p > span {
+  grid-column: 1 / -1;
+}
+
+/* Topo da página do produto: MacBook e iPhone apoiados na mesma linha */
 .pstage {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  perspective: 1600px;
   background:
     radial-gradient(60% 70% at 85% 100%, rgba(217, 162, 63, 0.32), transparent 70%),
     radial-gradient(50% 60% at 10% 0%, rgba(217, 162, 63, 0.16), transparent 70%),
@@ -3971,20 +4335,1115 @@ button {
 }
 .pstage-win {
   position: absolute;
-  top: 9%;
-  left: 7%;
-  width: 70%;
-  transform-origin: 50% 100%;
+  bottom: 9%;
+  left: 6%;
+  width: 69%;
 }
 .pstage-phone {
   position: absolute;
-  top: 20%;
-  right: 8%;
+  bottom: 7%;
+  right: 7%;
   width: 17%;
+}
+
+/* ---------- Página de venda: topo ---------- */
+.shero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 12px 12px 0;
+  padding-top: clamp(92px, 11vh, 130px);
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--white);
+  --g600: var(--gold);
+}
+.shero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 0;
+  width: 130%;
+  height: 62%;
+  background: radial-gradient(50% 78% at 50% 100%, rgba(217, 162, 63, 0.62), rgba(217, 162, 63, 0.14) 60%, transparent);
+  transform: translateX(-50%);
+}
+.shero-copy {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.shero-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.shero-title {
+  margin-top: 18px;
+  font-family: var(--wide);
+  font-weight: 850;
+  font-size: clamp(47px, 9.3vw, 164px);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+/* Frase de três linhas: um pouco menor, para o MacBook continuar à vista. */
+.shero--long .shero-title {
+  font-size: clamp(42px, 7.6vw, 132px);
+}
+.shero-line {
+  display: block;
+}
+.shero-word {
+  display: inline-block;
+  overflow: hidden;
+  /* folga para acentos e pernas das letras dentro da máscara */
+  padding: 0.08em 0.04em 0.16em;
+  margin: -0.08em -0.04em -0.16em;
+  vertical-align: top;
+}
+.shero-word > span {
+  display: inline-block;
+}
+.shero-lead {
+  max-width: 780px;
+  margin-top: clamp(22px, 2.2vw, 34px);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.shero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+.shero-price {
+  text-wrap: balance;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 15px;
+}
+.shero-stage {
+  position: relative;
+  width: min(1180px, 84%);
+  margin: clamp(36px, 4.5vw, 64px) auto 0;
+  padding-bottom: clamp(36px, 4vw, 64px);
+}
+.shero-mac {
+  width: 92%;
+}
+.shero-phone {
+  position: absolute;
+  right: 0;
+  bottom: clamp(24px, 3vw, 48px);
+  width: 23.5%;
+}
+
+/* ---------- Página de venda: a cena do problema e da solução ---------- */
+.story {
+  padding-top: clamp(88px, 10vw, 150px);
+}
+.story-title {
+  max-width: 20ch;
+  font-size: clamp(34px, 5.2vw, 84px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.story-stage {
+  position: relative;
+  overflow: hidden;
+  margin-top: clamp(32px, 4.5vw, 64px);
+  border-radius: var(--radius);
+  background: #10131c;
+  color: var(--white);
+}
+.story-scene {
+  position: relative;
+  isolation: isolate;
+  height: clamp(560px, 52vw, 780px);
+}
+.story-day {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--gold);
+}
+/* O bloco: frase e imagem moram dentro dele. */
+.story-block {
+  position: absolute;
+  inset: clamp(12px, 2vw, 28px) clamp(12px, 2vw, 28px) calc(clamp(12px, 2vw, 28px) + 76px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 24px;
+  background: #1d212b;
+}
+.story-paper {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #fbf8f2;
+}
+.story-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 52%;
+  background: rgba(217, 162, 63, 0.16);
+}
+.story-caps {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(22px, 3.4vw, 56px);
+  width: calc(48% - clamp(22px, 3.4vw, 56px) - 16px);
+}
+.cap-w {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.1em 0.05em 0.2em;
+  margin: -0.1em -0.05em -0.2em;
+  vertical-align: top;
+}
+.cap-w > span {
+  display: inline-block;
+}
+.cap-end {
+  white-space: nowrap;
+}
+/* A gota é o ponto final. */
+.cap-drop {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.09em;
+}
+.cap-drop svg {
+  display: block;
+  width: auto;
+  height: 0.34em;
+  transform-origin: 50% 100%;
+}
+.cap-drop i {
+  position: absolute;
+  left: 50%;
+  bottom: -0.02em;
+  width: 0.4em;
+  height: 0.14em;
+  margin-left: -0.2em;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+}
+.story-cap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: clamp(34px, 4.5vw, 78px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  visibility: hidden;
+}
+.story-cap[data-last] {
+  visibility: visible;
+}
+.story-cap:nth-child(n + 5) {
+  color: var(--ink);
+}
+.story-sub {
+  max-width: 26ch;
+  margin-top: 22px;
+  font-size: clamp(18px, 1.7vw, 26px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+/* O quadro: todas as peças ocupam o mesmo lugar e só uma aparece por vez. */
+.story-frame {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  background: rgba(255, 255, 255, 0.05);
+  letter-spacing: 0;
+}
+.shot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(20px, 3.4vw, 56px);
+  visibility: hidden;
+}
+.shot[data-last] {
+  visibility: visible;
+}
+/* O iPhone fica grande e a parte de baixo sai do quadro: a conversa está no alto. */
+.shot--phone {
+  justify-content: flex-start;
+  padding-top: 5%;
+}
+.shot--phone .phone {
+  width: clamp(330px, 31vw, 440px);
+}
+.sheet-card,
+.panel-card {
+  width: 100%;
+  max-width: 520px;
+  color: var(--ink);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.4;
+}
+.sheet-card {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+}
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 20px;
+  background: #1e6b41;
+  color: #fff;
+  font-weight: 600;
+}
+.sheet-head span,
+.panel-num {
+  font-variant-numeric: tabular-nums;
+}
+.sheet-head b {
+  font-size: 1.7em;
+  font-weight: 800;
+  line-height: 1;
+}
+.sheet-row {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 20px;
+  border-top: 1px solid #dfe2e0;
+}
+.sheet-row,
+.sheet-row > span {
+  line-height: 52px;
+}
+.sheet-row > span {
+  position: relative;
+  width: 122px;
+  border-left: 1px solid #dfe2e0;
+}
+.sheet-row b {
+  position: absolute;
+  inset: 0;
+  padding-left: 18px;
+  background: #fff;
+  color: #72777a;
+  font-weight: 400;
+}
+.sheet-row b:last-child {
+  background: #dff1e4;
+  color: #1e6b41;
+  font-weight: 600;
+}
+.sheet-keys {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+.sheet-keys kbd {
+  --tecla: 1;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #e9e7e2;
+  box-shadow: 0 calc(5px * var(--tecla)) 0 #8f8c85;
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.panel-card {
+  color: inherit;
+}
+.shot--write .panel-card,
+.shot--send .panel-card,
+.shot--rank .panel-card,
+.shot--file .panel-card,
+.shot--deal .panel-card,
+.shot--goal .panel-card {
+  color: var(--ink);
+}
+.panel-head {
+  font-weight: 700;
+}
+.panel-tpl {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+.tpl-name {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--gold);
+  font-weight: 700;
+  text-align: center;
+}
+.tpl-name > span {
+  grid-area: 1 / 1;
+}
+.tpl-name > span:not(:first-child) {
+  visibility: hidden;
+}
+.panel-foot {
+  margin-top: 16px;
+  color: var(--soft);
+}
+.panel-num {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 20px;
+}
+.panel-num > span {
+  white-space: nowrap;
+}
+.panel-num b {
+  font-size: 2.6em;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.panel-num span:last-child {
+  color: var(--soft);
+}
+.panel-bar {
+  height: 10px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--mist);
+}
+.panel-bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold-deep);
+  transform: scaleX(0.576);
+  transform-origin: 0 50%;
+}
+.panel-card ul {
+  margin-top: 18px;
+}
+.send-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.send-row:last-child {
+  padding-bottom: 0;
+}
+.send-row span {
+  color: #1c7a4b;
+  font-weight: 600;
+}
+/* ---------- Peças da cena do Kairos CRM ---------- */
+.erp {
+  width: 100%;
+  max-width: 560px;
+  overflow: hidden;
+  border: 1px solid #6d7f95;
+  border-radius: 6px;
+  background: #e6e9ed;
+  color: #1c2530;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.erp-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  background: #2c5684;
+  color: #fff;
+  font-weight: 700;
+}
+.erp-title span {
+  display: flex;
+  gap: 5px;
+}
+.erp-title i {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+.erp-menu,
+.erp-tools {
+  display: flex;
+  gap: 16px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+.erp-tools {
+  gap: 6px;
+  padding: 7px 10px;
+  border-block: 1px solid #b6bec8;
+  background: #d7dce2;
+}
+.erp-tools span {
+  padding: 5px 9px;
+  border: 1px solid #98a3b0;
+  border-radius: 3px;
+  background: #f3f5f7;
+}
+.erp-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 5.4em minmax(0, 1fr) 6em;
+  height: 38px;
+  border-bottom: 1px solid #ccd3db;
+  line-height: 37px;
+  white-space: nowrap;
+}
+.erp-row > span {
+  padding: 0 10px;
+  border-right: 1px solid #ccd3db;
+}
+.erp-row > span:last-child {
+  border-right: 0;
+}
+.erp-cols {
+  background: #c9d1da;
+  font-weight: 700;
+}
+.erp-roll {
+  height: 190px;
+  overflow: hidden;
+  background: #fff;
+}
+.is-lost {
+  font-weight: 700;
+}
+.erp-status {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 12px;
+  border-top: 1px solid #b6bec8;
+}
+.row-alert {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #ffb9b1;
+  transform-origin: 0 50%;
+}
+.crm-days {
+  margin-top: 14px;
+  color: #ff6b60;
+  font-size: clamp(110px, 12vw, 190px);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.crm-days-label {
+  margin-top: 10px;
+  font-size: 1.3em;
+  font-weight: 600;
+}
+.crm-months {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 26px;
+}
+.crm-month {
+  padding: 7px 0;
+  border-radius: 7px;
+  background: #f6c9c4;
+  color: #7d1d17;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+.ring {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #fff 80%, transparent 82%),
+    conic-gradient(var(--gold-deep) calc(var(--n) * 1%), #e4dccd 0);
+}
+.ring b {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.panel-card .rank {
+  margin: 14px -12px -12px;
+}
+.rank-row {
+  --glow: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 78px;
+  padding: 0 12px;
+}
+.rank-row--up {
+  --glow: 1;
+  z-index: 1;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, var(--glow));
+  box-shadow: 0 14px 26px -16px rgba(60, 38, 0, calc(0.6 * var(--glow)));
+}
+.rank-row p,
+.file-head p {
+  display: grid;
+  line-height: 1.3;
+}
+.rank-row p b {
+  font-weight: 700;
+}
+.rank-row p span,
+.file-head p span {
+  color: var(--soft);
+  font-size: 0.88em;
+}
+.file-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.file-head b {
+  font-size: 1.1em;
+}
+.panel-card dl {
+  margin-top: 16px;
+}
+.file-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.file-row dt {
+  color: var(--soft);
+}
+.file-row dd {
+  white-space: nowrap;
+  font-weight: 700;
+  text-align: right;
+}
+.file-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.file-actions span {
+  padding: 13px 0;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 650;
+  text-align: center;
+}
+.file-actions .file-call {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.deal-track {
+  position: relative;
+  margin-top: 16px;
+}
+.panel-card .deal-track ul {
+  margin: 0;
+}
+.deal-track li {
+  height: 76px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  line-height: 76px;
+}
+.deal {
+  --won: 1;
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 56%;
+  height: 76px;
+  padding: 0 18px;
+  transform: translateY(300%);
+  color: #fff;
+  line-height: 1.25;
+}
+.deal::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px 0;
+  border-radius: 12px;
+  background: color-mix(in srgb, #1c7a4b calc(var(--won) * 100%), var(--ink));
+}
+.goal-num {
+  margin-top: 16px;
+  font-size: 1.2em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.goal-num b {
+  font-size: clamp(50px, 4.6vw, 72px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.goal-of {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--soft);
+}
+.goal-plus {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #dff1e4;
+  color: #17643d;
+  font-weight: 650;
+}
+.shot--goal .panel-bar {
+  margin-top: 18px;
+}
+.shot--goal .panel-bar i {
+  transform: scaleX(0.904);
+}
+.goal-left {
+  margin-top: 16px;
+}
+/* Marca-texto: aponta a palavra que conta a história. */
+.mark {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+  margin: 0 0.12em;
+  font-weight: 700;
+}
+.mark i {
+  position: absolute;
+  z-index: -1;
+  inset: -0.06em -0.14em;
+  border-radius: 0.28em;
+  background: #f2c25a;
+  transform-origin: 0 50%;
+}
+.mark--erro i {
+  background: #d8433b;
+}
+.phone .mark--erro {
+  color: #fff;
+}
+
+/* Conversa dentro do iPhone */
+.chat {
+  height: 100%;
+  background: #efe9e0;
+  color: #111;
+  font-size: calc(17 * var(--pt));
+  line-height: 1.3;
+}
+.phone--dark .chat {
+  background: #0b141a;
+  color: #e9edef;
+}
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--pt));
+  height: calc(56 * var(--pt));
+  padding: 0 calc(16 * var(--pt));
+  background: #f6f5f3;
+}
+.phone--dark .chat-head {
+  background: #1f2c34;
+}
+.chat-head svg {
+  height: calc(20 * var(--pt));
+  color: #1a8f4c;
+}
+.chat-head span {
+  display: grid;
+  place-items: center;
+  width: calc(37 * var(--pt));
+  height: calc(37 * var(--pt));
+  border-radius: 50%;
+  background: #cfc6b6;
+  color: #4a453c;
+  font-size: calc(14 * var(--pt));
+  font-weight: 600;
+}
+.chat-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--pt));
+  padding: calc(16 * var(--pt)) calc(12 * var(--pt));
+}
+.bubble {
+  max-width: 84%;
+  padding: calc(9 * var(--pt)) calc(12 * var(--pt));
+  border-radius: calc(16 * var(--pt));
+}
+.bubble--out {
+  align-self: flex-end;
+  background: #d9fdd3;
+  transform-origin: 100% 100%;
+}
+.bubble--in {
+  align-self: flex-start;
+  background: #fff;
+  transform-origin: 0 100%;
+}
+.phone--dark .bubble--out {
+  background: #0f5c49;
+}
+.phone--dark .bubble--in {
+  background: #202c33;
+}
+.bubble em {
+  display: block;
+  margin-top: calc(6 * var(--pt));
+}
+.bubble time {
+  display: block;
+  margin-top: calc(2 * var(--pt));
+  font-size: calc(12 * var(--pt));
+  text-align: right;
+  opacity: 0.62;
+}
+.n-block {
+  position: absolute;
+  inset: calc(-55 * var(--pt)) 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: calc(200 * var(--pt));
+  background: rgba(0, 0, 0, 0.62);
+}
+.n-block > div {
+  width: calc(290 * var(--pt));
+  overflow: hidden;
+  border-radius: calc(20 * var(--pt));
+  background: #2b2b2e;
+  color: #fff;
+  font-size: calc(15 * var(--pt));
+  line-height: 1.35;
+  text-align: center;
+}
+.n-block b {
+  display: block;
+  padding: calc(22 * var(--pt)) calc(18 * var(--pt)) calc(4 * var(--pt));
+  color: #ff6961;
+  font-size: calc(20 * var(--pt));
+}
+.n-block span {
+  display: block;
+  padding: 0 calc(24 * var(--pt)) calc(20 * var(--pt));
+}
+.n-block i {
+  display: block;
+  padding: calc(12 * var(--pt));
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: #6cb2ff;
+  font-size: calc(17 * var(--pt));
+  font-style: normal;
+}
+
+/* Controles da cena */
+.story-bar {
+  position: absolute;
+  z-index: 3;
+  left: clamp(12px, 2vw, 28px);
+  right: clamp(12px, 2vw, 28px);
+  bottom: clamp(12px, 2vw, 28px);
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 22px);
+  padding: 8px clamp(16px, 2vw, 26px) 8px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+}
+.story-play {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+.story-play svg {
+  width: 24px;
+  height: 24px;
+}
+.story-chapter {
+  position: relative;
+  height: 46px;
+  padding: 0 0 8px;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.66);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+.story-chapter[aria-pressed='true'],
+.story-chapter:hover {
+  color: var(--white);
+}
+.story-chapter i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.story-chapter i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleX(var(--p1));
+  transform-origin: 0 50%;
+}
+.story-chapter:last-child i::after {
+  transform: scaleX(var(--p2));
+}
+.story-bar button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* O que muda no dia a dia: ligado à cena, logo abaixo dela */
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.outcomes h3 {
+  font-size: clamp(20px, 1.7vw, 25px);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.outcomes p {
+  margin-top: 10px;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .outcomes {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 32px;
+  }
+  .shero-stage {
+    width: 92%;
+  }
+  .shero-phone {
+    width: 27%;
+  }
+}
+@media (max-width: 760px) {
+  .story-scene {
+    height: 700px;
+  }
+  .story-caps {
+    top: 24px;
+    bottom: auto;
+    left: 20px;
+    right: 14px;
+    width: auto;
+  }
+  .story-cap {
+    inset: 0 0 auto;
+    font-size: clamp(32px, 9.2vw, 60px);
+  }
+  .story-sub {
+    max-width: none;
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .story-frame {
+    top: 190px;
+    left: 0;
+    width: auto;
+  }
+  .story-paper::after {
+    top: 190px;
+    width: 100%;
+  }
+  .shot {
+    justify-content: center;
+    padding: 0 18px;
+  }
+  .shot--phone {
+    justify-content: flex-start;
+    padding-top: 18px;
+  }
+  .shot--phone .phone {
+    width: min(330px, 94%);
+  }
+  .sheet-card {
+    font-size: 16px;
+  }
+  .sheet-row,
+  .sheet-row > span {
+    line-height: 46px;
+  }
+  .sheet-row > span {
+    width: 100px;
+  }
+  .erp {
+    font-size: 12px;
+  }
+  .erp-row {
+    grid-template-columns: 4.7em minmax(0, 1fr) 5.5em;
+  }
+  .erp-menu {
+    gap: 13px;
+  }
+  .erp-row > span {
+    padding: 0 7px;
+  }
+  .panel-num {
+    flex-wrap: wrap;
+  }
+  .panel-tpl {
+    padding: 14px 16px;
+    line-height: 1.5;
+  }
+  .crm-days {
+    font-size: 128px;
+  }
+  .rank-row {
+    height: 70px;
+  }
+  .deal-track li,
+  .deal {
+    height: 62px;
+    line-height: 62px;
+  }
+  .deal {
+    line-height: 1.25;
+  }
+  .sheet-keys {
+    margin-top: 20px;
+  }
+  .story-chapter {
+    font-size: 13.5px;
+  }
+}
+@media (max-width: 700px) {
+  .shero {
+    padding-top: 96px;
+  }
+  .shero-title {
+    font-size: clamp(48px, 15.4vw, 100px);
+  }
+  .shero-line {
+    text-wrap: balance;
+  }
+  .shero--long .shero-title {
+    font-size: clamp(38px, 11.2vw, 76px);
+    text-wrap: balance;
+  }
+  .shero--long .shero-line {
+    display: inline;
+  }
+  .shero-actions {
+    width: 100%;
+  }
+  .shero-actions .btn {
+    flex: 1 1 100%;
+  }
+  /* O iPhone vem para a frente, grande o bastante para ler as respostas; o MacBook fica atrás. */
+  .shero-stage {
+    width: 100%;
+    height: 520px;
+    margin-top: 34px;
+    padding: 0;
+  }
+  .shero-mac {
+    width: 128%;
+    margin-left: -14%;
+  }
+  .shero-phone {
+    top: 74px;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    width: 250px;
+    margin-left: -125px;
+  }
+}
+@media (max-width: 560px) {
+  .outcomes {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 }
 
 /* Seção do produto */
 .product {
+  /* A tampa do MacBook, ao abrir e fechar, passa um pouco da largura. */
+  overflow-x: clip;
   padding: clamp(96px, 12vw, 180px) 0 clamp(40px, 6vw, 80px);
 }
 .product-kicker {
@@ -4029,7 +5488,7 @@ button {
 /* Tour: texto que rola + janela fixa que troca de tela */
 .ptour {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: clamp(32px, 5vw, 80px);
   margin-top: clamp(64px, 9vw, 120px);
 }
@@ -4102,21 +5561,17 @@ button {
 }
 .ptour-sticky {
   position: sticky;
-  top: max(104px, calc(50vh - min(21vw, 290px)));
+  top: max(104px, calc(50vh - min(20vw, 280px)));
   align-self: start;
-  perspective: 1600px;
 }
-.ptour-sticky .appwin {
-  transform-origin: 50% 100%;
-}
-.ptour-sticky .appwin-screen img {
+.ptour-sticky .mac-page img {
   opacity: 0;
   transform: scale(1.035);
   transition:
     opacity 0.6s var(--ease),
     transform 1s var(--ease);
 }
-.ptour-sticky .appwin-screen img.is-active {
+.ptour-sticky .mac-page img.is-active {
   opacity: 1;
   transform: none;
 }
@@ -4160,7 +5615,7 @@ button {
 }
 
 /* Comparador claro/escuro */
-.pthemes .appwin-screen {
+.pthemes .mac-page {
   touch-action: pan-y;
 }
 .pthemes-dark {
@@ -4331,6 +5786,41 @@ button {
     radial-gradient(80% 140% at 100% 0%, rgba(217, 162, 63, 0.3), transparent 60%),
     var(--ink-2);
 }
+.offer {
+  margin-top: clamp(72px, 8vw, 120px);
+  padding: clamp(48px, 7vw, 104px) clamp(22px, 5vw, 72px);
+  border-radius: var(--radius);
+  background: radial-gradient(70% 90% at 50% 100%, rgba(217, 162, 63, 0.5), transparent 70%), var(--ink-2);
+  color: var(--white);
+  text-align: center;
+}
+.offer h2 {
+  font-size: clamp(38px, 6.2vw, 96px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.offer-text {
+  max-width: 56ch;
+  margin: 24px auto 0;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.45;
+}
+.offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.offer-note {
+  max-width: 58ch;
+  margin: 22px auto 0;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 15px;
+  line-height: 1.45;
+}
 .product-note {
   margin-top: 18px;
   color: var(--soft);
@@ -4360,8 +5850,36 @@ button {
   border-radius: 22px;
   background: var(--white);
 }
+.pplan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 28px;
+}
 .pplan-name {
   color: var(--g600);
+}
+.pplan-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.pplan-yearly {
+  margin-top: -6px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.pplan-note {
+  max-width: 74ch;
+  margin-top: 24px;
+  color: var(--soft);
+  font-size: 15.5px;
 }
 .pplan-price {
   display: flex;
@@ -4389,12 +5907,13 @@ button {
 }
 .pplan li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   font-size: 15.5px;
 }
 .pplan li svg {
   flex: none;
+  margin-top: 0.25em;
   color: var(--g600);
 }
 .pplan .btn {
@@ -4415,6 +5934,105 @@ button {
 }
 .pplan--featured ul {
   border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Computador: o recomendado é maior e mais alto que os vizinhos. Celular: fileira que desliza. */
+.pplan-nav {
+  display: none;
+}
+@media (min-width: 961px) {
+  .pplan-grid {
+    grid-template-columns: 1fr 1fr 1.16fr;
+    align-items: end;
+  }
+  .pplan--featured {
+    padding: 44px 36px 40px;
+    box-shadow: 0 44px 70px -36px rgba(22, 23, 27, 0.6);
+  }
+  .pplan--featured .pplan-price strong {
+    font-size: clamp(52px, 5vw, 72px);
+  }
+}
+/* Tela média: os três cabem inteiros, com o recomendado no meio. */
+@media (min-width: 761px) and (max-width: 960px) {
+  .pplan-grid {
+    grid-template-columns: 1fr 1.14fr 1fr;
+    gap: 12px;
+    align-items: end;
+  }
+  .pplan {
+    order: var(--ordem);
+    padding: 24px 20px 22px;
+  }
+  .pplan--featured {
+    padding-block: 34px 32px;
+    box-shadow: 0 30px 44px -28px rgba(22, 23, 27, 0.6);
+  }
+  .pplan-top {
+    flex-wrap: wrap;
+  }
+  .pplan .btn {
+    align-self: stretch;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .pplan-grid {
+    --cartao: min(78vw, 340px);
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-inline: calc(var(--gutter) * -1);
+    margin-top: 0;
+    padding: 6px calc(50% - var(--cartao) / 2) 34px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .pplan-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .pplan {
+    order: var(--ordem);
+    flex: 0 0 var(--cartao);
+    scroll-snap-align: center;
+    transition: opacity 0.4s var(--ease);
+  }
+  .pplan:not(.is-current) {
+    opacity: 0.6;
+  }
+  .pplan .btn {
+    align-self: stretch;
+  }
+  .pplan--featured {
+    box-shadow: 0 24px 34px -22px rgba(22, 23, 27, 0.6);
+  }
+  .pplan--featured .pplan-price strong {
+    font-size: 56px;
+  }
+  .pplan-nav {
+    display: flex;
+    justify-content: center;
+    margin: 26px 0 8px;
+    gap: 2px;
+  }
+  .pplan-nav button {
+    height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--soft);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pplan-nav button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--white);
+  }
 }
 
 /* Perguntas do produto */
@@ -4513,14 +6131,14 @@ button {
     flex-basis: 46%;
   }
   .pstage-win {
-    top: 10%;
-    left: 5%;
-    width: 84%;
+    left: -1%;
+    bottom: 16%;
+    width: 98%;
   }
   .pstage-phone {
-    top: 30%;
-    right: 5%;
-    width: 30%;
+    right: 4%;
+    bottom: 7%;
+    width: 27%;
   }
   .pmod {
     padding: 22px;
@@ -4548,25 +6166,21 @@ button {
 .pband-stage {
   position: relative;
   margin-top: clamp(48px, 6vw, 88px);
-  perspective: 1800px;
-}
-.pband-win {
-  transform-origin: 50% 0%;
 }
 .pband-phone {
   position: absolute;
-  right: -1%;
-  bottom: -8%;
-  width: 16%;
+  right: 0;
+  bottom: -4%;
+  width: 18%;
 }
 .pband .product-numbers {
   margin-top: clamp(56px, 7vw, 96px);
 }
 @media (max-width: 700px) {
   .pband-phone {
-    width: 28%;
-    right: -2%;
-    bottom: -14%;
+    width: 27%;
+    right: -1%;
+    bottom: -12%;
   }
 }
 
@@ -4618,6 +6232,12 @@ button {
 .kf-wait .dhero-side > *,
 .kf-wait .dhero-media-inner,
 .kf-wait .pstage-win,
-.kf-wait .pstage-phone {
+.kf-wait .pstage-phone,
+.kf-wait .shero-brand,
+.kf-wait .shero-title,
+.kf-wait .shero-lead,
+.kf-wait .shero-actions,
+.kf-wait .shero-price,
+.kf-wait .shero-stage {
   visibility: hidden;
 }

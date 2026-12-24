@@ -14,6 +14,8 @@ export const unitLabel = {
 export function useDetailMotion(scope: RefObject<HTMLElement>, key: string) {
   useGSAP(
     () => {
+      // As páginas de venda têm o próprio topo, com a própria entrada (SalesHero).
+      if (!scope.current?.querySelector('.dhero')) return;
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
@@ -35,6 +37,8 @@ export function useDetailMotion(scope: RefObject<HTMLElement>, key: string) {
         } else {
           tl.from('.dhero-media-inner', { y: 40, autoAlpha: 0, duration: 1.2 }, 0.3);
         }
+        // O palco dos produtos (MacBook e iPhone) tem a própria animação.
+        if (!scope.current.querySelector('.dhero-media-inner > img')) return;
         tl.from('.dhero-media-inner > img', { scale: 1.2, duration: 2 }, 0.3);
 
         // Parallax da imagem: só no computador (no iPhone treme atrás do dedo).

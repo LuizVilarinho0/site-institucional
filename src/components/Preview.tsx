@@ -11,6 +11,7 @@ export function PreviewDialog({
   onClose,
   labelledBy,
   cover,
+  coverClassName = '',
   aside,
   children,
 }: {
@@ -18,6 +19,7 @@ export function PreviewDialog({
   onClose: () => void;
   labelledBy: string;
   cover: ReactNode;
+  coverClassName?: string;
   /** Conteúdo curto que fica embaixo da imagem, na coluna fixa (stack, botões). */
   aside?: ReactNode;
   children: ReactNode;
@@ -56,7 +58,7 @@ export function PreviewDialog({
             <CloseIcon />
           </button>
           <div className="cm-side">
-            <div className="cm-cover">{cover}</div>
+            <div className={`cm-cover ${coverClassName}`}>{cover}</div>
             {aside && <div className="cm-aside">{aside}</div>}
           </div>
           <div className="cm-body">{children}</div>

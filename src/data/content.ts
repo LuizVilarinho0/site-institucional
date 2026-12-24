@@ -288,7 +288,16 @@ export type Case = {
 export type Shot = { src: string; srcSmall: string; alt: string };
 
 /** Print do celular (390 × 844 em 2x) e o tema em que foi tirado. */
-export type PhoneShot = { src: string; alt: string; theme: 'light' | 'dark' };
+export type PhoneShot = {
+  src: string;
+  alt: string;
+  theme: 'light' | 'dark';
+  /** Cor do topo do print: preenche a barra de status do iPhone. */
+  bar: string;
+  /** Altura do print (780 px de largura). Padrão: 1688. */
+  height?: number;
+  time?: string;
+};
 
 /** Texto de um bloco "texto + imagem" da página do produto. */
 export type SplitCopy = { kicker: string; strong: string; soft: string; text: string };
@@ -304,11 +313,33 @@ export type Product = {
   phones: PhoneShot[];
   modules: { group: string; items: { title: string; text: string }[] }[];
   /** Planos com preço (opcional): aparecem depois dos módulos. */
-  plans?: { name: string; price: string; period: string; text: string; items: string[]; featured?: boolean }[];
+  plans?: { name: string; price: string; period: string; yearly?: string; text: string; items: string[]; featured?: boolean; badge?: string }[];
+  /** Condições que valem para todos os planos (opcional): aparecem abaixo dos cartões. */
+  plansNote?: string;
   /** Perguntas frequentes do produto (opcional). */
   faq?: { q: string; a: string }[];
+  /** Janela da ferramenta na página inicial: o que ela resolve, sem ficha técnica. */
+  teaser: { title: string; text: string; points: { title: string; text: string }[]; price?: string };
+  /** Página de venda (opcional): troca o topo de "trabalho entregue" por promessa, cena animada e benefícios. */
+  sales?: {
+    /** Uma linha por item. */
+    headline: string[];
+    lead: string;
+    price: string;
+    /** Tela aberta no MacBook do topo. Sem ela, vale a primeira do passeio. */
+    shot?: Shot;
+    /** Avisos que chegam no iPhone do topo, do mais novo para o mais antigo. */
+    repliesLabel: string;
+    repliesApp: 'whatsapp' | 'kairos';
+    /** Papel de parede do iPhone do topo. */
+    wallpaper: string;
+    replies: { from: string; when: string; text: string }[];
+    outcomes: { title: string; text: string }[];
+  };
   /** Textos que mudam de um produto para outro. Sem eles, valem os do Kairos CRM. */
   copy?: { themes?: SplitCopy; phones?: SplitCopy; cta?: string; note?: string };
+  /** Fechamento de quem não publica preço: testar agora ou pedir uma proposta. */
+  offer?: { title: string; text: string; note: string; message: string };
 };
 
 const crmShot = (name: string, alt: string): Shot => ({
@@ -317,11 +348,58 @@ const crmShot = (name: string, alt: string): Shot => ({
   alt,
 });
 
+/** Aparecem na página do produto e na janela da página inicial. */
+const CRM_BENEFICIOS = [
+  {
+    title: 'Quem esfriou aparece',
+    text: 'Passou de 60 dias sem comprar, o cliente ganha pontos e sobe na lista de quem ligar.',
+  },
+  {
+    title: 'A ficha conta a história',
+    text: 'Compras, orçamentos em aberto, contatos e anotações na mesma tela, antes da ligação.',
+  },
+  {
+    title: 'Nada digitado duas vezes',
+    text: 'Clientes, vendas e notas entram sozinhos, direto do seu ERP.',
+  },
+  {
+    title: 'O mês à vista',
+    text: 'Quanto falta vender por dia útil para bater a meta, por vendedor e para a equipe.',
+  },
+];
+
 /* Prints do Kairos CRM em modo demonstração: nomes de empresas prospectadas e telefones são fictícios. */
 export const kairosCrm: Product = {
   name: 'Kairos CRM',
   demoUrl: 'https://kairos-gpsn.onrender.com/',
   tagline: 'O CRM da Kairos para indústrias e distribuidores que vendem para outras empresas.',
+  teaser: {
+    title: 'Saiba quem parou de comprar antes do seu concorrente.',
+    text: 'O Kairos CRM lê as vendas do seu ERP, dá uma nota para cada cliente e mostra à equipe quem ligar primeiro.',
+    points: CRM_BENEFICIOS,
+    price: 'Teste sem cadastro: 10 minutos com dados fictícios.',
+  },
+  sales: {
+    headline: ['Saiba quem parou', 'de comprar antes do', 'seu concorrente.'],
+    lead: 'O Kairos CRM lê as vendas do seu ERP, dá uma nota para cada cliente e mostra à equipe quem ligar primeiro. Feito para indústrias e distribuidores.',
+    price: 'Teste sem cadastro: 10 minutos com dados fictícios.',
+    shot: crmShot('oportunidades', 'Lista de clientes do Kairos CRM em ordem de prioridade, com a nota e a última compra de cada um'),
+    repliesLabel: 'Mensagens da equipe de vendas chegando no celular do gestor',
+    repliesApp: 'kairos',
+    wallpaper: asset('/img/crm/papel-de-parede.webp'),
+    replies: [
+      { from: 'Camila Rocha', when: 'agora', text: 'A Lua Nova voltou! Fechei R$\u00a018.500.' },
+      { from: 'Diego Prado', when: 'há 12 min', text: 'Já liguei para os três primeiros.' },
+      { from: 'Beatriz Moura', when: 'há 25 min', text: 'A Capixaba pediu outro orçamento.' },
+    ],
+    outcomes: CRM_BENEFICIOS,
+  },
+  offer: {
+    title: 'Veja com os seus olhos, agora.',
+    text: 'A demonstração abre no navegador com uma indústria fictícia: clientes, vendas, metas e funil para você mexer à vontade por 10 minutos.',
+    note: 'Sem cadastro e sem cartão. Pode levar até um minuto para abrir. Entra uma pessoa por vez: se a vaga estiver ocupada, a tela mostra quando ela libera.',
+    message: 'Olá! Quero uma proposta do Kairos CRM para a minha empresa.',
+  },
   numbers: [
     { value: 'Ligado ao ERP', label: 'Clientes, vendas e notas entram sozinhos. Ninguém digita a mesma coisa duas vezes.' },
     { value: 'Quem ligar hoje', label: 'Cada cliente e lead ganha uma nota de prioridade, e o vendedor começa pelo topo da lista.' },
@@ -384,9 +462,9 @@ export const kairosCrm: Product = {
     dark: crmShot('dashboard-escuro', 'Dashboard do Kairos CRM no tema escuro'),
   },
   phones: [
-    { src: asset('/img/crm/celular-inicio.webp'), alt: 'Tela inicial do Kairos CRM no celular', theme: 'light' },
-    { src: asset('/img/crm/celular-conversas-escuro.webp'), alt: 'Conversas da equipe no Kairos CRM pelo celular, no tema escuro', theme: 'dark' },
-    { src: asset('/img/crm/celular-ficha-lead.webp'), alt: 'Ficha de um lead no Kairos CRM pelo celular', theme: 'light' },
+    { src: asset('/img/crm/celular-inicio.webp'), alt: 'Tela inicial do Kairos CRM no celular', theme: 'light', bar: '#ddd6c9', height: 1580, time: '10:20' },
+    { src: asset('/img/crm/celular-conversas-escuro.webp'), alt: 'Conversas da equipe no Kairos CRM pelo celular, no tema escuro', theme: 'dark', bar: '#0a0b0d', height: 1580, time: '10:20' },
+    { src: asset('/img/crm/celular-ficha-lead.webp'), alt: 'Ficha de um cliente no Kairos CRM pelo celular', theme: 'light', bar: '#ddd6c9', height: 1580, time: '10:20' },
   ],
   modules: [
     {
@@ -409,19 +487,11 @@ export const kairosCrm: Product = {
       ],
     },
     {
-      group: 'Fiscal',
-      items: [
-        { title: 'Simulador da Reforma Tributária', text: 'CBS, IBS e Imposto Seletivo pela calculadora oficial da Receita, com memória de cálculo.' },
-        { title: 'Classificação fiscal', text: 'NCM, CST e cClassTrib por produto, com validação.' },
-      ],
-    },
-    {
       group: 'Integrações',
       items: [
         { title: 'ERP', text: 'Clientes, vendas, orçamentos e notas sincronizados.' },
         { title: 'Receita Federal e SPC', text: 'Situação cadastral, CNAE, sócios e análise de crédito.' },
-        { title: 'API de leads', text: 'Ferramentas de prospecção enviam e consultam leads com chave própria.' },
-        { title: 'Assistentes de IA', text: 'Conector MCP com OAuth: a IA vê só o que a pessoa vê e não apaga nada.' },
+        { title: 'WhatsApp pelo kairos AWH', text: 'Mensagens para os clientes do CRM, contratado à parte.' },
       ],
     },
     {
@@ -443,8 +513,48 @@ const awhShot = (name: string, alt: string): Shot => ({
 });
 
 /* Prints do kairos AWH em modo demonstração: empresa, pessoas e telefones são fictícios e nada foi enviado. */
+/** Aparecem na página do produto e na janela da página inicial. */
+const AWH_BENEFICIOS = [
+  {
+    title: 'Sua planilha vira a lista',
+    text: 'Suba o Excel ou o CSV que você já tem. O painel confere os números e junta os repetidos.',
+  },
+  {
+    title: 'Cada um recebe a sua',
+    text: 'O nome, a cidade e o texto mudam de pessoa para pessoa. Vai com imagem, vídeo, áudio ou PDF.',
+  },
+  {
+    title: 'Envia enquanto você trabalha',
+    text: 'Respeita o seu horário, faz pausas entre as conversas e não precisa do computador ligado.',
+  },
+  {
+    title: 'Quem não quer, sai',
+    text: 'Respondeu SAIR, saiu da lista. Só recebe quem autorizou, o que ajuda a proteger o seu número.',
+  },
+];
+
 export const kairosAwh: Product = {
   name: 'kairos AWH',
+  sales: {
+    headline: ['Avise 400 clientes', 'sem copiar e colar.'],
+    lead: 'O kairos AWH envia pelo seu WhatsApp, uma mensagem por pessoa, com o nome dela e no seu horário comercial. Você só responde quem se interessou.',
+    price: 'A partir de R$\u00a0147 por mês. Na demonstração, simulamos com a sua lista, sem enviar nada.',
+    repliesLabel: 'Respostas dos clientes chegando no celular',
+    repliesApp: 'whatsapp',
+    wallpaper: asset('/img/awh/papel-de-parede.webp'),
+    replies: [
+      { from: 'Construtora Vale', when: 'agora', text: 'Bom dia! Qual o valor para duas unidades?' },
+      { from: 'Paulo Nunes', when: 'há 2 min', text: 'Pode agendar para mim.' },
+      { from: 'Larissa Xavier', when: 'há 4 min', text: 'Quero sim. Tem vaga na quinta de manhã?' },
+    ],
+    outcomes: AWH_BENEFICIOS,
+  },
+  teaser: {
+    title: 'Avise 400 clientes sem copiar e colar.',
+    text: 'O kairos AWH envia pelo seu WhatsApp, uma mensagem por pessoa, com o nome dela e no seu horário comercial.',
+    points: AWH_BENEFICIOS,
+    price: 'A partir de R$\u00a0147 por mês.',
+  },
   tagline:
     'Mensagens de WhatsApp para a sua lista de clientes, no horário comercial e no ritmo de uma pessoa. Cada empresa tem o próprio painel, o próprio número e as próprias campanhas.',
   numbers: [
@@ -477,7 +587,7 @@ export const kairosAwh: Product = {
     },
     {
       kicker: 'Regras de envio',
-      title: 'Proteções que o cliente não desliga',
+      title: 'As proteções ficam sempre ligadas',
       text: 'O ritmo é escolhido entre perfis prontos, com limite por hora e por dia, pausas e aquecimento de número novo. O painel para sozinho se vir falhas seguidas, sinal de bloqueio.',
       points: ['Perfis Conservador e Moderado', 'Várias faixas de horário por dia', 'Aquecimento automático de número novo'],
       shot: awhShot('regras', 'Regras de envio do kairos AWH com ritmo, limites e horário comercial'),
@@ -502,9 +612,9 @@ export const kairosAwh: Product = {
     dark: awhShot('campanha-escuro', 'Editor de campanha do kairos AWH no tema escuro'),
   },
   phones: [
-    { src: asset('/img/awh/celular-inicio.webp'), alt: 'Situação dos envios no kairos AWH pelo celular', theme: 'light' },
-    { src: asset('/img/awh/celular-campanha-escuro.webp'), alt: 'Campanha no kairos AWH pelo celular, no tema escuro', theme: 'dark' },
-    { src: asset('/img/awh/celular-contatos.webp'), alt: 'Contatos no kairos AWH pelo celular', theme: 'light' },
+    { src: asset('/img/awh/celular-inicio.webp'), alt: 'Situação dos envios no kairos AWH pelo celular', theme: 'light', bar: '#ddd5ca', height: 1580, time: '10:20' },
+    { src: asset('/img/awh/celular-campanha-escuro.webp'), alt: 'Campanha no kairos AWH pelo celular, no tema escuro', theme: 'dark', bar: '#090b0c', height: 1580, time: '10:20' },
+    { src: asset('/img/awh/celular-contatos.webp'), alt: 'Contatos no kairos AWH pelo celular', theme: 'light', bar: '#dbd6ca', height: 1580, time: '10:20' },
   ],
   modules: [
     {
@@ -532,39 +642,43 @@ export const kairosAwh: Product = {
         { title: 'Histórico', text: 'Cada envio registrado, com exportação para Excel.' },
       ],
     },
-    {
-      group: 'Conta e segurança',
-      items: [
-        { title: 'Equipe', text: 'Gestor, operador e somente leitura, com permissões conferidas no servidor.' },
-        { title: 'Verificação em 2 etapas', text: 'Código do aplicativo autenticador e códigos de recuperação.' },
-        { title: 'Dados criptografados', text: 'Sessão do WhatsApp, 2FA e backups protegidos por chave.' },
-      ],
-    },
   ],
   plans: [
     {
-      name: 'Básico',
-      price: 'R$ 97',
+      name: 'Essencial',
+      price: 'R$ 147',
       period: '/mês',
-      text: 'Para começar com uma lista pequena e um número novo.',
-      items: ['1.000 envios por mês', 'Ritmo Conservador', 'Painel, campanhas e histórico'],
+      yearly: 'ou R$ 1.470 por ano',
+      text: 'Para começar com uma lista pequena ou um número novo.',
+      items: ['1.000 envios por mês', 'Até 3 acessos por número', 'Ritmo Conservador'],
     },
     {
       name: 'Profissional',
-      price: 'R$ 197',
+      price: 'R$ 297',
       period: '/mês',
-      text: 'Para quem já fala com a carteira toda semana.',
-      items: ['3.000 envios por mês', 'Ritmo até Moderado', 'Equipe com perfis de acesso'],
-      featured: true,
+      yearly: 'ou R$ 2.970 por ano',
+      text: 'Para quem já fala com a carteira de clientes toda semana.',
+      items: ['2.000 envios por mês', 'Até 3 acessos por número', 'Ritmo até Moderado'],
     },
     {
-      name: 'Premium',
-      price: 'R$ 397',
+      name: 'Completo',
+      price: 'R$ 347',
       period: '/mês',
-      text: 'Para listas grandes e várias campanhas ao mesmo tempo.',
-      items: ['10.000 envios por mês', 'Ritmo até Moderado', 'Equipe com perfis de acesso'],
+      yearly: 'ou R$ 3.470 por ano',
+      text: 'Para usar tudo do AWH e pagar menos por envio.',
+      items: [
+        '4.000 envios por mês',
+        'Até 3 acessos por número',
+        'Ritmo até Moderado',
+        'Status do WhatsApp agendado',
+        'Ligação com o Kairos CRM, contratado à parte',
+      ],
+      featured: true,
+      badge: 'Recomendado',
     },
   ],
+  plansNote:
+    'No plano anual, você paga 10 meses, usa 12 e não paga a implantação. No mensal, ela custa R$\u00a0297, uma vez. Precisa de mais números? Cada um a mais sai por R$\u00a0247 por mês, ou R$\u00a0197 a partir de 5 números, com limite e acessos próprios.',
   faq: [
     {
       q: 'Meu número pode ser bloqueado?',
@@ -579,8 +693,12 @@ export const kairosAwh: Product = {
       a: 'Não. O painel fica num servidor e envia sozinho no horário que você definiu. O celular com o WhatsApp só precisa ficar com internet.',
     },
     {
+      q: 'O que conta como um envio?',
+      a: 'Cada contato que recebeu a campanha, mesmo que ela tenha várias mensagens. Falha e número sem WhatsApp não contam. Com 80% do limite usado, o painel avisa; com 100%, os envios param e nada é cobrado a mais. O limite renova no dia 1º.',
+    },
+    {
       q: 'Funciona junto com o Kairos CRM?',
-      a: 'Sim. A integração usa a API do Kairos CRM: os contatos de uma etapa ou segmento viram o público da campanha, e cada envio fica registrado na ficha do cliente.',
+      a: 'Sim, no plano Completo. O CRM é outro produto, contratado à parte, e o AWH também funciona sem ele. A integração usa a API do Kairos CRM: os contatos de uma etapa ou segmento viram o público da campanha, e cada envio fica registrado na ficha do cliente.',
     },
   ],
   copy: {

@@ -5,12 +5,18 @@ import { Contact } from '../components/Contact';
 import { ArrowIcon, WhatsAppIcon } from '../components/Icons';
 import { caseUrl } from '../components/Results';
 import { ProductShowcase, ProductStage } from '../components/ProductShowcase';
+import { SalesHero } from '../components/SalesHero';
+import { AwhStory } from '../components/AwhStory';
+import { CrmStory } from '../components/CrmStory';
 import { LinkButton, MonoBar, Sheet } from '../components/ui';
 import { cases, messages, whatsappLink } from '../data/content';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { caseMeta, notFoundMeta } from '../lib/seo';
 import { DetailHero, NextLink, RelatedCases, unitLabel, useDetailMotion } from './detail';
 import { NotFound } from './NotFound';
+
+/** Cena animada de cada produto com página de venda. */
+const STORIES: Record<string, () => JSX.Element> = { 'kairos-awh': AwhStory, 'kairos-crm': CrmStory };
 
 export function CasePage() {
   const { slug = '' } = useParams();
@@ -28,6 +34,34 @@ export function CasePage() {
     .filter((o) => o.slug !== c.slug && o.slug !== next.slug)
     .slice(0, 3);
   const message = c.unit === 'commerce' ? messages.diagnostico : messages.tecnologia;
+
+  // Produto com página de venda: promessa, cena do problema e da solução, telas e planos. Sem ficha
+  // técnica (período, papel, stack), que só interessa em trabalhos feitos para clientes.
+  if (c.product?.sales && c.link) {
+    const Scene = STORIES[c.slug];
+    return (
+      <article ref={root} className="detail detail--sales" key={slug}>
+        <SalesHero product={c.product} cta={c.link} />
+        {Scene && <Scene />}
+        <div className="container">
+          <ul className="outcomes">
+            {c.product.sales.outcomes.map((o, i) => (
+              <li key={o.title} className="reveal" style={{ transitionDelay: `${i * 70}ms` }}>
+                <h3>{o.title}</h3>
+                <p>{o.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ProductShowcase product={c.product} />
+        <div id="outros">
+          <RelatedCases title="Outros trabalhos" items={others} />
+        </div>
+        <NextLink label="Próximo trabalho" title={next.title} href={caseUrl(next.slug)} />
+        <Contact />
+      </article>
+    );
+  }
 
   return (
     <article ref={root} className="detail" key={slug}>

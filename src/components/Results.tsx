@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
-import { cases, type Case } from '../data/content';
+import { cases, type Case, type Product } from '../data/content';
 import { CaseCover } from './CaseCover';
+import { MacBook, ShotImg } from './Devices';
 import { ArrowIcon, CheckIcon, ChevronIcon } from './Icons';
 import { PreviewDialog } from './Preview';
 import { LinkButton, MonoBar, TwoTone } from './ui';
@@ -18,7 +19,53 @@ const unitLabel = { commerce: 'E-commerce', tech: 'Desenvolvimento' } as const;
 // Com barra no fim: é o endereço em que o Render serve o HTML pré-renderizado da página.
 export const caseUrl = (slug: string) => `/trabalhos/${slug}/`;
 
+/** Janela de uma ferramenta nossa: o que ela resolve e como ver de perto. */
+function ToolModal({ item, product, onClose }: { item: Case; product: Product; onClose: () => void }) {
+  const t = product.teaser;
+  return (
+    <PreviewDialog
+      open
+      onClose={onClose}
+      labelledBy="case-modal-title"
+      coverClassName="cm-cover--mac"
+      cover={
+        <MacBook title={product.name}>
+          <ShotImg shot={product.tour[0].shot} eager />
+        </MacBook>
+      }
+      aside={
+        <div className="cm-actions">
+          <LinkButton href={caseUrl(item.slug)} icon={<ArrowIcon />}>
+            {`Conhecer o ${product.name}`}
+          </LinkButton>
+          {item.link && (
+            <a className="cm-link" href={item.link.href} target="_blank" rel="noopener noreferrer">
+              {item.link.label} <ArrowIcon size={14} />
+            </a>
+          )}
+          {t.price && <p className="cm-price">{t.price}</p>}
+        </div>
+      }
+    >
+      <p className="cm-tool">{product.name}</p>
+      <h3 id="case-modal-title" className="cm-title cm-title--tool">
+        {t.title}
+      </h3>
+      <p className="cm-summary">{t.text}</p>
+      <ul className="cm-points">
+        {t.points.map((p) => (
+          <li key={p.title}>
+            <strong>{p.title}</strong>
+            <span>{p.text}</span>
+          </li>
+        ))}
+      </ul>
+    </PreviewDialog>
+  );
+}
+
 function CaseModal({ item, onClose }: { item: Case | null; onClose: () => void }) {
+  if (item?.product) return <ToolModal key={item.slug} item={item} product={item.product} onClose={onClose} />;
   return (
     <PreviewDialog
       open={!!item}
