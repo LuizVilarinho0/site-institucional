@@ -1,12 +1,12 @@
 import { useRef } from 'react';
 import { kairosCrm } from '../data/content';
 import { gsap, onEnter, SCROLL_MOTION, TOUCH_MOTION, useGSAP } from '../lib/gsap';
+import { MacBook, openLid, Phone, ShotImg } from './Devices';
 import { ArrowIcon } from './Icons';
 import { caseUrl } from './Results';
-import { Phone } from './ProductShowcase';
 import { LinkButton } from './ui';
 
-/** Página inicial: o Kairos CRM em destaque, com a tela que se endireita ao rolar. */
+/** Página inicial: o Kairos CRM em destaque, no MacBook que abre ao rolar. */
 export function ProductBand() {
   const root = useRef<HTMLElement>(null);
   const p = kairosCrm;
@@ -19,15 +19,15 @@ export function ProductBand() {
           .timeline({
             scrollTrigger: { trigger: '.pband-stage', start: 'top bottom', end: 'center 55%', scrub: true },
           })
-          .fromTo('.pband-win', { rotateX: 28, scale: 0.84, yPercent: 6 }, { rotateX: 0, scale: 1, yPercent: 0, ease: 'none' })
-          .fromTo('.pband-phone', { yPercent: 40 }, { yPercent: 0, ease: 'none' }, 0);
+          .add(openLid('.pband-win .mac'), 0)
+          .fromTo('.pband-phone', { yPercent: 40 }, { yPercent: 0, ease: 'none', duration: 1.8 }, 0);
       });
-      // Toque: a tela se endireita uma vez ao aparecer, sem seguir o dedo.
+      // Toque: a tampa abre uma vez ao aparecer, sem seguir o dedo.
       mm.add(TOUCH_MOTION, () => {
         gsap
           .timeline({ defaults: { duration: 1.2, ease: 'expo.out' }, scrollTrigger: onEnter('.pband-stage') })
-          .from('.pband-win', { rotateX: 18, scale: 0.9, yPercent: 6 })
-          .from('.pband-phone', { yPercent: 30 }, 0.1);
+          .add(openLid('.pband-win .mac'), 0)
+          .from('.pband-phone', { yPercent: 30, autoAlpha: 0 }, 1);
       });
       return () => mm.revert();
     },
@@ -49,30 +49,18 @@ export function ProductBand() {
             <LinkButton href={caseUrl('kairos-crm')} icon={<ArrowIcon />} size="lg" variant="solid">
               Conhecer o {p.name}
             </LinkButton>
-            <LinkButton href={p.demoUrl} size="lg" variant="outline">
-              Testar a demonstração
-            </LinkButton>
+            {p.demoUrl && (
+              <LinkButton href={p.demoUrl} size="lg" variant="outline">
+                Testar a demonstração
+              </LinkButton>
+            )}
           </div>
         </div>
         <div className="pband-stage">
-          <div className="pband-win appwin">
-            <div className="appwin-bar" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="appwin-screen">
-              <img
-                src={p.themes.dark.src}
-                srcSet={`${p.themes.dark.srcSmall} 1000w, ${p.themes.dark.src} 2000w`}
-                sizes="(max-width: 960px) 92vw, 1200px"
-                alt={p.themes.dark.alt}
-                width={2000}
-                height={1250}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
+          <div className="pband-win">
+            <MacBook title={p.name}>
+              <ShotImg shot={p.themes.dark} />
+            </MacBook>
           </div>
           <div className="pband-phone">
             <Phone shot={p.phones[0]} />

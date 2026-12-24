@@ -1,69 +1,13 @@
 import { useRef, useState } from 'react';
-import { type PhoneShot, type Product, type Shot, whatsappLink } from '../data/content';
+import { type Product, type SplitCopy, whatsappLink } from '../data/content';
 import { gsap, onEnter, SCROLL_MOTION, ScrollTrigger, TOUCH_MOTION, useGSAP } from '../lib/gsap';
+import { closeLid, MacBook, openLid, Phone, ShotImg } from './Devices';
 import { ArrowIcon, CheckIcon, WhatsAppIcon } from './Icons';
 import { LinkButton } from './ui';
 
 const reduced = '(prefers-reduced-motion: no-preference)';
 
-/** Moldura de janela de aplicativo em volta de um print (só os três pontos, sem legenda). */
-function AppWindow({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="appwin">
-      <div className="appwin-bar" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </div>
-      <div className="appwin-screen">{children}</div>
-    </div>
-  );
-}
-
-/** Celular com moldura fina, ilha e barra de status no tom da tela (clara ou escura). */
-export function Phone({ shot, className, eager }: { shot: PhoneShot; className?: string; eager?: boolean }) {
-  return (
-    <figure className={`phone phone--${shot.theme}${className ? ` ${className}` : ''}`}>
-      <div className="phone-screen">
-        <span className="phone-status" aria-hidden="true">
-          <b>9:41</b>
-          <i className="phone-island" />
-          <span className="phone-icons">
-            <i />
-            <i />
-            <i />
-          </span>
-        </span>
-        <img
-          src={shot.src}
-          alt={shot.alt}
-          width={780}
-          height={1688}
-          loading={eager ? 'eager' : 'lazy'}
-          decoding="async"
-        />
-      </div>
-    </figure>
-  );
-}
-
-function ShotImg({ shot, eager, className }: { shot: Shot; eager?: boolean; className?: string }) {
-  return (
-    <img
-      className={className}
-      src={shot.src}
-      srcSet={`${shot.srcSmall} 1000w, ${shot.src} 2000w`}
-      sizes="(max-width: 960px) 92vw, 60vw"
-      alt={shot.alt}
-      width={2000}
-      height={1250}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-    />
-  );
-}
-
-/** Mídia do topo da página do produto: janela com o dashboard e o celular por cima. */
+/** Mídia do topo da página do produto: MacBook que abre com o dashboard e o iPhone na frente. */
 export function ProductStage({ product }: { product: Product }) {
   const root = useRef<HTMLDivElement>(null);
   useGSAP(
@@ -72,8 +16,9 @@ export function ProductStage({ product }: { product: Product }) {
       mm.add(reduced, () => {
         gsap
           .timeline({ defaults: { ease: 'expo.out' }, delay: 0.5 })
-          .from('.pstage-win', { yPercent: 18, rotateX: 14, autoAlpha: 0, duration: 1.6 })
-          .from('.pstage-phone', { yPercent: 30, autoAlpha: 0, duration: 1.4 }, 0.35);
+          .from('.pstage-win', { yPercent: 18, autoAlpha: 0, duration: 1.1 })
+          .add(openLid('.pstage .mac'), 0.1)
+          .from('.pstage-phone', { yPercent: 30, autoAlpha: 0, duration: 1.4 }, 1);
       });
       mm.add(SCROLL_MOTION, () => {
         gsap
@@ -91,9 +36,9 @@ export function ProductStage({ product }: { product: Product }) {
   return (
     <div className="pstage" ref={root}>
       <div className="pstage-win">
-        <AppWindow>
+        <MacBook title={product.name}>
           <ShotImg shot={product.themes.dark} eager />
-        </AppWindow>
+        </MacBook>
       </div>
       <div className="pstage-phone">
         <Phone shot={product.phones[0]} eager />
@@ -129,13 +74,15 @@ function Tour({ product }: { product: Product }) {
             scrollTrigger: { trigger: '.ptour-steps', start: 'top 55%', end: 'bottom 55%', scrub: true },
           },
         );
-        gsap.from('.ptour-sticky .appwin', {
-          rotateX: 16,
-          scale: 0.92,
-          yPercent: 8,
-          ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top 15%', scrub: true },
+        // A tampa abre conforme a seção entra na tela.
+        openLid('.ptour-sticky .mac', {
+          scrollTrigger: { trigger: root.current, start: 'top 85%', end: 'top 12%', scrub: 0.6 },
         });
+      });
+      // Celular e telas estreitas: só o primeiro abre. Os seguintes já aparecem abertos.
+      mm.add('(prefers-reduced-motion: no-preference) and (max-width: 960px)', () => {
+        const mac = root.current?.querySelector<HTMLElement>('.ptour-inline .mac');
+        if (mac) openLid([mac], { scrollTrigger: onEnter(mac, 'top 82%') });
       });
       return () => mm.revert();
     },
@@ -166,19 +113,19 @@ function Tour({ product }: { product: Product }) {
               ))}
             </ul>
             <div className="ptour-inline">
-              <AppWindow>
+              <MacBook title={product.name}>
                 <ShotImg shot={t.shot} />
-              </AppWindow>
+              </MacBook>
             </div>
           </section>
         ))}
       </div>
       <div className="ptour-sticky" aria-hidden="true">
-        <AppWindow>
+        <MacBook title={product.name}>
           {product.tour.map((t, i) => (
             <ShotImg key={t.kicker} shot={t.shot} className={i === active ? 'is-active' : undefined} />
           ))}
-        </AppWindow>
+        </MacBook>
         <ol className="ptour-dots">
           {product.tour.map((t, i) => (
             <li key={t.kicker} className={i === active ? 'is-active' : undefined} />
@@ -208,6 +155,17 @@ function Themes({ product }: { product: Product }) {
           .to(proxy, { v: 78, duration: 1.2, ease: 'power2.inOut' })
           .to(proxy, { v: 50, duration: 0.9, ease: 'power2.inOut' });
       });
+      // É o último MacBook da página: a tampa fecha quando ele vai embora, e abre de novo se a pessoa voltar.
+      mm.add(SCROLL_MOTION, () => {
+        closeLid('.pthemes .mac', {
+          scrollTrigger: { trigger: root.current, start: 'center 42%', end: 'bottom 38%', scrub: 0.5 },
+        });
+      });
+      mm.add(TOUCH_MOTION, () => {
+        closeLid('.pthemes .mac', {
+          scrollTrigger: { trigger: root.current, start: 'bottom 30%', toggleActions: 'play none none reverse' },
+        });
+      });
       return () => mm.revert();
     },
     { scope: root },
@@ -215,7 +173,7 @@ function Themes({ product }: { product: Product }) {
 
   return (
     <div className="pthemes" ref={root} style={{ '--x': `${x}%` } as React.CSSProperties}>
-      <AppWindow>
+      <MacBook title={product.name}>
         <ShotImg shot={product.themes.light} />
         <div className="pthemes-dark">
           <ShotImg shot={product.themes.dark} />
@@ -239,7 +197,7 @@ function Themes({ product }: { product: Product }) {
           aria-label="Comparar o tema claro com o escuro"
           aria-valuetext={`${Math.round(x)}% do tema claro visível`}
         />
-      </AppWindow>
+      </MacBook>
     </div>
   );
 }
@@ -291,8 +249,212 @@ function Phones({ product }: { product: Product }) {
   );
 }
 
+/** Textos padrão (os do Kairos CRM); cada produto pode trocar em `product.copy`. */
+const COPY_PADRAO = {
+  themes: {
+    kicker: 'Claro e escuro',
+    strong: 'Para o escritório',
+    soft: 'e para o fim do dia.',
+    text: 'O tema segue o do sistema ou a escolha de cada pessoa. Arraste a linha para comparar as duas versões do mesmo dashboard.',
+  },
+  phones: {
+    kicker: 'No celular',
+    strong: 'Instala como app.',
+    soft: 'Abre na visita ao cliente.',
+    text: 'O Kairos CRM instala no celular como um app, com ícone na tela inicial. Na visita, o vendedor vê o histórico do cliente, registra o contato e confere a meta sem abrir o computador, no tema claro ou escuro.',
+  },
+  cta: 'Teste o Kairos CRM agora, sem cadastro: são 10 minutos com dados fictícios. Ou marque uma conversa e mostramos o sistema com a realidade da sua empresa.',
+  note: 'Prints do sistema em modo de demonstração: nomes de empresas prospectadas e telefones são fictícios.',
+} satisfies Required<NonNullable<Product['copy']>>;
+
+function SplitText({ copy }: { copy: SplitCopy }) {
+  return (
+    <div className="product-split-copy">
+      <p className="mono product-kicker reveal">{copy.kicker}</p>
+      <h2 className="two-tone display-sm reveal">
+        <span className="tt-strong">{copy.strong}</span> <span className="tt-soft">{copy.soft}</span>
+      </h2>
+      <p className="reveal">{copy.text}</p>
+    </div>
+  );
+}
+
+/**
+ * Planos com preço. No celular os cartões ficam lado a lado e deslizam: a fileira começa com o
+ * recomendado no centro e um vizinho de cada lado. Os nomes em cima mostram (e escolhem) o plano.
+ */
+function Plans({ product }: { product: Product }) {
+  const root = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+  const plans = product.plans!;
+  const featured = Math.max(0, plans.findIndex((p) => p.featured));
+  // Ordem no celular: o recomendado no meio dos outros dois.
+  const order = plans.map((_, i) => i).filter((i) => i !== featured);
+  order.splice(Math.ceil(order.length / 2), 0, featured);
+  const [slide, setSlide] = useState(featured);
+
+  // Dentro do useGSAP para rodar antes da primeira pintura e refazer as contas quando a tela muda.
+  useGSAP(
+    () => {
+      const el = row.current;
+      if (!el) return;
+      const cards = Array.from(el.querySelectorAll<HTMLElement>('.pplan'));
+      const leftOf = (c: HTMLElement) => c.offsetLeft - (el.clientWidth - c.offsetWidth) / 2;
+      const center = () => el.scrollTo({ left: leftOf(cards[featured]), behavior: 'instant' });
+      const onScroll = () => {
+        const dist = (c: HTMLElement) => Math.abs(leftOf(c) - el.scrollLeft);
+        setSlide(cards.reduce((best, c, i) => (dist(c) < dist(cards[best]) ? i : best), 0));
+      };
+      let width = el.clientWidth;
+      const resize = new ResizeObserver(() => {
+        if (el.clientWidth === width) return;
+        width = el.clientWidth;
+        center();
+      });
+      center();
+      resize.observe(el);
+      el.addEventListener('scroll', onScroll, { passive: true });
+      return () => {
+        resize.disconnect();
+        el.removeEventListener('scroll', onScroll);
+      };
+    },
+    { scope: root },
+  );
+
+  const goTo = (i: number) => {
+    const card = row.current?.querySelectorAll<HTMLElement>('.pplan')[i];
+    if (!card) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.current!.scrollTo({
+      left: card.offsetLeft - (row.current!.clientWidth - card.offsetWidth) / 2,
+      behavior: reduce ? 'auto' : 'smooth',
+    });
+  };
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      // Computador: os planos saem de trás do recomendado, que sobe por último.
+      mm.add('(prefers-reduced-motion: no-preference) and (min-width: 961px)', () => {
+        const cards = gsap.utils.toArray<HTMLElement>('.pplan');
+        const to = cards[featured];
+        gsap
+          .timeline({ scrollTrigger: onEnter(row.current, 'top 78%'), defaults: { ease: 'expo.out', duration: 1.3 } })
+          .from(
+            cards.filter((c) => c !== to),
+            { x: (_, el: HTMLElement) => (to.offsetLeft - el.offsetLeft) * 0.85, rotation: 3, autoAlpha: 0 },
+            0,
+          )
+          .from(to, { y: 70, duration: 1.1 }, 0);
+      });
+      // Celular: os cartões sobem juntos. Nada de lado, para não tirar a fileira do centro.
+      mm.add('(prefers-reduced-motion: no-preference) and (max-width: 960px)', () => {
+        gsap.from('.pplan', { y: 70, duration: 1.1, ease: 'expo.out', scrollTrigger: onEnter(row.current, 'top 82%') });
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
+  return (
+    <div className="product-plans" id="planos" ref={root}>
+      <h2 className="two-tone display-sm reveal">
+        <span className="tt-strong">Pague pelo volume.</span> <span className="tt-soft">As proteções vêm em todos.</span>
+      </h2>
+      <div className="pplan-nav" role="group" aria-label="Escolher plano">
+        {order.map((i) => (
+          <button key={plans[i].name} type="button" aria-pressed={i === slide} onClick={() => goTo(i)}>
+            {plans[i].name}
+          </button>
+        ))}
+      </div>
+      <div className="pplan-grid" ref={row}>
+        {plans.map((p, i) => (
+          <section
+            key={p.name}
+            className={`pplan${p.featured ? ' pplan--featured' : ''}${i === slide ? ' is-current' : ''}`}
+            style={{ '--ordem': order.indexOf(i) } as React.CSSProperties}
+            aria-label={`Plano ${p.name}`}
+          >
+            <div className="pplan-top">
+              <h3 className="mono pplan-name">{p.name}</h3>
+              {p.badge && <span className="pplan-badge">{p.badge}</span>}
+            </div>
+            <p className="pplan-price">
+              <strong>{p.price}</strong>
+              <span>{p.period}</span>
+            </p>
+            {p.yearly && <p className="pplan-yearly">{p.yearly}</p>}
+            <p className="pplan-text">{p.text}</p>
+            <ul>
+              {p.items.map((it) => (
+                <li key={it}>
+                  <CheckIcon size={16} />
+                  {it}
+                </li>
+              ))}
+            </ul>
+            <LinkButton
+              href={whatsappLink(`Olá! Quero contratar o plano ${p.name} do ${product.name}.`)}
+              variant={p.featured ? 'light' : 'outline'}
+            >
+              Quero este plano
+            </LinkButton>
+          </section>
+        ))}
+      </div>
+      {product.plansNote && <p className="pplan-note reveal">{product.plansNote}</p>}
+    </div>
+  );
+}
+
+/** Fechamento de quem não publica preço: testar agora ou pedir uma proposta. */
+function Offer({ product, offer }: { product: Product; offer: NonNullable<Product['offer']> }) {
+  return (
+    <div className="offer reveal" data-tone="dark">
+      <h2>{offer.title}</h2>
+      <p className="offer-text">{offer.text}</p>
+      <div className="offer-actions">
+        {product.demoUrl && (
+          <LinkButton href={product.demoUrl} icon={<ArrowIcon />} size="lg" variant="light">
+            Testar a demonstração
+          </LinkButton>
+        )}
+        <LinkButton href={whatsappLink(offer.message)} icon={<WhatsAppIcon size={18} />} size="lg" variant="glass">
+          Pedir uma proposta
+        </LinkButton>
+      </div>
+      <p className="offer-note">{offer.note}</p>
+    </div>
+  );
+}
+
+/** Perguntas do produto: um <details> por pergunta (abre sem JavaScript). */
+function ProductFaq({ items }: { items: { q: string; a: string }[] }) {
+  return (
+    <div className="product-faq">
+      <h2 className="two-tone display-sm reveal">
+        <span className="tt-strong">Perguntas</span> <span className="tt-soft">antes de contratar.</span>
+      </h2>
+      <div className="pfaq reveal">
+        {items.map((it, i) => (
+          <details key={it.q} className="pfaq-item" open={i === 0}>
+            <summary>
+              <span className="mono pfaq-num">{String(i + 1).padStart(2, '0')}</span>
+              <span className="pfaq-q">{it.q}</span>
+            </summary>
+            <p>{it.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Seção completa do produto, depois do bloco "desafio e solução". */
 export function ProductShowcase({ product }: { product: Product }) {
+  const copy = { ...COPY_PADRAO, ...product.copy };
   return (
     <section id="tour" className="product" aria-labelledby="product-title">
       <div className="container">
@@ -301,44 +463,28 @@ export function ProductShowcase({ product }: { product: Product }) {
           <h2 id="product-title" className="two-tone display-md reveal">
             <span className="tt-strong">{product.name}</span> <span className="tt-soft">no dia a dia.</span>
           </h2>
-          <p className="product-lead reveal">{product.tagline}</p>
-          <dl className="product-numbers">
-            {product.numbers.map((n, i) => (
-              <div key={n.label} className="reveal" style={{ transitionDelay: `${i * 70}ms` }}>
-                <dt>{n.value}</dt>
-                <dd>{n.label}</dd>
-              </div>
-            ))}
-          </dl>
+          {!product.sales && <p className="product-lead reveal">{product.tagline}</p>}
+          {!product.sales && (
+            <dl className="product-numbers">
+              {product.numbers.map((n, i) => (
+                <div key={n.label} className="reveal" style={{ transitionDelay: `${i * 70}ms` }}>
+                  <dt>{n.value}</dt>
+                  <dd>{n.label}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </header>
 
         <Tour product={product} />
 
         <div className="product-split">
-          <div className="product-split-copy">
-            <p className="mono product-kicker reveal">Claro e escuro</p>
-            <h2 className="two-tone display-sm reveal">
-              <span className="tt-strong">Para o escritório</span> <span className="tt-soft">e para o fim do dia.</span>
-            </h2>
-            <p className="reveal">
-              O tema segue o do sistema ou a escolha de cada pessoa. Arraste a linha para comparar as duas versões do
-              mesmo dashboard.
-            </p>
-          </div>
+          <SplitText copy={copy.themes} />
           <Themes product={product} />
         </div>
 
         <div className="product-split product-split--phones">
-          <div className="product-split-copy">
-            <p className="mono product-kicker reveal">No celular</p>
-            <h2 className="two-tone display-sm reveal">
-              <span className="tt-strong">Instala como app.</span> <span className="tt-soft">Abre na visita ao cliente.</span>
-            </h2>
-            <p className="reveal">
-              O Kairos CRM instala no celular como um app, com ícone na tela inicial. Na visita, o vendedor vê o
-              histórico do cliente, registra o contato e confere a meta sem abrir o computador, no tema claro ou escuro.
-            </p>
-          </div>
+          <SplitText copy={copy.phones} />
           <Phones product={product} />
         </div>
 
@@ -361,28 +507,33 @@ export function ProductShowcase({ product }: { product: Product }) {
               </section>
             ))}
           </div>
+        </div>
+
+        {product.plans && <Plans product={product} />}
+        {product.faq && <ProductFaq items={product.faq} />}
+
+        {product.offer ? (
+          <Offer product={product} offer={product.offer} />
+        ) : (
           <div className="d-cta product-cta reveal">
-            <p>
-              Teste o {product.name} agora, sem cadastro: são 10 minutos com dados fictícios. Ou marque uma conversa e
-              mostramos o sistema com a realidade da sua empresa.
-            </p>
+            <p>{copy.cta}</p>
             <div className="d-cta-actions">
-              <LinkButton href={product.demoUrl} icon={<ArrowIcon />} variant="light">
-                Testar a demonstração
-              </LinkButton>
+              {product.demoUrl && (
+                <LinkButton href={product.demoUrl} icon={<ArrowIcon />} variant="light">
+                  Testar a demonstração
+                </LinkButton>
+              )}
               <LinkButton
                 href={whatsappLink(`Olá! Quero conhecer o ${product.name}.`)}
                 icon={<WhatsAppIcon size={18} />}
-                variant="glass"
+                variant={product.demoUrl ? 'glass' : 'light'}
               >
                 Agendar uma conversa
               </LinkButton>
             </div>
           </div>
-          <p className="product-note">
-            Prints do sistema em modo de demonstração: nomes de empresas prospectadas e telefones são fictícios.
-          </p>
-        </div>
+        )}
+        <p className="product-note">{copy.note}</p>
       </div>
     </section>
   );
