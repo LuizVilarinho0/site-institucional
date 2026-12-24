@@ -16,10 +16,11 @@ export const company = {
   city: 'Ribeirão Preto · SP',
   coverage: 'Atendimento remoto para todo o Brasil',
   email: 'luizvilarinho948@gmail.com',
-  // Preencha quando o CNPJ estiver ativo. Vazio = não aparece no rodapé.
-  cnpj: '',
-  // Usados na Política de Privacidade e nos termos (src/data/legal.ts). Só aparecem com nome, CNPJ e endereço preenchidos.
-  legalName: '',
+  // Aparece no rodapé, na Política de Privacidade e nos termos.
+  cnpj: '63.528.676/0001-72',
+  // Nome empresarial, como está no CNPJ. Usado na Política de Privacidade e nos termos (src/data/legal.ts).
+  legalName: '63.528.676 Luiz Fernando Carvalho Vilarinho da Silva',
+  // Endereço completo. Vazio = os textos mostram só a cidade.
   address: '',
   social: {
     linkedin: 'https://www.linkedin.com/in/luiz-vilarinho-b0b5272b6/',

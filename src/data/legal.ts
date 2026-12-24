@@ -20,11 +20,8 @@ export type LegalDoc = {
   sections: LegalSection[];
 };
 
-// Com nome, documento e endereço preenchidos em content.ts, os três textos passam a mostrar a identificação completa.
-const quemSomos =
-  company.legalName && company.cnpj && company.address
-    ? `Kairos, nome usado por ${company.legalName}, CNPJ ${company.cnpj}, com endereço em ${company.address}`
-    : `Kairos, de ${company.founder}, em ${company.city.replace(' · ', ' (')})`;
+const local = company.address || company.city.replace(' · ', ' (') + ')';
+const quemSomos = `Kairos, nome usado por ${company.legalName}, CNPJ ${company.cnpj}, em ${local}`;
 const contato = `E-mail: [${company.email}](mailto:${company.email}). WhatsApp: ${WHATSAPP_DISPLAY}.`;
 const UPDATED = '24 de dezembro de 2026';
 

@@ -3074,6 +3074,12 @@ button {
   border-top: 1px solid var(--line);
   color: var(--soft);
 }
+.footer-cnpj {
+  display: inline-block;
+  margin-left: 10px;
+  white-space: nowrap;
+  font-variant-numeric: normal;
+}
 .footer-nav {
   display: flex;
   flex-wrap: wrap;

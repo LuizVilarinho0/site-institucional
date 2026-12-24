@@ -112,8 +112,8 @@ export function Footer() {
       <div className="container">
         <div className="footer-row">
           <p className="mono">
-            © {year} {company.name}
-            {company.cnpj && ` · CNPJ ${company.cnpj}`}
+            © {year} {company.name}{' '}
+            {company.cnpj && <span className="footer-cnpj">CNPJ {company.cnpj}</span>}
           </p>
           <nav className="footer-nav" aria-label="Rodapé">
             {nav.map((n) => (
