@@ -7,46 +7,6 @@ import { LinkButton } from './ui';
 
 const reduced = '(prefers-reduced-motion: no-preference)';
 
-/** Mídia do topo da página do produto: MacBook que abre com o dashboard e o iPhone na frente. */
-export function ProductStage({ product }: { product: Product }) {
-  const root = useRef<HTMLDivElement>(null);
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(reduced, () => {
-        gsap
-          .timeline({ defaults: { ease: 'expo.out' }, delay: 0.5 })
-          .from('.pstage-win', { yPercent: 18, autoAlpha: 0, duration: 1.1 })
-          .add(openLid('.pstage .mac'), 0.1)
-          .from('.pstage-phone', { yPercent: 30, autoAlpha: 0, duration: 1.4 }, 1);
-      });
-      mm.add(SCROLL_MOTION, () => {
-        gsap
-          .timeline({
-            scrollTrigger: { trigger: root.current, start: 'top 60%', end: 'bottom top', scrub: true },
-          })
-          .to('.pstage-win', { yPercent: -4, ease: 'none' }, 0)
-          .to('.pstage-phone', { yPercent: -16, ease: 'none' }, 0);
-      });
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
-
-  return (
-    <div className="pstage" ref={root}>
-      <div className="pstage-win">
-        <MacBook title={product.name}>
-          <ShotImg shot={product.themes.dark} eager />
-        </MacBook>
-      </div>
-      <div className="pstage-phone">
-        <Phone shot={product.phones[0]} eager />
-      </div>
-    </div>
-  );
-}
-
 /** Tour pelas telas: o texto rola à esquerda e a janela fixa troca de tela à direita. */
 function Tour({ product }: { product: Product }) {
   const root = useRef<HTMLDivElement>(null);
@@ -431,7 +391,7 @@ function Offer({ product, offer }: { product: Product; offer: NonNullable<Produc
 }
 
 /** Perguntas do produto: um <details> por pergunta (abre sem JavaScript). */
-function ProductFaq({ items }: { items: { q: string; a: string }[] }) {
+export function ProductFaq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="product-faq">
       <h2 className="two-tone display-sm reveal">
