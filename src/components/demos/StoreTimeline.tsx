@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
+import { asset } from '../../data/content';
 import { Slider } from './Slider';
 
 const MARCOS = [
@@ -10,8 +11,9 @@ const MARCOS = [
   { d: 88, t: 'Full liberado', x: 'O estoque vai para o galpão do Mercado Livre.' },
 ];
 const CAIXAS = 24;
+const GALPAO = `url(${asset('/img/pessoas/prateleira.webp')})`;
 
-/** Arraste os 90 dias: a prateleira enche, a reputação sobe e o Full é liberado. */
+/** Arraste os 90 dias: o estoque se completa, a reputação sobe e o Full é liberado. */
 export function StoreTimeline() {
   const [dia, setDia] = useState(1);
   const atual = [...MARCOS].reverse().find((m) => m.d <= dia)!;
@@ -38,11 +40,13 @@ export function StoreTimeline() {
             </span>
           </p>
         </div>
-        <div className="shelf" aria-hidden="true">
+        <div className="shelf" aria-hidden="true" style={{ '--foto': GALPAO } as CSSProperties}>
           {Array.from({ length: CAIXAS }, (_, i) => (
-            <span key={i}>
-              <i className={i < cheias ? 'is-on' : undefined} />
-            </span>
+            <i
+              key={i}
+              className={i < cheias ? 'is-on' : undefined}
+              style={{ backgroundPosition: `${(i % 6) * 20}% ${100 - Math.floor(i / 6) * (100 / 3)}%`, order: (3 - Math.floor(i / 6)) * 6 + (i % 6) }}
+            />
           ))}
         </div>
       </div>

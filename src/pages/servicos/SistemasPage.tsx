@@ -2,7 +2,7 @@ import { NightShift } from '../../components/demos/NightShift';
 import { SheetToSystem } from '../../components/demos/SheetToSystem';
 import { ArrowIcon } from '../../components/Icons';
 import { caseUrl } from '../../components/Results';
-import { SalesPage } from '../../components/SalesPage';
+import { foto, fotoTopo, SalesPage } from '../../components/SalesPage';
 import { serviceData } from './shared';
 
 const PRODUTOS = [
@@ -19,16 +19,17 @@ export function SistemasPage() {
       brand={service.title}
       headline={['Você cresceu.', 'A planilha, não.']}
       lead="Criamos o sistema que a sua equipe usa todo dia: clientes, vendas, orçamentos e relatórios no mesmo lugar, do jeito que você já trabalha."
+      photo={fotoTopo('anota-tudo', 'Mulher pensativa diante do notebook, anotando à mão em um caderno')}
       second={{ label: 'Ver planos', href: '/#planos' }}
       demo={<SheetToSystem />}
       demoNote="Empresas e valores de exemplo."
       steps={{
         title: 'Seu sistema entra em uso por partes.',
         items: [
-          ['Levantamento', 'Conversamos com quem faz o trabalho e entendemos como ele é hoje.'],
-          ['Protótipo', 'Você navega pelas telas e aprova antes de tudo ser construído.'],
-          ['Entrega por etapa', 'A equipe começa a usar uma parte enquanto fazemos a próxima.'],
-          ['Suporte', 'Passamos os dados antigos, treinamos a equipe e seguimos melhorando.'],
+          ['Levantamento', 'Conversamos com quem faz o trabalho e entendemos como ele é hoje.', foto('equipe-ouve', 'Equipe atenta em uma reunião')],
+          ['Protótipo', 'Você navega pelas telas e aprova antes de tudo ser construído.', foto('quadro', 'Homem explica um plano em um quadro com papéis coloridos')],
+          ['Entrega por etapa', 'A equipe começa a usar uma parte enquanto fazemos a próxima.', foto('mostra-tela', 'Mão aponta para a tela de um notebook')],
+          ['Suporte', 'Passamos os dados antigos, treinamos a equipe e seguimos melhorando.', foto('suporte', 'Atendente sorri, com fone de ouvido')],
         ],
       }}
       faq={[
@@ -41,6 +42,7 @@ export function SistemasPage() {
         title: 'Qual planilha você quer aposentar?',
         text: 'Mostre como o trabalho é feito hoje. Nós dizemos o que um sistema resolve, em quantas etapas e por quanto.',
         note: 'A primeira conversa é gratuita.',
+        photo: foto('equipe-feliz', 'Mulher sorri à mesa de trabalho', '30%'),
       }}
     >
       <NightShift />

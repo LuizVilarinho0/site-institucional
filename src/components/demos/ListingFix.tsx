@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Bottle } from './Bottle';
+import { asset } from '../../data/content';
 import { KairosDrop } from '../Brand';
 import { Button } from '../ui';
 
@@ -8,7 +8,7 @@ const ITENS: Item[] = ['foto', 'titulo', 'preco', 'entrega', 'pergunta'];
 
 /** O que a Kairos faz em cada ponto; aparece no lugar do erro depois do toque. */
 const NOTA: Record<Item, string> = {
-  foto: 'Foto clara, com o produto inteiro e as medidas.',
+  foto: 'Foto clara, com o produto inteiro e bem iluminado.',
   titulo: 'Título com as palavras que o cliente digita na busca.',
   preco: 'Preço calculado para sobrar dinheiro em cada venda.',
   entrega: 'Estoque no Full, com reposição planejada.',
@@ -71,13 +71,12 @@ export function ListingFix() {
             nome: 'a foto',
             antes: (
               <span className="ad-photo ad-photo--bad">
-                <Bottle />
+                <img src={asset('/img/pessoas/mochila-lado.webp')} alt="Mochila em foto escura e torta" width={700} height={700} loading="lazy" />
               </span>
             ),
             depois: (
               <span className="ad-photo">
-                <Bottle />
-                <span className="ad-size">27 cm</span>
+                <img src={asset('/img/pessoas/mochila.webp')} alt="Mochila preta de frente, em foto clara" width={900} height={900} />
               </span>
             ),
           })}
@@ -85,8 +84,8 @@ export function ListingFix() {
             {Ponto({
               item: 'titulo',
               nome: 'o título',
-              antes: <span className="ad-title">GARRAFA INOX PROMOÇÃO!!! ENVIO JÁ</span>,
-              depois: <span className="ad-title">Garrafa térmica inox 1 litro, mantém quente por 12 horas</span>,
+              antes: <span className="ad-title">MOCHILA PRETA PROMOÇÃO!!! ENVIO JÁ</span>,
+              depois: <span className="ad-title">Mochila preta para notebook de 15 polegadas, com bolso frontal</span>,
             })}
             {Ponto({
               item: 'preco',
@@ -113,12 +112,12 @@ export function ListingFix() {
               nome: 'a pergunta',
               antes: (
                 <span className="ad-line">
-                  “Cabe no suporte da bicicleta?” <em className="is-bad">Sem resposta há 3 dias</em>
+                  “Cabe notebook grande?” <em className="is-bad">Sem resposta há 3 dias</em>
                 </span>
               ),
               depois: (
                 <span className="ad-line">
-                  “Cabe no suporte da bicicleta?” <em className="is-good">Cabe, sim! Ela tem 8 cm de largura.</em>
+                  “Cabe notebook grande?” <em className="is-good">Cabe, sim! Até 15 polegadas.</em>
                 </span>
               ),
             })}
