@@ -596,8 +596,9 @@ button {
 .nav > * {
   pointer-events: auto;
 }
+/* 100% do menu, mais o espaço do topo, a sobra do fundo e a sombra dos botões. */
 .nav.is-hidden {
-  transform: translateY(-150%);
+  transform: translateY(calc(-100% - 72px));
 }
 /* Quem navega pelo teclado precisa ver onde está. */
 .nav.is-hidden:has(:focus-visible) {
@@ -3105,6 +3106,227 @@ button {
 .footer-mark {
   overflow: hidden;
   padding-top: 24px;
+}
+
+/* Privacidade e termos: segunda linha do rodapé */
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 28px;
+  padding-bottom: 20px;
+  color: var(--soft);
+  font-size: 13.5px;
+}
+.footer-legal a {
+  padding: 8px 0;
+}
+.footer-legal a:hover {
+  color: var(--g100);
+}
+.form-note a,
+.pplan-terms a {
+  color: var(--g100);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pplan-terms {
+  margin-top: 12px;
+}
+
+/* =========================================================
+   Política de Privacidade e termos de uso
+   ========================================================= */
+.legal {
+  padding-top: clamp(112px, 12vw, 168px);
+  padding-bottom: clamp(64px, 8vw, 120px);
+}
+.legal-head h1 {
+  max-width: 16ch;
+  font-size: clamp(38px, 5.4vw, 80px);
+  font-weight: 700;
+  letter-spacing: -0.042em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.legal-date {
+  margin-top: 20px;
+  color: var(--soft);
+}
+.legal mark {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #f3d48f;
+  color: var(--ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.legal-draft {
+  max-width: 74ch;
+  margin-top: 28px;
+  padding: 16px 20px;
+  border: 1px solid var(--gold-deep);
+  border-radius: 14px;
+  line-height: 1.5;
+}
+.legal-summary {
+  margin-top: clamp(28px, 4vw, 48px);
+  padding: clamp(28px, 4vw, 56px);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--white);
+}
+.legal-summary h2 {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.legal-summary ul {
+  display: grid;
+  gap: 14px;
+  max-width: 68ch;
+  margin: 22px 0 26px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.45;
+}
+.legal-summary li,
+.legal-text li {
+  position: relative;
+  padding-left: 22px;
+}
+.legal-summary li::before,
+.legal-text li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.58em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.legal-summary p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+}
+.legal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 104px);
+  margin-top: clamp(40px, 6vw, 80px);
+}
+.legal-index ul {
+  position: sticky;
+  top: 104px;
+  display: grid;
+  gap: 2px;
+}
+.legal-index a {
+  display: block;
+  padding: 7px 0;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.legal-index a:hover {
+  color: var(--ink);
+}
+.legal-text {
+  max-width: 70ch;
+  font-size: 17px;
+  line-height: 1.62;
+}
+.legal-text section + section {
+  margin-top: 48px;
+}
+.legal-text h2 {
+  font-size: clamp(23px, 2vw, 29px);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+}
+.legal-text p,
+.legal-text ul {
+  margin-top: 14px;
+}
+.legal-text ul {
+  display: grid;
+  gap: 10px;
+}
+.legal-text a {
+  color: var(--gold-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.legal-text .legal-others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-2);
+}
+@media (max-width: 960px) {
+  .legal-body {
+    grid-template-columns: 1fr;
+  }
+  .legal-index {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .legal-index ul {
+    position: static;
+  }
+  .legal-index a {
+    padding: 10px 0;
+  }
+}
+
+/* Impressão ou PDF: só o texto */
+@media print {
+  html:has(.legal),
+  body:has(.legal) {
+    background: #fff;
+  }
+  body:has(.legal) :is(.nav, .menu, .footer, .wa-float, .skip-link, .legal-index, .legal-others) {
+    display: none !important;
+  }
+  .legal {
+    padding: 0;
+  }
+  .legal-head h1 {
+    font-size: 34px;
+  }
+  .legal-body {
+    display: block;
+    margin-top: 28px;
+  }
+  .legal-text {
+    max-width: none;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .legal-text h2 {
+    font-size: 18px;
+    break-after: avoid;
+  }
+  .legal-text section + section {
+    margin-top: 24px;
+  }
+  .legal-text li {
+    break-inside: avoid;
+  }
+  .legal-summary {
+    padding: 22px 26px;
+    break-inside: avoid;
+  }
+  .legal-summary ul {
+    font-size: 14px;
+  }
+  .legal-draft {
+    font-size: 13px;
+  }
 }
 
 /* WhatsApp flutuante */

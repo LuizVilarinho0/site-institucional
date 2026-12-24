@@ -7,7 +7,9 @@ import { useScrollFx } from './hooks/useScrollFx';
 import { useSheetReveal } from './hooks/useSheetReveal';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { CasePage } from './pages/CasePage';
+import { legalDocs } from './data/legal';
 import { Home } from './pages/Home';
+import { LegalPage } from './pages/LegalPage';
 import { NotFound } from './pages/NotFound';
 import { ServicePage } from './pages/ServicePage';
 
@@ -38,6 +40,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/servicos/:slug" element={<ServicePage />} />
           <Route path="/trabalhos/:slug" element={<CasePage />} />
+          {legalDocs.map((d) => (
+            <Route key={d.slug} path={d.path} element={<LegalPage key={d.slug} doc={d} />} />
+          ))}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
