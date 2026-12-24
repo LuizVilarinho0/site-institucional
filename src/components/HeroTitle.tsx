@@ -26,5 +26,6 @@ export function heroEntrance() {
     .timeline({ defaults: { ease: 'expo.out' } })
     .from('.shero-word > span', { yPercent: 115, duration: 1.2, stagger: 0.05 }, 0.05)
     .from('.shero-brand, .shero-lead, .shero-actions, .shero-price', { y: 20, autoAlpha: 0, duration: 0.9, stagger: 0.07 }, 0.4)
-    .from('.shero-demo', { y: 90, autoAlpha: 0, duration: 1.1 }, 0.55);
+    .from('.shero-demo', { y: 90, autoAlpha: 0, duration: 1.1 }, 0.55)
+    .from(gsap.utils.toArray('.shero-photo img'), { scale: 1.08, duration: 2.4, ease: 'power3.out' }, 0);
 }

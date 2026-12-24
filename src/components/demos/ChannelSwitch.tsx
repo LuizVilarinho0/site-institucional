@@ -1,11 +1,12 @@
 import { useState } from 'react';
+import { asset } from '../../data/content';
 import { useAnimatedNumber } from '../../hooks/useAnimatedNumber';
 
 const CANAIS = [
-  { nome: 'Shopee', feito: 'Catálogo refeito' },
-  { nome: 'Amazon', feito: 'Preço próprio do canal' },
-  { nome: 'Magalu', feito: 'Pedidos no mesmo sistema' },
-  { nome: 'B2W', feito: 'Estoque e nota ligados' },
+  { nome: 'Shopee', feito: 'Catálogo refeito', logo: 'shopee' },
+  { nome: 'Amazon', feito: 'Preço próprio do canal', logo: 'amazon' },
+  { nome: 'Magalu', feito: 'Pedidos no mesmo sistema', logo: 'magalu' },
+  { nome: 'B2W', feito: 'Estoque e nota ligados', logo: 'americanas' },
 ];
 
 /** Ligue os quatro canais parados e veja o resultado do primeiro ano. */
@@ -19,11 +20,10 @@ export function ChannelSwitch() {
       <div className="chans-grid">
         {CANAIS.map((c, i) => (
           <label key={c.nome} className={`shop ${on[i] ? 'is-open' : ''}`}>
-            <span className="shop-awning" aria-hidden="true" />
-            <b>{c.nome}</b>
-            <span className="shop-door" aria-hidden="true">
-              <i />
+            <span className="shop-logo">
+              <img src={asset(`/img/marcas/canais/${c.logo}.svg`)} alt="" width={200} height={80} />
             </span>
+            <b>{c.nome}</b>
             <span className="shop-state">{on[i] ? c.feito : 'Parado'}</span>
             <input type="checkbox" role="switch" checked={on[i]} onChange={() => setOn((l) => l.map((x, n) => (n === i ? !x : x)))} />
           </label>

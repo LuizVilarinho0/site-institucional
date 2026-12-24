@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import { useAnimatedNumber } from '../../hooks/useAnimatedNumber';
-import { Bottle } from './Bottle';
+import { asset } from '../../data/content';
 
 /** Fim da régua, em reais. A faixa e o controle usam a mesma escala: o botão anda na ponta do preço. */
 const MAX = 180;
@@ -40,9 +40,9 @@ export function PriceStrip() {
     <div data-tone="light" className={`strip ${perde ? 'is-loss' : ''}`}>
       <div className="strip-top">
         <div className="strip-product">
-          <Bottle />
+          <img src={asset('/img/pessoas/mochila.webp')} alt="" width={900} height={900} />
           <p>
-            <b>Garrafa térmica inox, 1 litro</b>
+            <b>Mochila para notebook</b>
             <span>Produto de exemplo</span>
           </p>
         </div>
