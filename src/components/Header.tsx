@@ -31,13 +31,17 @@ function isLightBehind(x: number, y: number): boolean {
 export function Header() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [solid, setSolid] = useState(false);
   const [light, setLight] = useState(false);
   const { pathname } = useLocation();
 
   // Esconde o menu ao rolar para baixo e mostra ao rolar para cima.
-  // O vidro troca de tom conforme o fundo que passa por trás (claro ou escuro).
+  // A rolagem suave anda de pouco em pouco: soma o caminho desde a última virada, em vez de olhar um passo só.
+  // O fundo troca de tom conforme o fundo que passa por trás (claro ou escuro).
   useEffect(() => {
     let last = window.scrollY;
+    let turn = last; // onde a rolagem mudou de sentido pela última vez
+    let down = true;
     let frame = 0;
     let lastCheck = 0;
     let trailing = 0;
@@ -48,16 +52,26 @@ export function Header() {
       setLight(isLightBehind(window.innerWidth / 2, 40));
     };
     const onScroll = () => {
-      const y = window.scrollY;
-      setHidden(y > 240 && y > last + 4);
-      if (y < last - 4 || y < 240) setHidden(false);
+      // Sem os limites, o "elástico" do iPhone no fim da página contaria como subida.
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.max(0, Math.min(window.scrollY, max));
+      if (y !== last && y > last !== down) {
+        down = y > last;
+        turn = last;
+      }
       last = y;
+      setSolid(y > 24);
+      if (y < 80) setHidden(false);
+      else if (down && y - turn > 10) setHidden(true);
+      else if (!down && turn - y > 10) setHidden(false);
       // O tom do fundo muda devagar: conferir a cada 120 ms basta e poupa o celular.
       if (!frame && performance.now() - lastCheck > 120) frame = requestAnimationFrame(check);
       // E uma última conferida quando a rolagem para.
       window.clearTimeout(trailing);
       trailing = window.setTimeout(check, 160);
     };
+    setHidden(false);
+    setSolid(last > 24);
     check();
     // As animações de entrada mexem no que fica atrás do menu: confere de novo enquanto a página assenta.
     const timers = [120, 400, 900, 1600, 2600].map((ms) => window.setTimeout(check, ms));
@@ -83,7 +97,7 @@ export function Header() {
 
   return (
     <>
-      <header className={`nav ${hidden && !open ? 'is-hidden' : ''} ${light || open ? 'is-light' : ''}`}>
+      <header className={`nav ${hidden && !open ? 'is-hidden' : ''} ${solid && !open ? 'is-solid' : ''} ${light || open ? 'is-light' : ''}`}>
         <a href="/" className="nav-logo" aria-label={`${company.name}, início`}>
           <Logo />
         </a>
