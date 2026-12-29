@@ -1,3 +1,4 @@
+import { posts } from '../data/blog';
 import { cases, company, services } from '../data/content';
 import { isDraft, legalDocs, type LegalDoc } from '../data/legal';
 
@@ -25,7 +26,7 @@ export type PageMeta = {
 export const BRAND = `${company.name} | Gestão de marketplaces e desenvolvimento de software`;
 
 const HOME_DESCRIPTION =
-  'Gestão de Mercado Livre, Shopee, Amazon e Magalu e desenvolvimento de sites, CRMs e automações sob medida. Ribeirão Preto (SP), atendimento em todo o Brasil.';
+  'Marketplaces, tráfego pago, SEO, sites e sistemas para quem quer vender mais com margem. Ribeirão Preto (SP), atendimento em todo o Brasil.';
 
 /** Corta em até `max` caracteres sem partir palavra, para o snippet não sair truncado pelo Google. */
 export function clip(text: string, max = 158): string {
@@ -36,6 +37,37 @@ export function clip(text: string, max = 158): string {
 }
 
 export const homeMeta: PageMeta = { path: '/', title: BRAND, description: HOME_DESCRIPTION };
+
+export const aboutMeta: PageMeta = {
+  path: '/sobre/',
+  title: `Sobre nós | ${company.name}`,
+  description: 'Conheça Luiz Vilarinho e Victor Hugo, os sócios da Kairos: o que cada um faz, a formação, o significado do nome e como trabalhamos.',
+};
+export const servicesMeta: PageMeta = {
+  path: '/servicos/',
+  title: `Serviços: marketplaces, tráfego pago, SEO, sites e sistemas | ${company.name}`,
+  description: 'Gestão de Mercado Livre, Shopee, Amazon e Magalu, tráfego pago, SEO, sites e sistemas sob medida. Veja o que está incluso, os planos e os preços.',
+};
+export const projectsMeta: PageMeta = {
+  path: '/projetos/',
+  title: `Projetos | ${company.name}`,
+  description: 'Kairos CRM, kairos AWH, sites no ar e operações de marketplace e anúncios. Veja as telas e como cada projeto foi feito.',
+};
+export const blogMeta: PageMeta = {
+  path: '/blog/',
+  title: `Blog: marketplaces, anúncios, Google e sistemas | ${company.name}`,
+  description: 'Respostas diretas para quem vende online: como calcular preço, quando usar o Full, quanto investir em anúncio e como aparecer no Google.',
+};
+export const contactMeta: PageMeta = {
+  path: '/contato/',
+  title: `Contato | ${company.name}`,
+  description: 'Fale com a Kairos pelo WhatsApp ou por e-mail. A primeira conversa é gratuita e respondemos em até 1 dia útil.',
+};
+
+export const postMeta = (slug: string): PageMeta | null => {
+  const p = posts.find((x) => x.slug === slug);
+  return p ? { path: `/blog/${p.slug}/`, title: `${p.title} | ${company.name}`, description: clip(p.description) } : null;
+};
 
 export const notFoundMeta = (path: string): PageMeta => ({
   path,
@@ -66,8 +98,14 @@ export function allPages(): PageMeta[] {
   const unique = <T extends { slug: string }>(list: T[]) => list.filter((x, i) => list.findIndex((y) => y.slug === x.slug) === i);
   return [
     homeMeta,
+    aboutMeta,
+    servicesMeta,
     ...services.map((s) => serviceMeta(s.slug)!),
+    projectsMeta,
     ...unique(cases).map((c) => caseMeta(c.slug)!),
+    blogMeta,
+    ...posts.map((p) => postMeta(p.slug)!),
+    contactMeta,
     ...legalDocs.map(legalMeta),
   ];
 }

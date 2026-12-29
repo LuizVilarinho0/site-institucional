@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { company, nav } from '../data/content';
+import { company, nav, services } from '../data/content';
+import { serviceUrl } from '../lib/urls';
 import { Logo } from './Brand';
 import { lenis } from '../hooks/useSmoothScroll';
+import { ChevronIcon } from './Icons';
 import { SplitText } from './ui';
 
 /** Diz se o que está atrás do ponto (x, y) é claro, olhando o primeiro fundo não transparente. */
@@ -28,8 +30,49 @@ function isLightBehind(x: number, y: number): boolean {
   return false;
 }
 
+const SERVICES = '/servicos/';
+
+/** Página atual do menu: as de serviço e de projeto acendem o item da lista a que pertencem. */
+const isCurrent = (href: string, pathname: string) => {
+  const path = `${pathname.replace(/\/+$/, '')}/`.replace('/trabalhos/', '/projetos/');
+  return href === '/' ? path === '/' : path.startsWith(href);
+};
+
+/** "Serviços" no computador: abre a lista ao passar o mouse, pela seta ou pelo teclado. */
+function ServicesDrop({ label, current }: { label: string; current: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className={`nav-drop ${open ? 'is-open' : ''}`}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
+      onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
+    >
+      <a href={SERVICES} aria-current={current ? 'page' : undefined} onClick={() => setOpen(false)}>
+        {label}
+      </a>
+      <button type="button" aria-expanded={open} aria-controls="nav-servicos" aria-label="Mostrar os serviços" onClick={() => setOpen((v) => !v)}>
+        <ChevronIcon size={14} />
+      </button>
+      <div id="nav-servicos" className="nav-drop-panel">
+        <ul>
+          {services.map((s) => (
+            <li key={s.slug}>
+              <a href={serviceUrl(s.slug)} onClick={() => setOpen(false)}>
+                {s.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [sub, setSub] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   const [light, setLight] = useState(false);
@@ -102,13 +145,17 @@ export function Header() {
           <Logo />
         </a>
         <nav className="nav-pill glass nav-links" aria-label="Seções do site">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
+          {nav.map((item) =>
+            item.href === SERVICES ? (
+              <ServicesDrop key={item.href} label={item.label} current={isCurrent(item.href, pathname)} />
+            ) : (
+              <a key={item.href} href={item.href} aria-current={isCurrent(item.href, pathname) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ),
+          )}
         </nav>
-        <a className="nav-pill nav-cta" href="#contato">
+        <a className="nav-pill nav-cta" href="/contato/">
           <span className="roll" data-text="Fale conosco">
             <span className="roll-a">Fale conosco</span>
           </span>
@@ -128,11 +175,41 @@ export function Header() {
 
       <div id="menu" className={`menu ${open ? 'is-open' : ''}`} aria-hidden={!open} data-lenis-prevent>
         <nav aria-label="Menu">
-          {[...nav, { href: '#contato', label: 'Contato' }].map((item, i) => (
-            <a key={item.href} href={item.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
-              <span className="menu-num">{String(i + 1).padStart(3, '0')}</span>{' '}
-              <SplitText text={item.label} delay={i * 2} />
-            </a>
+          {nav.map((item, i) => (
+            <div key={item.href} className="menu-item">
+              <a
+                href={item.href}
+                tabIndex={open ? 0 : -1}
+                aria-current={isCurrent(item.href, pathname) ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                <SplitText text={item.label} delay={i * 2} />
+              </a>
+              {item.href === SERVICES && (
+                <>
+                  <button
+                    type="button"
+                    className="menu-more"
+                    tabIndex={open ? 0 : -1}
+                    aria-expanded={sub}
+                    aria-controls="menu-servicos"
+                    aria-label={sub ? 'Esconder os serviços' : 'Mostrar os serviços'}
+                    onClick={() => setSub((v) => !v)}
+                  >
+                    <ChevronIcon size={22} />
+                  </button>
+                  <ul id="menu-servicos" className="menu-sub" hidden={!sub}>
+                    {services.map((s) => (
+                      <li key={s.slug}>
+                        <a href={serviceUrl(s.slug)} onClick={() => setOpen(false)}>
+                          {s.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
           ))}
         </nav>
         <div className="menu-foot">

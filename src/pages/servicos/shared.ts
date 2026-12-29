@@ -1,4 +1,4 @@
-import { serviceUrl } from '../../components/Services';
+import { serviceUrl } from '../../lib/urls';
 import { cases, services } from '../../data/content';
 
 /** Dados comuns de uma página de serviço: o serviço, os trabalhos ligados a ele e o próximo. */

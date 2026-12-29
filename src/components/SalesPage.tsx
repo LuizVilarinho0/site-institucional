@@ -3,7 +3,6 @@ import { asset, type Case, whatsappLink } from '../data/content';
 import { gsap, onEnter, useGSAP } from '../lib/gsap';
 import { NextLink, RelatedCases } from '../pages/detail';
 import { KairosDrop } from './Brand';
-import { Contact } from './Contact';
 import { heroEntrance, HeroTitle } from './HeroTitle';
 import { ArrowIcon, WhatsAppIcon } from './Icons';
 import { ProductFaq } from './ProductShowcase';
@@ -25,8 +24,8 @@ export type SalesPageProps = {
   second: { label: string; href: string };
   /** Foto de fundo do topo: o texto passa para a esquerda e a demonstração fica por cima dela. */
   photo?: Photo;
-  /** Demonstração do topo, em que o visitante mexe. */
-  demo: ReactNode;
+  /** No pé do topo: uma demonstração em que o visitante mexe, ou a ficha do trabalho. */
+  demo?: ReactNode;
   demoNote?: string;
   /** Seções próprias da página, logo depois do topo. */
   children?: ReactNode;
@@ -87,10 +86,12 @@ export function SalesPage(p: SalesPageProps) {
             </LinkButton>
           </div>
         </div>
-        <div className="container shero-demo">
-          {p.demo}
-          {p.demoNote && <p className="shero-price">{p.demoNote}</p>}
-        </div>
+        {p.demo && (
+          <div className="container shero-demo">
+            {p.demo}
+            {p.demoNote && <p className="shero-price">{p.demoNote}</p>}
+          </div>
+        )}
       </header>
 
       {p.children}
@@ -135,27 +136,6 @@ export function SalesPage(p: SalesPageProps) {
 
       <RelatedCases title={p.related.title} items={p.related.items} />
       <NextLink {...p.next} />
-      <Contact />
     </article>
-  );
-}
-
-/** O problema e o que fizemos, em dois blocos grandes. */
-export function TwoSides({ before, after }: { before: string; after: string }) {
-  return (
-    <section className="proof" aria-label="O problema e a solução">
-      <div className="container">
-        <div className="proof-grid">
-          <div className="proof-card side reveal">
-            <h2>O problema</h2>
-            <p>{before}</p>
-          </div>
-          <div className="proof-card side reveal">
-            <h2>O que fizemos</h2>
-            <p>{after}</p>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }

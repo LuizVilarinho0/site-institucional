@@ -12,7 +12,7 @@ export function NotFound() {
       <h1 className="two-tone display-lg">
         <span className="tt-strong">Página não</span> <span className="tt-soft">encontrada.</span>
       </h1>
-      <p>O endereço pode ter mudado. Veja os serviços e os trabalhos a partir da página inicial.</p>
+      <p>O endereço pode ter mudado. Use o menu para ir aos serviços, aos projetos ou ao blog.</p>
       <LinkButton href="/" icon={<ArrowIcon />} size="lg">
         Voltar ao início
       </LinkButton>

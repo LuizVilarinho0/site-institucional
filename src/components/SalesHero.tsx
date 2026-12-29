@@ -45,7 +45,7 @@ export function SalesHero({ product, cta }: { product: Product; cta: NonNullable
   );
 
   return (
-    <header ref={root} className={`shero ${s.headline.length > 2 ? 'shero--long' : ''}`} data-tone="dark">
+    <header ref={root} className="shero shero--long" data-tone="dark">
       <div className="container shero-copy">
         <p className="shero-brand">
           <KairosDrop height={20} />

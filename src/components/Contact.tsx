@@ -1,10 +1,9 @@
-import { useEffect, useId, useState, type FormEvent } from 'react';
-import { company, contactForm, messages, nav, whatsappLink } from '../data/content';
-import { legalDocs } from '../data/legal';
-import { Wordmark } from './Brand';
-import { GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from './Icons';
-import { Button, LinkButton, SplitText } from './ui';
+import { useId, useState, type FormEvent } from 'react';
+import { company, contactForm, messages, whatsappLink } from '../data/content';
+import { MailIcon, WhatsAppIcon } from './Icons';
+import { Button, LinkButton, TwoTone } from './ui';
 
+/** Página Contato: o convite de um lado e o formulário do outro. */
 export function Contact() {
   const id = useId();
   const [form, setForm] = useState({
@@ -31,13 +30,10 @@ export function Contact() {
 
   return (
     <section id="contato" className="contact" aria-labelledby="contato-title">
-      <div className="container">
-        <div className="contact-head reveal">
-          <h2 id="contato-title" className="contact-title">
-            <SplitText text="VAMOS" />{' '}
-            <SplitText text="CONVERSAR" delay={5} />
-          </h2>
-          <p className="lead-center">
+      <div className="container contact-grid">
+        <div className="contact-head">
+          <TwoTone as="h1" id="contato-title" lines={['Vamos', 'conversar.']} className="display-lg" />
+          <p>
             Conte como está sua operação ou o seu projeto. A primeira conversa é gratuita e respondemos em até 1 dia útil.
           </p>
           <div className="contact-actions">
@@ -50,8 +46,8 @@ export function Contact() {
           </div>
         </div>
 
-        <form className="contact-form reveal" onSubmit={onSubmit}>
-          <p className="mono contact-form-label">Ou envie os detalhes</p>
+        <form className="contact-form" onSubmit={onSubmit}>
+          <h2 className="contact-form-label">Ou envie os detalhes</h2>
           <div className="form-row">
             <div className="form-field">
               <label htmlFor={`${id}-nome`}>Nome</label>
@@ -102,74 +98,5 @@ export function Contact() {
         </form>
       </div>
     </section>
-  );
-}
-
-export function Footer() {
-  const year = new Date().getFullYear();
-  return (
-    <footer className="footer">
-      <div className="container">
-        <div className="footer-row">
-          <p className="mono">
-            © {year} {company.name}{' '}
-            {company.cnpj && <span className="footer-cnpj">CNPJ {company.cnpj}</span>}
-          </p>
-          <nav className="footer-nav" aria-label="Rodapé">
-            {nav.map((n) => (
-              <a key={n.href} href={n.href} className="mono">
-                {n.label}
-              </a>
-            ))}
-          </nav>
-          <div className="footer-social">
-            <a href={company.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <LinkedInIcon size={16} />
-            </a>
-            <a href={company.social.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <GitHubIcon size={16} />
-            </a>
-            <a href={company.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <InstagramIcon size={16} />
-            </a>
-          </div>
-        </div>
-        <nav className="footer-legal" aria-label="Privacidade e termos">
-          {legalDocs.map((d) => (
-            <a key={d.slug} href={d.path}>
-              {d.label}
-            </a>
-          ))}
-        </nav>
-      </div>
-      <div className="footer-mark" data-progress="view" aria-hidden="true">
-        <Wordmark word="var(--mist)" />
-      </div>
-    </footer>
-  );
-}
-
-/** Botão que aparece depois que o visitante passa da primeira dobra. */
-export function WhatsAppFloat() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.9);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  return (
-    <a
-      className={`wa-float ${visible ? 'is-visible' : ''}`}
-      href={whatsappLink(messages.geral)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Falar no WhatsApp"
-      tabIndex={visible ? 0 : -1}
-    >
-      <WhatsAppIcon size={24} />
-    </a>
   );
 }

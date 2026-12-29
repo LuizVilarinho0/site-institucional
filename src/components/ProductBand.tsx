@@ -3,7 +3,7 @@ import { kairosCrm } from '../data/content';
 import { gsap, onEnter, SCROLL_MOTION, TOUCH_MOTION, useGSAP } from '../lib/gsap';
 import { MacBook, openLid, Phone, ShotImg } from './Devices';
 import { ArrowIcon } from './Icons';
-import { caseUrl } from './Results';
+import { caseUrl } from '../lib/urls';
 import { LinkButton } from './ui';
 
 /** Página inicial: o Kairos CRM em destaque, no MacBook que abre ao rolar. */

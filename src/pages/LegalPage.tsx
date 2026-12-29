@@ -4,7 +4,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { legalMeta } from '../lib/seo';
 
 /** [[trecho a confirmar]] vira destaque; [palavra](/endereco/) vira link. */
-function rich(text: string): ReactNode[] {
+export function rich(text: string): ReactNode[] {
   return text.split(/(\[\[.+?\]\]|\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
     const pending = /^\[\[(.+)\]\]$/.exec(part);
     if (pending) return <mark key={i}>{pending[1]}</mark>;

@@ -1,6 +1,6 @@
 import { CaseCover } from '../components/CaseCover';
 import { ArrowIcon } from '../components/Icons';
-import { caseUrl } from '../components/Results';
+import { caseUrl } from '../lib/urls';
 import { type Case } from '../data/content';
 
 export const unitLabel = {

@@ -1,6 +1,8 @@
 import { BizSwitch } from '../../components/demos/BizSwitch';
 import { SiteRace } from '../../components/demos/SiteRace';
 import { foto, fotoTopo, SalesPage } from '../../components/SalesPage';
+import { SiteShowcase } from '../../components/SiteFrame';
+import { sites } from '../../data/content';
 import { serviceData } from './shared';
 
 /** Serviço "Sites e landing pages": a corrida entre um site pesado e um leve. */
@@ -13,7 +15,7 @@ export function SitesPage() {
       headline={['Site lento', 'perde cliente.']}
       lead="Fazemos sites e páginas de venda sob medida: abrem rápido, saem prontos para o Google e levam o visitante até o seu WhatsApp."
       photo={fotoTopo('espera-site', 'Mulher impaciente, com a mão na cabeça, olhando para o celular')}
-      second={{ label: 'Ver planos', href: '/#planos' }}
+      second={{ label: 'Ver planos', href: '/servicos/#planos' }}
       demo={<SiteRace />}
       demoNote="Simulação: o site pesado leva 6 segundos para abrir e o leve, menos de 1."
       steps={{
@@ -38,6 +40,14 @@ export function SitesPage() {
         photo: foto('cliente-achou', 'Mulher sorri ao olhar para o celular, na mesa de casa'),
       }}
     >
+      <section className="proof" aria-labelledby="feito-title">
+        <div className="container">
+          <h2 id="feito-title" className="story-title reveal">
+            Sites feitos por nós, por inteiro.
+          </h2>
+          <SiteShowcase items={sites} />
+        </div>
+      </section>
       <BizSwitch />
     </SalesPage>
   );
