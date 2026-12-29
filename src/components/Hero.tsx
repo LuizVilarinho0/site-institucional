@@ -97,11 +97,11 @@ export function Hero() {
           <p className="hero-lead">{hero.lead}</p>
 
           <div className="hero-actions">
-            <LinkButton href="#contato" icon={<ArrowIcon />} size="lg" variant="light">
+            <LinkButton href="/contato/" icon={<ArrowIcon />} size="lg" variant="light">
               Agendar diagnóstico
             </LinkButton>
-            <LinkButton href="#cases" variant="glass" size="lg">
-              Ver cases
+            <LinkButton href="/projetos/" variant="glass" size="lg">
+              Ver projetos
             </LinkButton>
           </div>
         </div>

@@ -14,6 +14,7 @@ const IMPOSTO = 0.06;
 const ADS = 0.08;
 
 const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const pct = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 });
 const at = (v: number) => `${(v / MAX) * 100}%`;
 
 /** Para onde vai cada real: arraste o preço e veja o que sobra (ou falta) em cada venda. */
@@ -34,6 +35,10 @@ export function PriceStrip() {
   const sobra = Math.round((preco - custos) * 100) / 100;
   const perde = sobra < 0;
   const animada = useAnimatedNumber(sobra, 260);
+  // As mesmas contas que a página explica embaixo: equilíbrio e teto do anúncio.
+  const fixos = CUSTO + (frete ? FRETE : 0);
+  const equilibrio = Math.ceil((fixos / (1 - COMISSAO - IMPOSTO - (ads ? ADS : 0))) * 100 - 0.5) / 100;
+  const tetoAds = 1 - COMISSAO - IMPOSTO - fixos / preco;
 
   let inicio = 0;
   return (
@@ -47,7 +52,7 @@ export function PriceStrip() {
           </p>
         </div>
         <p className="strip-verdict" aria-live="polite">
-          <span>{perde ? 'Você perde em cada venda' : 'Sobra para você em cada venda'}</span>
+          <span>{perde ? 'Prejuízo em cada venda' : 'Margem em cada venda'}</span>
           <strong>{brl.format(Math.abs(animada))}</strong>
           <span>
             Em {VENDAS} vendas por mês: {perde ? 'menos ' : ''}
@@ -100,6 +105,21 @@ export function PriceStrip() {
           <b>{brl.format(Math.abs(sobra))}</b>
         </li>
       </ul>
+
+      <dl className="strip-metrics">
+        <div>
+          <dt>Margem de contribuição</dt>
+          <dd className={perde ? 'is-bad' : undefined}>{pct.format(sobra / preco).replace('-', '−')}</dd>
+        </div>
+        <div>
+          <dt>Preço de equilíbrio</dt>
+          <dd>{brl.format(equilibrio)}</dd>
+        </div>
+        <div>
+          <dt>Teto do anúncio (ACOS)</dt>
+          <dd className={tetoAds <= 0 ? 'is-bad' : undefined}>{tetoAds > 0 ? pct.format(tetoAds) : 'Não comporta'}</dd>
+        </div>
+      </dl>
 
       <div className="strip-switches">
         <label>

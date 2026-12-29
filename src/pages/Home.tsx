@@ -1,35 +1,24 @@
-import { About } from '../components/About';
-import { Calculator } from '../components/Calculator';
-import { Clients } from '../components/Clients';
-import { Contact } from '../components/Contact';
-import { Engagement } from '../components/Engagement';
-import { Faq } from '../components/Faq';
 import { Hero } from '../components/Hero';
+import { HomePosts, HomeProjects, HomeServices, HomeStory } from '../components/HomeSections';
 import { Intro } from '../components/Intro';
-import { Process } from '../components/Process';
-import { Results } from '../components/Results';
+import { Platforms } from '../components/Platforms';
 import { ProductBand } from '../components/ProductBand';
-import { Services } from '../components/Services';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { homeMeta } from '../lib/seo';
 
-// Ritmo das seções: escuro (fundo) e claro (blocos arredondados) se alternam.
+// Resumo de tudo: cada parte leva à sua página. Escuro (fundo) e claro se alternam.
 export function Home() {
   usePageMeta(homeMeta);
   return (
     <>
       <Hero />
       <Intro />
-      <Clients />
-      <Services />
-      <Results />
+      <HomeServices />
+      <Platforms />
+      <HomeStory />
+      <HomeProjects />
       <ProductBand />
-      <Engagement />
-      <Calculator />
-      <Process />
-      <About />
-      <Faq />
-      <Contact />
+      <HomePosts />
     </>
   );
 }

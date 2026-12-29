@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { cases, company, services, WHATSAPP_DISPLAY } from './src/data/content';
+import { posts } from './src/data/blog';
+import { cases, company, founders, services, sites, WHATSAPP_DISPLAY } from './src/data/content';
 import { absolute, allPages, clip, homeMeta } from './src/lib/seo';
 
 // BASE_PATH: subpasta onde o site fica (ex.: /site-institucional/ no GitHub Pages). Padrão: raiz.
@@ -32,12 +33,14 @@ function seoFiles(siteUrl: string, base: string): Plugin {
     generateBundle() {
       const pages = allPages().filter((p) => !p.noindex);
 
+      // Texto do blog leva a data de publicação; as outras páginas, a do build.
+      const lastmod = (path: string) => posts.find((p) => `/blog/${p.slug}/` === path)?.date ?? today;
       const sitemap = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         ...pages.map(
           (p) =>
-            `  <url><loc>${url(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.path === '/' ? '1.0' : '0.8'}</priority></url>`,
+            `  <url><loc>${url(p.path)}</loc><lastmod>${lastmod(p.path)}</lastmod><priority>${p.path === '/' ? '1.0' : '0.8'}</priority></url>`,
         ),
         '</urlset>',
         '',
@@ -68,20 +71,30 @@ function seoFiles(siteUrl: string, base: string): Plugin {
       ].join('\n');
 
       const uniqueCases = cases.filter((c, i) => cases.findIndex((x) => x.slug === c.slug) === i);
+      const caseLine = (c: (typeof cases)[number]) => `- [${c.title}](${url(`/trabalhos/${c.slug}/`)}): ${clip(c.summary, 220)}`;
       const llms = [
         `# ${company.name}`,
         '',
         `> ${homeMeta.description}`,
         '',
-        `${company.name} é uma empresa de ${company.city.replace(' · ', ' (')}), com duas frentes no mesmo contrato: gestão de operações de e-commerce em marketplaces (Mercado Livre, Shopee, Amazon e Magalu), guiada por margem de contribuição, e desenvolvimento de software sob medida (sites, CRMs e automações). ${company.coverage}.`,
+        `${company.name} é uma empresa de ${company.city.replace(' · ', ' (')}), que cuida de marketplaces (Mercado Livre, Shopee, Amazon e Magalu), tráfego pago e SEO, e desenvolve sites, CRMs e automações sob medida. ${company.coverage}. Fundadores: ${founders.map((f) => f.name).join(' e ')}.`,
         '',
         '## Serviços',
         '',
         ...services.map((s) => `- [${s.title}](${url(`/servicos/${s.slug}/`)}): ${clip(s.text, 220)}`),
         '',
-        '## Trabalhos',
+        '## Projetos da Kairos',
         '',
-        ...uniqueCases.map((c) => `- [${c.title}](${url(`/trabalhos/${c.slug}/`)}): ${clip(c.summary, 220)}`),
+        ...uniqueCases.filter((c) => !c.before).map(caseLine),
+        ...sites.map((s) => `- [Site ${s.name}](${url('/projetos/#sites')}): ${clip(s.text, 220)}`),
+        '',
+        '## Experiência dos fundadores, anterior ou fora da Kairos',
+        '',
+        ...uniqueCases.filter((c) => c.before).map(caseLine),
+        '',
+        '## Blog',
+        '',
+        ...posts.map((p) => `- [${p.title}](${url(`/blog/${p.slug}/`)}): ${clip(p.description, 220)}`),
         '',
         '## Contato',
         '',

@@ -1,4 +1,4 @@
-import { caseUrl } from '../../components/Results';
+import { caseUrl } from '../../lib/urls';
 import { cases, messages } from '../../data/content';
 
 /** Dados comuns de uma página de trabalho: outros trabalhos (primeiro os da mesma área) e o próximo. */

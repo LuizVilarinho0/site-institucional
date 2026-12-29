@@ -1,84 +1,90 @@
-import { about, company } from '../data/content';
+import { useRef } from 'react';
+import { about } from '../data/content';
+import { gsap, onEnter, useGSAP } from '../lib/gsap';
 import { KairosDrop } from './Brand';
-import { MonoBar, TwoTone } from './ui';
+import { Sheet, TwoTone } from './ui';
 
+/**
+ * O nome da empresa numa régua: Chronos são os riscos iguais, um depois do outro; Kairós é o ponto em que a gota cai.
+ * Embaixo, o jeito de trabalhar.
+ */
 export function About() {
+  const root = useRef<HTMLDivElement>(null);
+  const [chronos, kairos] = about.brand;
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // O tempo corre pela régua e a gota cai no instante certo.
+        gsap
+          .timeline({ scrollTrigger: onEnter('.ruler', 'top 72%') })
+          .from('.ruler-chronos', { clipPath: 'inset(0 100% 0 0)', duration: 1.3, ease: 'none' })
+          .from('.ruler-mark', { scaleY: 0, duration: 0.5, ease: 'power3.out' })
+          .from('.ruler-drop', { y: -90, autoAlpha: 0, duration: 0.55, ease: 'power2.in' }, '<-0.1')
+          .from('.ruler-after', { clipPath: 'inset(0 100% 0 0)', duration: 0.9, ease: 'power2.out' });
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
+  const word = (b: typeof chronos) => (
+    <>
+      <h3>{b.word}</h3>
+      <p className="ruler-pt">{b.translation}</p>
+      <p>{b.meaning}</p>
+      <p className="ruler-practice">{b.inPractice}</p>
+    </>
+  );
+
   return (
-    <section id="sobre" className="about" aria-labelledby="sobre-title">
-      <div className="container">
-        <MonoBar left="Sobre" center={company.name} right="E-commerce · Desenvolvimento" />
-
-        <div className="about-statement reveal">
-          <TwoTone id="sobre-title" lines={['A hora certa de agir', 'vem dos dados.']} className="display-lg" />
-        </div>
-
-        <div className="about-grid">
-          {/* Card com o significado do nome (no lugar de foto). */}
-          <aside className="name-card reveal" aria-label="O significado de Kairos">
-            <div className="name-card-top">
-              <KairosDrop height={60} />
-              <span className="mono">καιρός · kairós</span>
+    <>
+      <Sheet id="sobre" labelledBy="sobre-title" className="meaning">
+        <div className="container" ref={root}>
+          <TwoTone id="sobre-title" lines={['Kairós é o momento', 'certo de agir.']} className="display-md" />
+          <div className="ruler">
+            <div className="ruler-word">
+              <span className="ruler-line ruler-chronos" aria-hidden="true" />
+              {word(chronos)}
             </div>
-            <dl className="name-card-words">
-              {about.brand.map((b) => (
-                <div key={b.word} className="name-word">
-                  <dt>
-                    <span className="name-word-en">{b.word}</span>
-                    <span className="mono name-word-pt">{b.translation}</span>
-                  </dt>
-                  <dd>
-                    <p>{b.meaning}</p>
-                    <p className="name-word-practice">{b.inPractice}</p>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
+            <div className="ruler-word ruler-word--now">
+              <span className="ruler-line ruler-after" aria-hidden="true" />
+              <span className="ruler-mark" aria-hidden="true" />
+              <span className="ruler-drop" aria-hidden="true">
+                <KairosDrop height={54} />
+              </span>
+              {word(kairos)}
+            </div>
+          </div>
+        </div>
+      </Sheet>
 
-          <div className="about-text">
-            {about.paragraphs.map((p, i) => (
-              <p key={p} className={`reveal ${i === 0 ? 'about-lead' : ''}`}>
-                {p}
-              </p>
-            ))}
-
-            <dl className="facts reveal">
+      <section className="ways" aria-labelledby="ways-title">
+        <div className="container ways-grid">
+          <div>
+            <h2 id="ways-title" className="two-tone display-md reveal">
+              Como trabalhamos
+            </h2>
+            <dl className="ways-facts reveal">
               {about.facts.map((f) => (
-                <div key={f.term} className="fact">
-                  <dt className="mono">{f.term}</dt>
+                <div key={f.term}>
+                  <dt>{f.term}</dt>
                   <dd>{f.value}</dd>
                 </div>
               ))}
             </dl>
-
-            <div className="principles reveal">
-              <h3 className="mono">Como trabalhamos</h3>
-              <ol>
-                {about.principles.map((p, i) => (
-                  <li key={p.title}>
-                    <span className="mono principle-num">{String(i + 1).padStart(2, '0')}</span>{' '}
-                    <span className="principle-title">{p.title}</span>
-                    <span className="principle-text">{p.text}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="stack reveal">
-              {Object.entries(about.stack).map(([group, items]) => (
-                <div key={group} className="stack-group">
-                  <h3 className="mono">{group}</h3>
-                  <ul className="chips">
-                    {items.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
           </div>
+          <ul className="ways-list">
+            {about.principles.map((p) => (
+              <li key={p.title} className="reveal">
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

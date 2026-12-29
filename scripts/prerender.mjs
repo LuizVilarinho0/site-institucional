@@ -52,5 +52,14 @@ for (const meta of pages) {
   write(path.join(meta.path, 'index.html'), page(meta));
 }
 write('404.html', page(notFoundMeta('/404'), '/404'));
+// Endereços que saíram do site e já estavam publicados: levam para a página que ficou no lugar.
+const moved = { '/trabalhos/site-institucional-industrial/': '/projetos/' };
+for (const [from, to] of Object.entries(moved)) {
+  const url = `${siteUrl}${to}`;
+  write(
+    path.join(from, 'index.html'),
+    `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8" /><title>Kairos</title><link rel="canonical" href="${url}" /><meta http-equiv="refresh" content="0; url=${url}" /></head><body><h1>Esta página mudou</h1><p><a href="${url}">Ver os projetos da Kairos</a></p></body></html>`,
+  );
+}
 fs.rmSync(ssrDir, { recursive: true, force: true });
 console.log(`prerender: ${pages.length} páginas + 404.html`);

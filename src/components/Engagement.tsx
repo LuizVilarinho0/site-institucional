@@ -112,6 +112,10 @@ export function Engagement() {
             ))}
           </div>
           <p className="plans-note">{current.note}</p>
+          <p className="plans-note">
+            <a href="/servicos/trafego-pago/">Tráfego pago</a> e <a href="/servicos/seo/">SEO</a> têm orçamento próprio: contrate sozinhos ou junto
+            de um plano ou de um site novo.
+          </p>
         </div>
       </div>
     </Sheet>

@@ -9,8 +9,7 @@ escuros arredondados que se alternam.
 Fontes (Google Fonts, uso comercial livre): Schibsted Grotesk (títulos, números, texto e rótulos). O logo usa Poppins Medium, já convertida em contornos nos arquivos da marca. Animações do topo com GSAP (ScrollTrigger), sincronizado com a rolagem suave (Lenis).
 
 Efeitos: nome gigante com o card da marca que se abre ao rolar, blocos claros com entalhe,
-letras que entram uma a uma, botões com texto que rola, lista de clientes com prévia que segue o
-cursor, carrossel de cases arrastável com modal de detalhes e parallax. Tudo é desligado
+letras que entram uma a uma, botões com texto que rola e parallax. Tudo é desligado
 automaticamente para quem usa "reduzir movimento" no sistema.
 
 ## Rodar no seu computador
@@ -37,13 +36,15 @@ Os arquivos finais ficam na pasta `dist/`.
 | O que mudar | Arquivo |
 | --- | --- |
 | Nome da empresa, CNPJ, e-mail, redes, WhatsApp | `src/data/content.ts` (bloco `company`) |
-| Textos, clientes, serviços, cases, planos e preços, método, FAQ | `src/data/content.ts` |
+| Textos, serviços, sócios (com `age`, a idade, opcional), projetos, planos, método, FAQ | `src/data/content.ts` |
+| Textos do blog (um novo entra no começo da lista) | `src/data/blog.ts` |
 | Depoimentos (a seção só aparece quando houver pelo menos um) | `testimonials` em `src/data/content.ts` |
 | Cores, fontes, espaçamentos | `src/styles.css` (bloco `:root` no topo) |
 | Efeitos de rolagem | `src/hooks/useScrollFx.ts` e `src/hooks/useSmoothScroll.ts` |
 | Capas ilustrativas dos cases | `src/components/CaseCover.tsx` |
 | Calculadora de margem | `src/components/MarginCalculator.tsx` |
-| Ordem das seções | `src/App.tsx` |
+| Menu | `nav` em `src/data/content.ts` (a lista de serviços sai de `services`) |
+| Ordem das seções de cada página | `src/pages/` |
 | Título da aba, descrição para o Google, dados estruturados | `index.html` |
 
 ## Antes de publicar
@@ -86,7 +87,9 @@ os traçados vêm de `src/components/kairosLogoPaths.ts` (os mesmos dos arquivos
 
 Ficam em `public/img/photos/` e `public/img/cases/`.
 
-- **Prints reais** (marcados com "Print real" no site): site da Nobre Brasil e telas do Kairos CRM.
+- **Prints reais** (marcados com "Print real" no site): telas do Kairos CRM e do kairos AWH.
+- **Sites feitos por nós** (`public/img/cases/`): a página inicial inteira, no computador (1400 px de largura) e no
+  celular (600 px, ou 480 px se a página for muito longa: o WebP aceita até 16.383 px de altura). Para incluir outro, salve as duas imagens e acrescente um item em `sites`, no `content.ts`.
 - **Kairos CRM** (`public/img/crm/`): prints do sistema rodando em modo de demonstração, com a marca Kairos.
   Nomes de empresas prospectadas e telefones foram trocados por fictícios. Cada tela tem a versão grande
   (2000 px) e a `-1000`.
@@ -98,8 +101,8 @@ Para trocar uma imagem, substitua o arquivo mantendo o nome ou ajuste o caminho 
 
 ## Fotos pessoais
 
-O site não usa foto pessoal no momento. As versões tratadas da foto do fundador ficam em
-`fotos/`, fora da pasta `public/`, então não são publicadas.
+As fotos dos sócios ficam em `public/img/equipe/` (800 × 1000, com o fundo trocado por um liso, na cor do site) e aparecem na página inicial e em Sobre nós.
+Troque o arquivo mantendo o nome.
 
 ## Publicar
 
@@ -110,7 +113,7 @@ Funciona em qualquer hospedagem de site estático:
 - **Vercel** ou **Netlify**: importe o repositório. Elas detectam o Vite sozinhas, e a regra de páginas já
   está em `vercel.json` e `public/_redirects`.
 
-O site tem páginas próprias (`/servicos/...` e `/trabalhos/...`). A regra acima faz quem abre um desses
+O site tem páginas próprias. A regra acima faz quem abre um desses
 endereços direto, ou atualiza a página, receber o site em vez de um erro 404.
 
 Depois, aponte o seu domínio nas configurações da hospedagem.
@@ -120,9 +123,14 @@ Depois, aponte o seu domínio nas configurações da hospedagem.
 | Endereço | Conteúdo |
 |---|---|
 | `/` | Página inicial |
+| `/sobre/` | Sócios, significado do nome e princípios |
+| `/servicos/` | Todos os serviços, planos, calculadora e método |
+| `/projetos/` | Sistemas próprios, sites (`sites` no `content.ts`, sem página própria) e a experiência anterior (`before` no case) |
+| `/blog/` e `/blog/<slug>/` | Textos do blog |
+| `/contato/` | WhatsApp, e-mail, formulário e perguntas frequentes |
 | `/servicos/<slug>` | Um serviço (slug em `services`, no `content.ts`) |
 | `/trabalhos/<slug>` | Um trabalho (slug em `cases`, no `content.ts`) |
 | `/trabalhos/kairos-crm` | Kairos CRM: tour pelas telas, claro e escuro, celular e módulos (`product` no case) |
 
-Clicar num serviço ou trabalho abre a prévia; o botão **Saiba mais** leva à página completa. Para criar uma
-página nova, basta adicionar o item em `src/data/content.ts`.
+Um serviço novo precisa do item em `src/data/content.ts` e de uma página em `src/pages/servicos/`, ligada em
+`src/pages/ServicePage.tsx`. Um trabalho novo segue o mesmo caminho, em `src/pages/trabalhos/`.

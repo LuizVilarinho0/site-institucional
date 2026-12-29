@@ -1,6 +1,5 @@
 import { useParams } from 'react-router-dom';
 import { AwhStory } from '../components/AwhStory';
-import { Contact } from '../components/Contact';
 import { CrmStory } from '../components/CrmStory';
 import { ProductShowcase } from '../components/ProductShowcase';
 import { SalesHero } from '../components/SalesHero';
@@ -9,8 +8,6 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { caseMeta, notFoundMeta } from '../lib/seo';
 import { NextLink, RelatedCases } from './detail';
 import { NotFound } from './NotFound';
-import { EmbarquePage } from './trabalhos/EmbarquePage';
-import { IndustriaPage } from './trabalhos/IndustriaPage';
 import { LojaPage } from './trabalhos/LojaPage';
 import { MidiaPage } from './trabalhos/MidiaPage';
 import { ReativacaoPage } from './trabalhos/ReativacaoPage';
@@ -21,10 +18,8 @@ const STORIES: Record<string, () => JSX.Element> = { 'kairos-awh': AwhStory, 'ka
 
 /** Página de cada trabalho. Um trabalho novo em content.ts precisa de uma página aqui. */
 const PAGES: Record<string, () => JSX.Element> = {
-  'site-institucional-industrial': IndustriaPage,
   'reativacao-de-marketplaces': ReativacaoPage,
   'loja-do-zero-ao-full': LojaPage,
-  'embarque-por-reconhecimento-facial': EmbarquePage,
   'midia-paga-para-agencia': MidiaPage,
 };
 
@@ -59,7 +54,6 @@ export function CasePage() {
         <RelatedCases title={related.title} items={related.items} />
       </div>
       <NextLink {...next} />
-      <Contact />
     </article>
   );
 }
