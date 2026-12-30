@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
-const { render, allPages, notFoundMeta, schemaFor } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+const { render, allPages, DEFAULT_IMAGE, notFoundMeta, schemaFor } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 // O endereço público já foi aplicado no index.html pelo build: lê do canonical da home.
@@ -48,6 +48,7 @@ function page(meta, routePath = routeOf(meta.path)) {
   html = swap(html, /(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`);
   html = swap(html, /(<meta property="og:title" content=")[^"]*(")/, `$1${esc(meta.title)}$2`);
   html = swap(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${esc(meta.description)}$2`);
+  html = swap(html, /(<meta property="og:image" content=")[^"]*(")/, `$1${siteUrl}${meta.image ?? DEFAULT_IMAGE}$2`);
   const body = render(routePath);
   if (routePath !== '/') html = swap(html, /<!-- foto-do-topo.*?\/foto-do-topo -->/s, heroPreload(body));
   const schema = meta.noindex ? null : schemaFor(meta.path, siteUrl);

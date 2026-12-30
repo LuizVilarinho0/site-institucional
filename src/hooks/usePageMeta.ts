@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { absolute, type PageMeta } from '../lib/seo';
+import { absolute, DEFAULT_IMAGE, type PageMeta } from '../lib/seo';
 
 /** Cria a tag no <head> se ela ainda não existir e devolve a tag. */
 function headTag<T extends HTMLElement>(selector: string, create: () => T): T {
@@ -21,7 +21,7 @@ function setMeta(attr: 'name' | 'property', key: string, content: string | null)
  * O index.html já sai com os valores da home; aqui eles mudam conforme a rota.
  */
 export function usePageMeta(meta: PageMeta): void {
-  const { path, title, description, noindex } = meta;
+  const { path, title, description, noindex, image = DEFAULT_IMAGE } = meta;
   useEffect(() => {
     const url = absolute(__SITE_URL__, path);
     document.title = title;
@@ -29,6 +29,7 @@ export function usePageMeta(meta: PageMeta): void {
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', url);
+    setMeta('property', 'og:image', absolute(__SITE_URL__, image));
     setMeta('name', 'robots', noindex ? 'noindex' : null);
     const canonical = headTag('link[rel="canonical"]', () => {
       const l = document.createElement('link');
@@ -36,5 +37,5 @@ export function usePageMeta(meta: PageMeta): void {
       return l;
     });
     canonical.href = url;
-  }, [path, title, description, noindex]);
+  }, [path, title, description, noindex, image]);
 }

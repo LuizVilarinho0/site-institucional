@@ -20,6 +20,14 @@ export type PageMeta = {
   description: string;
   /** Página que não deve ir para o Google (ex.: 404). */
   noindex?: boolean;
+  /** Imagem da prévia do link (WhatsApp, redes). Sem ela, vale a da Kairos. */
+  image?: string;
+};
+
+export const DEFAULT_IMAGE = '/brand/previa-kairos.png';
+const PRODUCT_IMAGE: Record<string, string> = {
+  'kairos-crm': '/brand/previa-crm.png',
+  'kairos-awh': '/brand/previa-awh.png',
 };
 
 /** Nome com o descritor fixo: "Kairos" sozinho se confunde com outras empresas. */
@@ -119,7 +127,7 @@ export const serviceMeta = (slug: string): PageMeta | null => {
 
 export const caseMeta = (slug: string): PageMeta | null => {
   const c = cases.find((x) => x.slug === slug);
-  return c ? { path: `/trabalhos/${c.slug}/`, title: signed(SEARCH[slug]?.title ?? c.title), description: clip(c.summary) } : null;
+  return c ? { path: `/trabalhos/${c.slug}/`, title: signed(SEARCH[slug]?.title ?? c.title), description: clip(c.summary), image: PRODUCT_IMAGE[slug] } : null;
 };
 
 export const legalMeta = (doc: LegalDoc): PageMeta => ({

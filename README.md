@@ -77,7 +77,8 @@ Arquivos em `public/brand/`, com o texto já convertido em contornos:
 | `kairos-icone-circulo.svg` / `.png` | Ícone redondo (perfis em redes sociais) |
 | `kairos-icone-k.svg` / `.png` | Ícone "k." com a gota no lugar do ponto |
 | `kairos-simbolo-gota.svg` / `.png` | Só a gota |
-| `kairos-og.png` | Imagem de compartilhamento em redes e WhatsApp (1200 x 630) |
+| `previa-kairos.png`, `previa-crm.png`, `previa-awh.png` | Prévia do link no WhatsApp e nas redes (1200 x 630). O WhatsApp corta em quadrado: o conteúdo fica no meio. Ao trocar, use um nome novo e ajuste o `src/lib/seo.ts` e o `index.html`, porque a prévia antiga fica guardada |
+| `kairos-og.png` | Prévia antiga, mantida para links já enviados |
 
 O logo foi redesenhado em vetor a partir da arte original: a palavra é Poppins Medium convertida em
 contornos e a gota é desenhada com curvas, então as bordas ficam limpas em qualquer tamanho. No site,
