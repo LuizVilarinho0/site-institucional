@@ -4,6 +4,7 @@ import { StaticRouter } from 'react-router-dom/server';
 import App from './App';
 
 export { allPages, notFoundMeta } from './lib/seo';
+export { schemaFor } from './lib/schema';
 
 /**
  * Pré-renderização: gera o HTML de uma rota no build (scripts/prerender.mjs). Assim o conteúdo já

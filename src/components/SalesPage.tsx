@@ -2,7 +2,6 @@ import { type ReactNode, useRef } from 'react';
 import { asset, type Case, whatsappLink } from '../data/content';
 import { gsap, onEnter, useGSAP } from '../lib/gsap';
 import { NextLink, RelatedCases } from '../pages/detail';
-import { KairosDrop } from './Brand';
 import { heroEntrance, HeroTitle } from './HeroTitle';
 import { ArrowIcon, WhatsAppIcon } from './Icons';
 import { ProductFaq } from './ProductShowcase';
@@ -66,11 +65,7 @@ export function SalesPage(p: SalesPageProps) {
           </picture>
         )}
         <div className="container shero-copy">
-          <p className="shero-brand">
-            <KairosDrop height={20} />
-            {p.brand}
-          </p>
-          <HeroTitle lines={p.headline} />
+          <HeroTitle label={p.brand} lines={p.headline} />
           <p className="shero-lead">{p.lead}</p>
           <div className="shero-actions">
             <LinkButton href={whatsappLink(p.cta.message)} icon={<WhatsAppIcon size={18} />} size="lg" variant="light">

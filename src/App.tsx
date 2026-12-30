@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Consent } from './components/Consent';
 import { Footer, WhatsAppFloat } from './components/Footer';
 import { Header } from './components/Header';
 import { useRouteScroll } from './hooks/useRouteScroll';
@@ -8,6 +9,7 @@ import { useSheetReveal } from './hooks/useSheetReveal';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { CasePage } from './pages/CasePage';
 import { legalDocs } from './data/legal';
+import { startTracking } from './lib/tracking';
 import { AboutPage } from './pages/AboutPage';
 import { BlogPage } from './pages/BlogPage';
 import { ContactPage } from './pages/ContactPage';
@@ -30,6 +32,7 @@ export default function App() {
     (window as Window & { __kfReady?: boolean }).__kfReady = true;
     document.documentElement.classList.remove('kf-wait');
   }, []);
+  useEffect(startTracking, []);
   useSmoothScroll();
   useRouteScroll();
   useScrollFx(pathname);
@@ -62,6 +65,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppFloat />
+      <Consent />
     </>
   );
 }

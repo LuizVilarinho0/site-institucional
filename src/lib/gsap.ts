@@ -18,6 +18,9 @@ ScrollTrigger.config({ ignoreMobileResize: true });
  */
 export const SCROLL_MOTION = '(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)';
 
+/** Textos do topo só entram animados em tela grande (ver introText, em HeroTitle.tsx). Igual ao corte do CSS. */
+export const INTRO_TEXT = '(min-width: 701px)';
+
 /** Telas de toque: cada bloco entra uma vez, com animação de tempo fixo, sem seguir a rolagem. */
 export const TOUCH_MOTION =
   '(prefers-reduced-motion: no-preference) and (hover: none), (prefers-reduced-motion: no-preference) and (pointer: coarse)';

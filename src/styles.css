@@ -1987,7 +1987,7 @@ button {
   body:has(.legal) {
     background: #fff;
   }
-  body:has(.legal) :is(.nav, .menu, .footer, .wa-float, .skip-link, .legal-index, .legal-others) {
+  body:has(.legal) :is(.nav, .menu, .footer, .wa-float, .consent, .skip-link, .legal-index, .legal-others) {
     display: none !important;
   }
   .legal {
@@ -2900,7 +2900,15 @@ button {
   font-weight: 650;
   letter-spacing: -0.02em;
 }
+/* O h1 junta o nome da página e a frase: cada um com o próprio tamanho. */
+.shero-h1 {
+  display: grid;
+  justify-items: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
 .shero-title {
+  display: block;
   margin-top: 18px;
   font-family: var(--wide);
   font-weight: 850;
@@ -4721,13 +4729,14 @@ button {
 .kf-wait .hero-actions,
 .kf-wait .hero-stat,
 .kf-wait .hero-badge,
-.kf-wait .shero-brand,
-.kf-wait .shero-title,
-.kf-wait .shero-lead,
-.kf-wait .shero-actions,
-.kf-wait .shero-price,
 .kf-wait .shero-stage {
   visibility: hidden;
+}
+/* No celular, os textos do topo não esperam o JavaScript (ver introText, em HeroTitle.tsx). */
+@media (min-width: 701px) {
+  .kf-wait :is(.shero-h1, .shero-lead, .shero-actions, .shero-price) {
+    visibility: hidden;
+  }
 }
 
 /* =========================================================
@@ -7357,6 +7366,77 @@ button {
 }
 .footer-legal a {
   padding: 8px 0;
+}
+
+/* O botão "Cookies" fica igual aos links ao lado. */
+.footer-legal button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.footer-legal button:hover {
+  color: var(--gold);
+}
+
+/* Aviso de medição: cartão no canto, sem cobrir a página nem travar a leitura. */
+.consent {
+  position: fixed;
+  z-index: 60;
+  left: 24px;
+  bottom: 24px;
+  width: min(420px, calc(100vw - 24px));
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--g800);
+  box-shadow: 0 24px 60px -20px rgba(22, 23, 27, 0.45);
+}
+.consent p {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.consent a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.consent-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+/* Com o aviso aberto, o botão flutuante sai do caminho. */
+body:has(.consent) .wa-float {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .consent {
+    left: 12px;
+    bottom: 10px;
+    padding: 12px;
+    border-radius: 20px;
+  }
+  .consent p {
+    padding-inline: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .consent-more {
+    display: none;
+  }
+  .consent-actions {
+    margin-top: 10px;
+  }
+  .consent .btn {
+    min-height: 44px;
+    padding-block: 0;
+  }
 }
 
 @media (max-width: 1100px) {
