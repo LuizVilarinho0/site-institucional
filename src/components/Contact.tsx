@@ -1,5 +1,6 @@
 import { useId, useState, type FormEvent } from 'react';
 import { company, contactForm, messages, whatsappLink } from '../data/content';
+import { trackContact, withOrigin } from '../lib/tracking';
 import { MailIcon, WhatsAppIcon } from './Icons';
 import { Button, LinkButton, TwoTone } from './ui';
 
@@ -25,7 +26,8 @@ export function Contact() {
       `Faturamento mensal: ${form.faturamento}`,
       form.mensagem.trim() && `\n${form.mensagem.trim()}`,
     ].filter(Boolean);
-    window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener,noreferrer');
+    window.open(withOrigin(whatsappLink(lines.join('\n'))), '_blank', 'noopener,noreferrer');
+    trackContact('formulario');
   };
 
   return (

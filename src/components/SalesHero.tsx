@@ -4,7 +4,7 @@ import { gsap, SCROLL_MOTION, useGSAP } from '../lib/gsap';
 import { KairosDrop } from './Brand';
 import { IPhone, MacBook, openLid, ShotImg } from './Devices';
 import { ArrowIcon, WhatsAppIcon } from './Icons';
-import { HeroTitle } from './HeroTitle';
+import { HeroTitle, introText } from './HeroTitle';
 import { LinkButton } from './ui';
 
 /**
@@ -20,9 +20,8 @@ export function SalesHero({ product, cta }: { product: Product; cta: NonNullable
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-        tl.from('.shero-word > span', { yPercent: 115, duration: 1.2, stagger: 0.05 }, 0.05)
-          .from('.shero-brand, .shero-lead, .shero-actions, .shero-price', { y: 20, autoAlpha: 0, duration: 0.9, stagger: 0.07 }, 0.4)
-          .from('.shero-mac', { y: 90, autoAlpha: 0, duration: 1.1 }, 0.45)
+        introText(tl);
+        tl.from('.shero-mac', { y: 90, autoAlpha: 0, duration: 1.1 }, 0.45)
           .add(openLid('.shero-mac .mac'), 0.6)
           .from('.shero-phone', { yPercent: 40, autoAlpha: 0, duration: 1.3 }, 1.5);
         // Cada resposta empurra as anteriores para baixo e o aparelho vibra de leve.
@@ -47,11 +46,7 @@ export function SalesHero({ product, cta }: { product: Product; cta: NonNullable
   return (
     <header ref={root} className="shero shero--long" data-tone="dark">
       <div className="container shero-copy">
-        <p className="shero-brand">
-          <KairosDrop height={20} />
-          {product.name}
-        </p>
-        <HeroTitle lines={s.headline} />
+        <HeroTitle label={product.name} lines={s.headline} />
         <p className="shero-lead">{s.lead}</p>
         <div className="shero-actions">
           <LinkButton href={cta.href} icon={product.demoUrl ? <ArrowIcon /> : <WhatsAppIcon size={18} />} size="lg" variant="light">

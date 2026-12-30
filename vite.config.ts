@@ -9,9 +9,28 @@ import { absolute, allPages, clip, homeMeta } from './src/lib/seo';
 // de link e no JSON-LD. Ao trocar para o domínio próprio, mude só esta variável no Render.
 const DEFAULT_SITE_URL = 'https://kairos-site-13wm.onrender.com';
 
+/**
+ * Códigos das contas de medição, das variáveis do Render. Vazio = desligado. Um código digitado errado
+ * derruba o build (a versão anterior continua no ar), em vez de a verba rodar sem medir nada.
+ */
+function trackingIds(env: Record<string, string>) {
+  const read = (key: string, format: RegExp, example: string) => {
+    const v = (env[key] ?? '').trim();
+    if (v && !format.test(v)) throw new Error(`${key}: "${v}" não parece um código válido. Exemplo: ${example}`);
+    return v;
+  };
+  const ids = {
+    ga: read('GA4_ID', /^G-[A-Z0-9]{6,}$/, 'G-ABC123DEF4'),
+    ads: read('GOOGLE_ADS_ID', /^AW-\d{6,}$/, 'AW-123456789'),
+    adsLabel: read('GOOGLE_ADS_CONTATO', /^[\w-]{8,}$/, 'AbC-D_efG-h12_34-567'),
+    pixel: read('META_PIXEL_ID', /^\d{10,}$/, '123456789012345'),
+  };
+  if (Boolean(ids.ads) !== Boolean(ids.adsLabel)) throw new Error('GOOGLE_ADS_ID e GOOGLE_ADS_CONTATO andam juntos: preencha os dois.');
+  return ids;
+}
+
 /** Arquivos para buscadores e IAs, gerados a partir do mesmo conteúdo do site a cada build. */
 function seoFiles(siteUrl: string, base: string): Plugin {
-  const today = new Date().toISOString().slice(0, 10);
   const url = (path: string) => absolute(siteUrl, path);
   return {
     name: 'kairos-seo',
@@ -33,15 +52,15 @@ function seoFiles(siteUrl: string, base: string): Plugin {
     generateBundle() {
       const pages = allPages().filter((p) => !p.noindex);
 
-      // Texto do blog leva a data de publicação; as outras páginas, a do build.
-      const lastmod = (path: string) => posts.find((p) => `/blog/${p.slug}/` === path)?.date ?? today;
+      // Só os textos do blog têm uma data própria. O Google ignora a data quando ela muda sem o texto mudar.
+      const lastmod = (path: string) => {
+        const date = posts.find((p) => `/blog/${p.slug}/` === path)?.date;
+        return date ? `<lastmod>${date}</lastmod>` : '';
+      };
       const sitemap = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        ...pages.map(
-          (p) =>
-            `  <url><loc>${url(p.path)}</loc><lastmod>${lastmod(p.path)}</lastmod><priority>${p.path === '/' ? '1.0' : '0.8'}</priority></url>`,
-        ),
+        ...pages.map((p) => `  <url><loc>${url(p.path)}</loc>${lastmod(p.path)}</url>`),
         '</urlset>',
         '',
       ].join('\n');
@@ -117,7 +136,7 @@ export default defineConfig(({ mode }) => {
   const base = env.BASE_PATH || '/';
   return {
     base,
-    define: { __SITE_URL__: JSON.stringify(siteUrl) },
+    define: { __SITE_URL__: JSON.stringify(siteUrl), __TRACKING__: JSON.stringify(trackingIds(env)) },
     // Build do servidor (pré-renderização): empacota as dependências junto, para rodar no Node sem
     // depender de como cada pacote (GSAP, Lenis) se publica.
     ssr: { noExternal: true },

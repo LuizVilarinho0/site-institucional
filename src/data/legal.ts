@@ -3,6 +3,7 @@
 // [[assim]] marca o que falta preencher ou confirmar. Enquanto um texto tiver alguma marca, a página dele
 // aparece como rascunho, com o trecho destacado, e fica fora do Google. Confirmou? Tire os colchetes.
 // Links no meio do texto: [palavra](/endereco/).
+import { trackersOf, trackingOn } from '../lib/tracking';
 import { company, WHATSAPP_DISPLAY } from './content';
 
 export type LegalBlock = string | { list: string[] };
@@ -25,15 +26,20 @@ const quemSomos = `Kairos, nome usado por ${company.legalName}, CNPJ ${company.c
 const contato = `E-mail: [${company.email}](mailto:${company.email}). WhatsApp: ${WHATSAPP_DISPLAY}.`;
 const UPDATED = '24 de dezembro de 2026';
 
+/** O texto de medição acompanha as contas ligadas no build (src/lib/tracking.ts): nunca diz o que o site não faz. */
+const comMedicao = (blocks: string[]) => (trackingOn ? blocks : []);
+
 const privacidade: LegalDoc = {
   slug: 'privacidade',
   path: '/privacidade/',
   title: 'Política de Privacidade',
   label: 'Privacidade',
   description: 'Quais dados o site da Kairos recebe, para que servem, por quanto tempo ficam guardados e como pedir acesso ou exclusão.',
-  updated: UPDATED,
+  updated: '29 de dezembro de 2026',
   summary: [
-    'O site não usa cookies nem ferramentas de rastreio.',
+    trackingOn
+      ? 'O site só usa cookies de medição se você aceitar. Se recusar, ele funciona igual.'
+      : 'O site não usa cookies nem ferramentas de rastreio.',
     'O formulário não guarda nada no site: ele abre uma mensagem pronta no seu WhatsApp, e você decide se envia.',
     'Você pode pedir para ver, corrigir ou apagar seus dados quando quiser.',
   ],
@@ -54,6 +60,10 @@ const privacidade: LegalDoc = {
         {
           list: [
             'Formulário de contato: nome, empresa, serviço de interesse, faixa de faturamento e o que você escrever. O site monta a mensagem e abre o WhatsApp. Só recebemos se você enviar.',
+            'Origem do anúncio: se você chegou por um anúncio nosso, a mensagem pronta do WhatsApp termina com o nome dele. Você pode apagar essa linha antes de enviar.',
+            ...comMedicao([
+              'Medição de visitas, só se você aceitar: páginas vistas, cliques nos botões de contato, tipo de aparelho e navegador, região aproximada e o anúncio que trouxe você. Não enviamos seu nome, seu telefone nem o que você escreve.',
+            ]),
             'Conversa por WhatsApp ou e-mail: seu número ou endereço, seu nome e o conteúdo da conversa.',
             'Registros técnicos: a empresa que hospeda o site registra dados da visita, como endereço IP, data e hora e tipo de navegador, para entregar as páginas e se proteger de ataques.',
           ],
@@ -68,7 +78,8 @@ const privacidade: LegalDoc = {
         {
           list: [
             'Responder ao seu contato, montar uma proposta e tratar do contrato. Base na lei: providências antes de um contrato, a seu pedido, e o cumprimento dele.',
-            'Manter o site no ar e seguro. Base na lei: legítimo interesse.',
+            'Manter o site no ar e seguro, e saber qual anúncio gerou um contato que você decidiu fazer. Base na lei: legítimo interesse.',
+            ...comMedicao(['Medir quais anúncios e páginas trazem contato e mostrar anúncios nossos a quem visitou o site. Base na lei: o seu consentimento.']),
             'Cumprir obrigações legais, como as fiscais, quando houver contratação.',
           ],
         },
@@ -79,8 +90,16 @@ const privacidade: LegalDoc = {
       id: 'cookies',
       title: 'Cookies e rastreio',
       body: [
-        'Hoje o site não grava cookies, não usa ferramentas de estatística de visitas nem de anúncios e não carrega nada de outras empresas nas páginas. Por isso não há aviso de cookies.',
-        'Se isso mudar, esta política será atualizada antes. Cookies que não sejam necessários para o site funcionar só serão usados se você aceitar.',
+        ...(trackingOn
+          ? [
+              `Na primeira visita, o site pergunta se pode medir. Só depois do "Aceitar" ele carrega as ferramentas ${trackersOf}, que gravam cookies no seu navegador para contar visitas e contatos e para reconhecer de qual anúncio você veio. Antes disso, ou se você recusar, nada delas é carregado.`,
+              'Para lembrar da sua resposta, o site guarda no seu navegador só um "sim" ou um "não".',
+              'Para mudar de ideia, clique em Cookies, no fim de qualquer página. Se você recusar depois de ter aceitado, os cookies de medição deste site são apagados. Você também pode apagá-los nas configurações do navegador.',
+            ]
+          : [
+              'Hoje o site não grava cookies, não usa ferramentas de estatística de visitas nem de anúncios e não carrega nada de outras empresas nas páginas. Por isso não há aviso de cookies.',
+              'Se isso mudar, esta política será atualizada antes. Cookies que não sejam necessários para o site funcionar só serão usados se você aceitar.',
+            ]),
         'Alguns links levam a serviços de terceiros, como WhatsApp, Instagram, LinkedIn, GitHub e YouTube. Lá valem as regras de privacidade de cada um.',
       ],
     },
@@ -93,6 +112,7 @@ const privacidade: LegalDoc = {
           list: [
             'Render, que hospeda o site, e Cloudflare, que faz a entrega das páginas.',
             'WhatsApp e o provedor de e-mail, quando você fala conosco por eles.',
+            ...comMedicao([`As ferramentas de medição e de anúncios ${trackersOf}, só se você aceitar.`]),
             'Autoridades, quando a lei obrigar.',
           ],
         },

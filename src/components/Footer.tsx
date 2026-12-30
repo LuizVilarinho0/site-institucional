@@ -4,6 +4,7 @@ import { company, messages, nav, services, WHATSAPP_DISPLAY, whatsappLink } from
 import { legalDocs } from '../data/legal';
 import { serviceUrl } from '../lib/urls';
 import { Wordmark } from './Brand';
+import { ConsentLink } from './Consent';
 import { GitHubIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from './Icons';
 import { LinkButton } from './ui';
 
@@ -100,6 +101,7 @@ export function Footer() {
                 {d.label}
               </a>
             ))}
+            <ConsentLink />
           </nav>
         </div>
       </div>

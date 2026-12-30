@@ -113,10 +113,46 @@ Funciona em qualquer hospedagem de site estático:
 - **Vercel** ou **Netlify**: importe o repositório. Elas detectam o Vite sozinhas, e a regra de páginas já
   está em `vercel.json` e `public/_redirects`.
 
-O site tem páginas próprias. A regra acima faz quem abre um desses
-endereços direto, ou atualiza a página, receber o site em vez de um erro 404.
+Cada página do site é um arquivo próprio, gerado no build. A regra acima só vale para endereços que não
+existem, que mostram "Página não encontrada". Nos anúncios, use sempre o endereço com a barra no fim
+(`/servicos/seo/`): é o que o Render entrega direto.
 
 Depois, aponte o seu domínio nas configurações da hospedagem.
+
+## SEO
+
+- Títulos e descrições: `src/lib/seo.ts`. O que o Google mostra fica em `SEARCH`, com as palavras que as pessoas
+  pesquisam, e pode ser diferente do nome no menu.
+- Dados estruturados (serviço, sistema, sócios e caminho da página): `src/lib/schema.ts`.
+- `sitemap.xml`, `robots.txt` e `llms.txt` saem do build, no `vite.config.ts`.
+- Domínio próprio: mude só a variável `SITE_URL` no Render e publique de novo.
+
+## Anúncios e medição
+
+Tudo desligado até existir pelo menos um código. São variáveis de ambiente no Render (Environment), e não são
+senhas: ficam visíveis no código da página. Depois de preencher, publique de novo.
+
+| Variável | De onde vem | Exemplo |
+| --- | --- | --- |
+| `GA4_ID` | Google Analytics, em Fluxos de dados | `G-ABC123DEF4` |
+| `GOOGLE_ADS_ID` | Google Ads, na tag da conversão | `AW-123456789` |
+| `GOOGLE_ADS_CONTATO` | Google Ads, rótulo da conversão "Contato" (o que vem depois da `/`) | `AbC-D_efG-h12_34-567` |
+| `META_PIXEL_ID` | Meta, no Gerenciador de Eventos | `123456789012345` |
+
+Com um código, o site passa a mostrar o aviso de cookies, e a Política de Privacidade muda junto. Nada do Google
+nem da Meta é baixado antes do "Aceitar" (`src/lib/tracking.ts` e `src/components/Consent.tsx`).
+
+O que é medido, além das páginas vistas:
+
+| Ação | Google Analytics | Google Ads | Meta |
+| --- | --- | --- | --- |
+| Clique no WhatsApp ou no e-mail | `generate_lead` | conversão de contato | `Contact` |
+| Formulário enviado | `generate_lead` | conversão de contato | `Lead` |
+| Abrir a demonstração do CRM | `abrir_demonstracao` | | |
+
+Nos links dos anúncios, use `?utm_source=google&utm_campaign=nome-da-campanha`. A mensagem do WhatsApp chega
+com "(Anúncio: google, nome-da-campanha)" no fim, mesmo de quem recusou os cookies: dá para saber qual anúncio
+virou venda, e não só clique.
 
 ## Páginas
 

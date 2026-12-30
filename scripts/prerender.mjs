@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
-const { render, allPages, notFoundMeta } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+const { render, allPages, notFoundMeta, schemaFor } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 // O endereço público já foi aplicado no index.html pelo build: lê do canonical da home.
@@ -25,6 +25,20 @@ function swap(html, pattern, replacement) {
 // Rota sem a barra do fim, como o React Router e o main.tsx comparam ("/servicos/x").
 const routeOf = (p) => p.replace(/\/+$/, '') || '/';
 
+/**
+ * Pré-carrega a foto do topo da própria página, e não a da home. Ela é o maior elemento da primeira tela:
+ * baixar outra foto antes atrasa justo quem chega por anúncio, no celular.
+ */
+function heroPreload(body) {
+  const link = (href, media) =>
+    `<link rel="preload" as="image" type="image/webp" href="${href}"${media ? ` media="${media}"` : ''} fetchpriority="high" />`;
+  const picture = body.match(/<picture class="shero-photo">.*?<\/picture>/s)?.[0];
+  const main = (picture ?? body).match(/<img\b[^>]*fetchpriority="high"[^>]*>/)?.[0].match(/src="([^"]+\.webp)"/)?.[1];
+  if (!main) return '';
+  const phone = picture?.match(/srcSet="([^"]+)"/i)?.[1];
+  return phone ? `${link(phone, '(max-width: 700px)')}\n    ${link(main, '(min-width: 701px)')}` : link(main);
+}
+
 function page(meta, routePath = routeOf(meta.path)) {
   const url = `${siteUrl}${meta.path}`;
   let html = template;
@@ -34,9 +48,13 @@ function page(meta, routePath = routeOf(meta.path)) {
   html = swap(html, /(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`);
   html = swap(html, /(<meta property="og:title" content=")[^"]*(")/, `$1${esc(meta.title)}$2`);
   html = swap(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${esc(meta.description)}$2`);
+  const body = render(routePath);
+  if (routePath !== '/') html = swap(html, /<!-- foto-do-topo.*?\/foto-do-topo -->/s, heroPreload(body));
+  const schema = meta.noindex ? null : schemaFor(meta.path, siteUrl);
+  if (schema) html = swap(html, '</head>', `  <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>\n  </head>`);
   if (meta.noindex) html = html.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />');
   // data-route: o cliente só reaproveita este HTML se estiver mesmo nesta rota (ver main.tsx).
-  return swap(html, '<div id="root"></div>', `<div id="root" data-route="${routePath}">${render(routePath)}</div>`);
+  return swap(html, '<div id="root"></div>', `<div id="root" data-route="${routePath}">${body}</div>`);
 }
 
 const write = (rel, html) => {
