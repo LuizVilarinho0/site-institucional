@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import App from './App';
 
-export { allPages, notFoundMeta } from './lib/seo';
+export { allPages, DEFAULT_IMAGE, notFoundMeta } from './lib/seo';
 export { schemaFor } from './lib/schema';
 
 /**
